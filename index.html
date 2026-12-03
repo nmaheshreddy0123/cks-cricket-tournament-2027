@@ -42,6 +42,63 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    @keyframes hero-banner-enter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes hero-banner-glow {
+      from {
+        box-shadow: 0 20px 50px rgba(14, 165, 233, 0.12), 0 0 18px rgba(245, 158, 11, 0.12);
+      }
+      to {
+        box-shadow: 0 24px 60px rgba(14, 165, 233, 0.2), 0 0 30px rgba(245, 158, 11, 0.28);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-banner {
+        animation: hero-banner-enter 800ms ease-out both, hero-banner-glow 4s ease-in-out 800ms infinite alternate;
+      }
+      .hero-countdown {
+        animation: hero-banner-enter 800ms 180ms ease-out both;
+      }
+      .hero-actions {
+        animation: hero-banner-enter 800ms 320ms ease-out both;
+      }
+    }
+    .scroll-top-button {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+      transition: opacity 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+    }
+    .scroll-top-button.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .scroll-top-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+    .history-track {
+      scrollbar-width: none;
+    }
+    .history-track::-webkit-scrollbar {
+      display: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-button,
+      .history-track {
+        transition: none;
+        scroll-behavior: auto;
+      }
+    }
   </style>
 
   <!-- Smart Media Auto-Loaders + Persistent Browser Video Cache + Static Fallbacks -->
@@ -194,7 +251,7 @@
 <body class="antialiased selection:bg-amber-500 selection:text-slate-950">
 
   <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
-  <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-900 px-3 py-2 text-center text-[11px] font-semibold leading-snug text-white sm:px-4 sm:text-sm">
+  <div class="bg-gradient-to-r from-emerald-900 via-emerald-700 to-emerald-900 px-3 py-1 text-center text-[11px] font-semibold leading-snug text-white sm:px-4 sm:py-1.5 sm:text-sm">
     ✅ All 24 Teams Confirmed! Payment Deadline:
     <span class="font-bold text-amber-300">6th Dec 2026</span> •
     Fixtures Release:
@@ -220,35 +277,23 @@
         </div>
       </a>
 
-      <div class="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex">
-        <a href="#dates" class="transition hover:text-amber-400">Dates</a>
-        <a href="#prizes" class="transition hover:text-amber-400">Prizes &amp; Awards</a>
-        <a href="#teams" class="transition hover:text-amber-400">24 Teams</a>
-        <a href="#schedule" class="transition hover:text-amber-400">Schedule</a>
-        <a href="#venue" class="transition hover:text-amber-400">Gallery &amp; Map</a>
-        <a href="#history" class="transition hover:text-amber-400">History</a>
-        <a href="#sponsors" class="transition hover:text-amber-400">Sponsors</a>
-      </div>
-
-      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-        <!-- REPLACE href WITH YOUR CRICHEROES TOURNAMENT SHARE LINK -->
-        <a href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-2 text-[11px] font-extrabold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400 sm:gap-2 sm:px-4 sm:text-sm">
-          <span class="h-2 w-2 animate-ping rounded-full bg-red-600"></span>
-          <span>Live on CricHeroes</span>
-        </a>
+      <div id="admin-auth-controls" class="flex max-w-[55%] shrink-0 flex-wrap items-center justify-end gap-2 text-right sm:max-w-none">
+        <button id="admin-login-btn" onclick="openAdminPrompt()"
+                class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 sm:px-4 sm:text-xs">
+          🔐 Admin Login
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- ==================== 3. HERO SECTION (POSTER + COUNTDOWN + ACTION BUTTONS) ==================== -->
-  <header class="relative overflow-hidden border-b border-slate-800/80 py-8 sm:py-12">
+  <header class="relative overflow-hidden border-b border-slate-800/80 pb-8 pt-2 sm:pb-12 sm:pt-4">
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/15 via-slate-950 to-slate-950"></div>
 
     <div class="relative mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
 
       <!-- Official 2027 Poster Card -->
-      <div class="relative flex w-full flex-col overflow-hidden rounded-2xl border-2 border-amber-500/50 bg-slate-900 shadow-2xl shadow-sky-500/15">
+      <div class="hero-banner relative flex w-full flex-col overflow-hidden rounded-2xl border-2 border-amber-500/50 bg-slate-900 shadow-2xl shadow-sky-500/15">
         <img src="images/cks_schedule.jpeg" alt="CKS Cricket Fever 2027 Official Poster"
              data-attempt="0"
              onclick="openCardLightbox(this.parentElement, 'CKS Cricket Fever 2027 - Official Poster')"
@@ -330,7 +375,7 @@
       </div>
 
       <!-- Attractive Countdown Banner -->
-      <div class="w-full rounded-2xl border border-amber-500/40 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/50 p-5 text-center shadow-2xl sm:p-6">
+      <div class="hero-countdown w-full rounded-2xl border border-amber-500/40 bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/50 p-5 text-center shadow-2xl sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-center gap-2">
           <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-1 text-[11px] font-bold uppercase tracking-widest text-amber-300 sm:text-xs">
             ⏳ Countdown to Kickoff • 10th Jan 2027
@@ -358,15 +403,15 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex w-full flex-col gap-4 sm:flex-row">
-        <!-- REPLACE href WITH YOUR CRICHEROES TOURNAMENT SHARE LINK -->
+      <div class="hero-actions flex w-full flex-col gap-4 sm:flex-row">
         <a href="https://cricheroes.com/" target="_blank" rel="noopener noreferrer"
-           class="gold-gradient flex flex-1 items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold text-slate-950 shadow-xl shadow-amber-500/20 transition hover:scale-[1.01] sm:text-base">
+           class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-4 text-sm font-extrabold text-slate-950 shadow-xl shadow-emerald-500/25 transition hover:scale-[1.01] hover:bg-emerald-400 sm:text-base">
+          <span class="h-2.5 w-2.5 animate-ping rounded-full bg-red-600" aria-hidden="true"></span>
           🏏 Open Live Scoring on CricHeroes ↗
         </a>
         <a href="#venue"
-           class="flex flex-1 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-6 py-4 text-center text-sm font-semibold text-white transition hover:bg-slate-800 sm:text-base">
-          📍 Ground Map &amp; Gallery
+           class="gold-gradient flex flex-1 items-center justify-center rounded-xl border border-amber-300/60 px-6 py-4 text-center text-sm font-extrabold text-slate-950 shadow-xl shadow-amber-500/20 transition hover:scale-[1.01] sm:text-base">
+          📍 Gallery &amp; Ground Map
         </a>
       </div>
 
@@ -519,12 +564,6 @@
         <p class="mt-1 text-xs text-slate-400">Format: League Stage → Top 2 teams qualify to knockouts • Entry Fee: ₹12,000 via PhonePe / UPI</p>
       </div>
 
-      <div id="admin-auth-controls" class="flex flex-wrap items-center gap-2 sm:justify-end">
-        <button id="admin-login-btn" onclick="openAdminPrompt()"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
-          🔐 Admin Login
-        </button>
-      </div>
     </div>
 
     <div class="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
@@ -826,9 +865,11 @@
         <p class="mt-2 text-sm text-slate-400">Sri ChennaKesavaSwamy Association Roll of Honour</p>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="mx-auto max-w-3xl">
+        <div id="history-carousel" class="relative" role="region" aria-roledescription="carousel" aria-label="CKS tournament history">
+          <div id="history-track" class="history-track flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" aria-live="polite">
         <!-- 2027 Edition -->
-        <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl">
+        <article class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="1 of 2: 2027 upcoming edition">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase text-amber-400">2027 • Upcoming Edition</span>
             <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">10–16 Jan '27</span>
@@ -841,10 +882,10 @@
           <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
             24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy
           </p>
-        </div>
+        </article>
 
         <!-- 2026 Edition -->
-        <div class="rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-slate-900 p-6 shadow-xl">
+        <article class="w-full shrink-0 snap-center rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="2 of 2: 2026 completed edition">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase text-emerald-400">2026 • Completed</span>
             <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Champions</span>
@@ -857,10 +898,104 @@
           <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
             Defending Champions: Avalakandiga
           </p>
+        </article>
+          </div>
+          <div class="mt-5 flex justify-center">
+            <div id="history-dots" class="flex items-center gap-2.5" role="group" aria-label="Choose tournament"></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <script>
+    (() => {
+      const carousel = document.getElementById("history-carousel");
+      const track = document.getElementById("history-track");
+      const slides = Array.from(track.querySelectorAll('[role="group"][aria-roledescription="slide"]'));
+      const dots = document.getElementById("history-dots");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeIndex = 0;
+      let scrollFrame = null;
+      let autoplayTimer = null;
+      let carouselIsVisible = false;
+
+      slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "h-2.5 w-2.5 rounded-full bg-slate-700 transition-all hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
+        dot.setAttribute("aria-label", `Show ${slide.getAttribute("aria-label")}`);
+        dot.addEventListener("click", () => goToSlide(index));
+        dots.append(dot);
+      });
+
+      const dotButtons = Array.from(dots.querySelectorAll("button"));
+
+      function syncControls() {
+        slides.forEach((slide, index) => {
+          const isActive = index === activeIndex;
+          slide.setAttribute("aria-hidden", String(!isActive));
+          slide.inert = !isActive;
+        });
+        dotButtons.forEach((dot, index) => {
+          const isActive = index === activeIndex;
+          dot.classList.toggle("w-7", isActive);
+          dot.classList.toggle("bg-amber-400", isActive);
+          dot.classList.toggle("bg-slate-700", !isActive);
+          dot.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+      }
+
+      function goToSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        const trackRect = track.getBoundingClientRect();
+        const slideRect = slides[activeIndex].getBoundingClientRect();
+        const left = track.scrollLeft + slideRect.left - trackRect.left - (track.clientWidth - slideRect.width) / 2;
+        track.scrollTo({
+          left,
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+        });
+        syncControls();
+      }
+
+      function updateActiveSlideFromScroll() {
+        if (scrollFrame !== null) return;
+        scrollFrame = window.requestAnimationFrame(() => {
+          scrollFrame = null;
+          const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
+          activeIndex = slides.reduce((closestIndex, slide, index) => {
+            const rect = slide.getBoundingClientRect();
+            const closestRect = slides[closestIndex].getBoundingClientRect();
+            return Math.abs(rect.left + rect.width / 2 - trackCenter)
+              < Math.abs(closestRect.left + closestRect.width / 2 - trackCenter)
+              ? index
+              : closestIndex;
+          }, 0);
+          syncControls();
+        });
+      }
+
+      function updateAutoplay() {
+        if (autoplayTimer !== null) {
+          window.clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+        if (carouselIsVisible && !document.hidden && slides.length > 1) {
+          autoplayTimer = window.setInterval(() => goToSlide(activeIndex + 1), 3000);
+        }
+      }
+
+      const visibilityObserver = new IntersectionObserver(([entry]) => {
+        carouselIsVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        updateAutoplay();
+      }, { threshold: [0, 0.35] });
+
+      visibilityObserver.observe(carousel);
+      track.addEventListener("scroll", updateActiveSlideFromScroll, { passive: true });
+      document.addEventListener("visibilitychange", updateAutoplay);
+      syncControls();
+    })();
+  </script>
 
   <!-- ==================== 10. ORGANIZER CONTACTS ==================== -->
   <section id="register" class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
@@ -3007,6 +3142,26 @@
     }
 
     initFirebase();
+  </script>
+  <button id="scroll-top-button" type="button" aria-label="Scroll to top"
+          class="scroll-top-button fixed bottom-4 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-amber-200/70 bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 text-slate-950 shadow-[0_6px_20px_rgba(245,158,11,0.35)] hover:scale-105 hover:shadow-[0_8px_26px_rgba(245,158,11,0.5)] sm:bottom-6 sm:right-6 sm:h-12 sm:w-12">
+    <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+    <span class="sr-only">Back to top</span>
+  </button>
+  <script>
+    const scrollTopButton = document.getElementById("scroll-top-button");
+    const updateScrollTopButton = () => {
+      scrollTopButton.classList.toggle("is-visible", window.scrollY > 420);
+    };
+
+    window.addEventListener("scroll", updateScrollTopButton, { passive: true });
+    updateScrollTopButton();
+    scrollTopButton.addEventListener("click", () => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
   </script>
 </body>
 </html>
