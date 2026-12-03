@@ -512,25 +512,37 @@
 
   <!-- ==================== 6. REGISTERED TEAMS (ALL 24 CONFIRMED) ==================== -->
   <section id="teams" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <div class="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Official 2027 Lineup</span>
         <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">REGISTERED TEAMS (24/24)</h2>
         <p class="mt-1 text-xs text-slate-400">Format: League Stage → Top 2 teams qualify to knockouts • Entry Fee: ₹12,000 via PhonePe / UPI</p>
       </div>
 
-      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <input type="text" id="team-search" oninput="renderTeams()"
-               placeholder="🔍 Search your team..."
-               class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:w-52" />
-
-        <div id="admin-auth-controls" class="flex flex-wrap items-center gap-2">
-          <button id="admin-login-btn" onclick="openAdminPrompt()"
-                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
-            🔐 Admin Login
-          </button>
-        </div>
+      <div id="admin-auth-controls" class="flex flex-wrap items-center gap-2 sm:justify-end">
+        <button id="admin-login-btn" onclick="openAdminPrompt()"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+          🔐 Admin Login
+        </button>
       </div>
+    </div>
+
+    <div class="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+      <input type="text" id="team-search" oninput="renderTeams()"
+             placeholder="🔍 Search your team..."
+             class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:w-64" />
+
+      <button type="button"
+              id="export-teams-pdf-btn"
+              onclick="exportAllTeamsRosterPdf()"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-400/60 bg-amber-500/15 px-4 py-2.5 text-xs font-extrabold text-amber-300 shadow-sm transition hover:bg-amber-500 hover:text-slate-950">
+        <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Export all teams details</span>
+      </button>
     </div>
 
     <!-- Live Payment Status Filters & Admin Sync -->
@@ -1053,6 +1065,65 @@
     </div>
   </div>
 
+  <!-- ==================== ADMIN PAYMENT STATUS EDIT MODAL ==================== -->
+  <div id="admin-payment-edit-modal" onclick="closeAdminPaymentEditModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15 text-lg">✏️</div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Update Payment Status</h3>
+            <p id="admin-edit-team-subtitle" class="text-xs font-semibold text-amber-400">Team #01 • Team Name</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminPaymentEditModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <div class="mb-4 rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-xs space-y-1">
+        <p class="text-slate-400">Captain: <span id="admin-edit-captain-name" class="font-bold text-white">N/A</span></p>
+        <p class="text-slate-400">Contact No: <span id="admin-edit-contact-no" class="font-bold text-amber-300">N/A</span></p>
+        <p class="text-slate-400">Entry Fee: <span class="font-bold text-emerald-300">₹12,000</span></p>
+      </div>
+
+      <form onsubmit="saveAdminPaymentEdit(event)" class="space-y-3.5">
+        <div>
+          <label for="admin-edit-payment-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+            Payment Status
+          </label>
+          <select id="admin-edit-payment-select"
+                  onchange="syncAdminEditUpiOption()"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none">
+            <option value="pending">⏳ Payment Pending (Unpaid)</option>
+            <option value="paid">✅ Payment Done (Verified Paid)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="admin-edit-upi-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+            Payment Channel
+          </label>
+          <select id="admin-edit-upi-select"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs font-semibold text-slate-200 focus:border-amber-400 focus:outline-none">
+            <option value="">Not Received Yet</option>
+            <option value="phonepe">PhonePe QR / UPI</option>
+            <option value="upi">Other UPI App</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeAdminPaymentEditModal()"
+                  class="flex-1 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+            Cancel
+          </button>
+          <button id="admin-edit-save-btn" type="submit"
+                  class="flex-1 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:bg-emerald-400">
+            ✓ Save Status
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== CO-ADMIN EMAIL MODAL (PRIMARY ADMIN ONLY) ==================== -->
   <div id="co-admin-modal" onclick="closeCoAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
@@ -1266,6 +1337,33 @@
       "9502926908"
     ];
 
+    const DEFAULT_CAPTAIN_NAMES = [
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A",
+      "Subbi Uncle",
+      "Prakash",
+      "KL Reddy",
+      "Tulasiram",
+      "Yuvaraj",
+      "Mahesh",
+      "Hardik",
+      "Yuvaraj",
+      "N/A",
+      "Uday",
+      "Prakash",
+      "Purushotham",
+      "N/A",
+      "N/A",
+      "Somashekar",
+      "Venkatesh",
+      "Gangireddy",
+      "Guna",
+      "Mahesh",
+      "Charan"
+    ];
+
     const PRIMARY_ADMIN_EMAIL = "nmaheshreddy0123@gmail.com";
     const EXTRA_ADMIN_EMAILS = [];
     const EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
@@ -1292,6 +1390,8 @@
     let updatingSlots = new Set();
     let activeUpiSlot = null;
     let activeWhatsAppSlot = null;
+    let activeAdminEditSlot = null;
+    let pendingPaymentEditSlot = null;
     let selectedScreenshotFile = null;
     let preparedClipboardPngBlob = null;
     let preparedSharePngFile = null;
@@ -1349,6 +1449,15 @@
       throw new Error(JSON.stringify(errInfo));
     }
 
+    function formatCaptainMobile(rawMobile) {
+      const value = String(rawMobile ?? "").trim();
+      if (!value || value.toUpperCase() === "N/A") return "N/A";
+      const digits = value.replace(/\D/g, "");
+      if (digits.length === 10) return `+91 ${digits}`;
+      if (digits.length === 12 && digits.startsWith("91")) return `+91 ${digits.slice(2)}`;
+      return value.startsWith("+91") ? value : `+91 ${value}`;
+    }
+
     function buildMergedTeams() {
       return DEFAULT_TEAMS.map((defaultName, idx) => {
         const slot = idx + 1;
@@ -1358,7 +1467,8 @@
           slot,
           id: slotId,
           teamName: remote?.teamName || defaultName,
-          captainMobile: remote?.captainMobile || DEFAULT_CAPTAIN_MOBILES[idx] || "N/A",
+          captainName: remote?.captainName || DEFAULT_CAPTAIN_NAMES[idx] || "N/A",
+          captainMobile: formatCaptainMobile(remote?.captainMobile || DEFAULT_CAPTAIN_MOBILES[idx] || "N/A"),
           registrationStatus: remote?.registrationStatus || "registered",
           paymentStatus: remote?.paymentStatus === "paid" ? "paid" : "pending",
           entryFee: 12000,
@@ -1376,6 +1486,19 @@
     function buildWhatsAppNotifyUrl(team) {
       const msg = buildWhatsAppNotifyMessage(team);
       return `https://wa.me/${UPI_OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function buildCaptainWhatsAppMessage(team) {
+      const num = String(team.slot).padStart(2, "0");
+      const statusText = team.paymentStatus === "paid" ? "Payment Done (Paid)" : "Payment Pending";
+      return `Hello Captain,\n\nTeam Slot: #${num}\nTeam Name: ${team.teamName}\nCaptain Name: ${team.captainName || "N/A"}\nEntry Fee: ₹12,000\nPayment Status: ${statusText}`;
+    }
+
+    function buildCaptainWhatsAppUrl(team) {
+      const digits = String(team.captainMobile || "").replace(/\D/g, "");
+      if (!digits || digits.length < 10) return "";
+      const waDigits = digits.length === 10 ? `91${digits}` : digits;
+      return `https://wa.me/${waDigits}?text=${encodeURIComponent(buildCaptainWhatsAppMessage(team))}`;
     }
 
     function updateCountersAndAdminSync(teams) {
@@ -1410,10 +1533,19 @@
       `;
     }
 
-    function getWhatsAppSvgIcon() {
+    function getWhatsAppSvgIcon(sizeClass = "h-3.5 w-3.5") {
       return `
-        <svg viewBox="0 0 32 32" class="h-4 w-4 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 32 32" class="${sizeClass} shrink-0" aria-hidden="true">
           <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.77 6.55L3 29l6.61-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.92 1.03 1.05-3.82-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.79-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.13 3.07 1.29 3.28.16.21 2.23 3.4 5.41 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
+        </svg>
+      `;
+    }
+
+    function getEditPencilSvgIcon() {
+      return `
+        <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
         </svg>
       `;
     }
@@ -1431,6 +1563,7 @@
         const matchesSearch =
           !queryText ||
           team.teamName.toLowerCase().includes(queryText) ||
+          team.captainName.toLowerCase().includes(queryText) ||
           team.captainMobile.toLowerCase().includes(queryText);
         const matchesStatus =
           activePaymentFilter === "all" || team.paymentStatus === activePaymentFilter;
@@ -1452,62 +1585,46 @@
             ? "border-2 border-emerald-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-emerald-500/10"
             : "border-2 border-red-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-red-500/10";
 
-          const paymentHighlight = isPaid
-            ? `<div class="mt-1.5 flex items-center justify-between gap-1">
-                 <span class="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300 sm:px-2 sm:text-[10px]">
-                   <span>✅</span>
-                   <span>Payment: Done</span>
-                 </span>
-               </div>`
-            : `<div class="mt-1.5 flex items-center justify-between gap-1">
-                 <span class="inline-flex items-center gap-1 rounded-md border border-red-500/40 bg-red-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-red-300 sm:px-2 sm:text-[10px]">
-                   <span>⏳</span>
-                   <span>Payment: Pending</span>
-                 </span>
-                 <button type="button"
-                         onclick="openWhatsAppNotifyModal(${team.slot})"
-                         title="Notify Payment Owner (+91 6303560843) on WhatsApp with Screenshot"
-                         class="inline-flex shrink-0 items-center justify-center rounded-md bg-[#25D366] p-1 text-slate-950 shadow-sm transition hover:brightness-110">
-                   ${getWhatsAppSvgIcon()}
-                 </button>
-               </div>`;
+          const captainWaUrl = buildCaptainWhatsAppUrl(team);
+          const contactRowHtml =
+            team.captainMobile && team.captainMobile !== "N/A"
+              ? `<div class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
+                   <span>Contact No:</span>
+                   <a href="tel:${escapeHtml(team.captainMobile.replace(/\s+/g, ""))}" class="font-bold text-amber-300 hover:underline">${escapeHtml(team.captainMobile)}</a>
+                   ${
+                     captainWaUrl
+                       ? `<a href="${escapeHtml(captainWaUrl)}"
+                             target="_blank" rel="noopener noreferrer"
+                             title="Message Captain on WhatsApp"
+                             class="inline-flex shrink-0 items-center justify-center rounded bg-[#25D366] p-0.5 text-slate-950 shadow-sm transition hover:brightness-110">
+                            ${getWhatsAppSvgIcon("h-3 w-3")}
+                          </a>`
+                       : ""
+                   }
+                 </div>`
+              : `<p class="mt-0.5 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
+                   Contact No: <span class="font-bold text-slate-400">N/A</span>
+                 </p>`;
 
-          let actionButtonHtml = "";
-          if (isAdminUser) {
-            if (isPaid) {
-              actionButtonHtml = `
-                <button onclick="handlePaymentStatusClick(${team.slot})" ${isBusy ? "disabled" : ""}
-                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-1.5 py-1 text-[9px] font-bold text-slate-200 transition hover:border-red-400 hover:text-red-300 disabled:opacity-50 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                  ${isBusy ? "..." : "↺ Pending"}
-                </button>
-              `;
-            } else {
-              actionButtonHtml = `
-                <button onclick="handlePaymentStatusClick(${team.slot})" ${isBusy ? "disabled" : ""}
-                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500 px-1.5 py-1 text-[9px] font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:opacity-50 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                  ${isBusy ? "..." : `✓ <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>`}
-                </button>
-              `;
-            }
-          } else {
-            if (isPaid) {
-              actionButtonHtml = `
-                <button onclick="handlePaymentStatusClick(${team.slot})"
-                        title="Admin only can change status"
-                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-1 text-[9px] font-bold text-emerald-300 transition hover:bg-emerald-500/25 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                  🔒 <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>
-                </button>
-              `;
-            } else {
-              actionButtonHtml = `
-                <button onclick="handlePaymentStatusClick(${team.slot})"
-                        title="Admin Google Login required to mark Payment Done"
-                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-700 bg-slate-900/95 px-1.5 py-1 text-[9px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                  🔒 <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>
-                </button>
-              `;
-            }
-          }
+          const paymentStatusRowHtml = `
+            <div class="mt-1.5 flex items-center justify-between gap-1">
+              <span class="inline-flex items-center gap-1 rounded-md border ${
+                isPaid
+                  ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                  : "border-red-500/40 bg-red-500/15 text-red-300"
+              } px-1.5 py-0.5 text-[8px] font-bold sm:text-[9px]">
+                <span>${isPaid ? "✅" : "⏳"}</span>
+                <span>${isPaid ? "Payment Done" : "Payment Pending"}</span>
+              </span>
+              <button type="button"
+                      onclick="openPaymentEditFlow(${team.slot})"
+                      ${isBusy ? "disabled" : ""}
+                      title="${isAdminUser ? "Edit Payment Status (Admin)" : "Admin login required to edit payment status"}"
+                      class="inline-flex shrink-0 items-center justify-center rounded-md border border-slate-700 bg-slate-800/90 p-1 text-amber-300 transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-50">
+                ${isBusy ? `<span class="text-[8px] font-bold">...</span>` : getEditPencilSvgIcon()}
+              </button>
+            </div>
+          `;
 
           return `
             <div class="flex flex-col justify-between rounded-xl ${cardTheme} p-2.5 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:p-3">
@@ -1530,27 +1647,31 @@
                   </p>
                 </div>
 
-                <p class="mt-1 flex flex-wrap items-baseline gap-x-1 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
-                  <span>Captain Mobile No:</span>
-                  ${
-                    team.captainMobile && team.captainMobile !== "N/A"
-                      ? `<a href="tel:${escapeHtml(team.captainMobile)}" class="font-bold text-amber-300 hover:underline">${escapeHtml(team.captainMobile)}</a>`
-                      : `<span class="font-bold text-slate-400">N/A</span>`
-                  }
+                <p class="mt-1 truncate text-[9px] font-semibold text-slate-400 sm:text-[11px]" title="${escapeHtml(team.captainName)}">
+                  Captain Name: <span class="font-bold ${team.captainName && team.captainName !== "N/A" ? "text-slate-100" : "text-slate-400"}">${escapeHtml(team.captainName || "N/A")}</span>
                 </p>
 
-                ${paymentHighlight}
+                ${contactRowHtml}
+
+                ${paymentStatusRowHtml}
               </div>
 
               <div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
-                <button onclick="openUpiModal(${team.slot})"
+                <button type="button"
+                        onclick="openUpiModal(${team.slot})"
                         title="Open PhonePe / UPI QR Scanner"
                         class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
                   ${getPhonePeSvgIcon()}
                   <span>UPI</span>
                 </button>
 
-                ${actionButtonHtml}
+                <button type="button"
+                        onclick="openWhatsAppNotifyModal(${team.slot})"
+                        title="Notify UPI Owner (+91 6303560843) on WhatsApp with Screenshot"
+                        class="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-[#25D366] px-1.5 py-1 text-[8.5px] font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                  ${getWhatsAppSvgIcon("h-3.5 w-3.5")}
+                  <span class="truncate">Notify UPI<span class="hidden sm:inline"> Owner</span></span>
+                </button>
               </div>
             </div>
           `;
@@ -1675,17 +1796,18 @@
       }
     }
 
-    async function toggleTeamPaymentStatus(slot) {
+    async function setTeamPaymentStatus(slot, nextStatus, nextUpi) {
       if (!isAdminUser || !auth.currentUser) {
-        openAdminPrompt();
-        return;
+        pendingPaymentEditSlot = slot;
+        openAdminPrompt("Only authorized Admins can change payment status. Please sign in with your Admin Google account.");
+        return false;
       }
       const teams = buildMergedTeams();
       const team = teams.find((t) => t.slot === slot);
-      if (!team || updatingSlots.has(slot)) return;
+      if (!team || updatingSlots.has(slot)) return false;
 
-      const nextStatus = team.paymentStatus === "paid" ? "pending" : "paid";
-      const nextUpi = nextStatus === "paid" ? "phonepe" : "";
+      const resolvedStatus = nextStatus === "paid" ? "paid" : "pending";
+      const resolvedUpi = resolvedStatus === "paid" ? (nextUpi === "upi" ? "upi" : "phonepe") : "";
       const docPath = `cksTeams/${team.id}`;
 
       updatingSlots.add(slot);
@@ -1698,35 +1820,128 @@
             slot: team.slot,
             teamName: team.teamName,
             registrationStatus: "registered",
-            paymentStatus: nextStatus,
+            paymentStatus: resolvedStatus,
             entryFee: 12000,
-            upiMethod: nextUpi,
+            upiMethod: resolvedUpi,
             registeredAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
             updatedByUid: auth.currentUser.uid
           });
         } else {
           await updateDoc(ref, {
-            paymentStatus: nextStatus,
-            upiMethod: nextUpi,
+            paymentStatus: resolvedStatus,
+            upiMethod: resolvedUpi,
             updatedAt: serverTimestamp(),
             updatedByUid: auth.currentUser.uid
           });
         }
 
         showToast(
-          `${team.teamName}: ${nextStatus === "paid" ? "Payment Done" : "Payment Pending"}`,
+          `${team.teamName}: ${resolvedStatus === "paid" ? "Payment Done" : "Payment Pending"}`,
           "success"
         );
         if (activeUpiSlot === slot) {
           renderUpiModalAdminAction(slot);
         }
+        return true;
       } catch (error) {
         showToast("Permission denied or network error updating status.", "error");
         handleFirestoreError(error, OperationType.UPDATE, docPath);
+        return false;
       } finally {
         updatingSlots.delete(slot);
         renderTeams();
+      }
+    }
+
+    async function toggleTeamPaymentStatus(slot) {
+      if (!isAdminUser || !auth.currentUser) {
+        pendingPaymentEditSlot = slot;
+        openAdminPrompt("Only authorized Admins can change payment status. Please sign in with your Admin Google account.");
+        return;
+      }
+      const team = buildMergedTeams().find((t) => t.slot === slot);
+      if (!team) return;
+      const nextStatus = team.paymentStatus === "paid" ? "pending" : "paid";
+      const nextUpi = nextStatus === "paid" ? "phonepe" : "";
+      await setTeamPaymentStatus(slot, nextStatus, nextUpi);
+    }
+
+    function openPaymentEditFlow(slot) {
+      if (!isAdminUser || !auth.currentUser) {
+        pendingPaymentEditSlot = slot;
+        openAdminPrompt("Only Admin can edit payment status. Sign in with an authorized Tournament Admin Google account below.");
+        return;
+      }
+      openAdminPaymentEditModal(slot);
+    }
+
+    function openAdminPaymentEditModal(slot) {
+      const team = buildMergedTeams().find((t) => t.slot === slot);
+      if (!team) return;
+      activeAdminEditSlot = slot;
+      const num = String(team.slot).padStart(2, "0");
+      const subtitleEl = document.getElementById("admin-edit-team-subtitle");
+      const captainEl = document.getElementById("admin-edit-captain-name");
+      const contactEl = document.getElementById("admin-edit-contact-no");
+      const statusSelect = document.getElementById("admin-edit-payment-select");
+      const upiSelect = document.getElementById("admin-edit-upi-select");
+
+      if (subtitleEl) subtitleEl.textContent = `Team #${num} • ${team.teamName}`;
+      if (captainEl) captainEl.textContent = team.captainName || "N/A";
+      if (contactEl) contactEl.textContent = team.captainMobile || "N/A";
+      if (statusSelect) statusSelect.value = team.paymentStatus === "paid" ? "paid" : "pending";
+      if (upiSelect) {
+        upiSelect.value = team.paymentStatus === "paid" ? (team.upiMethod || "phonepe") : "";
+      }
+
+      const modal = document.getElementById("admin-payment-edit-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeAdminPaymentEditModal() {
+      activeAdminEditSlot = null;
+      const modal = document.getElementById("admin-payment-edit-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function syncAdminEditUpiOption() {
+      const statusSelect = document.getElementById("admin-edit-payment-select");
+      const upiSelect = document.getElementById("admin-edit-upi-select");
+      if (!statusSelect || !upiSelect) return;
+      if (statusSelect.value === "paid" && !upiSelect.value) {
+        upiSelect.value = "phonepe";
+      } else if (statusSelect.value === "pending") {
+        upiSelect.value = "";
+      }
+    }
+
+    async function saveAdminPaymentEdit(event) {
+      if (event) event.preventDefault();
+      if (activeAdminEditSlot === null) return;
+      const statusSelect = document.getElementById("admin-edit-payment-select");
+      const upiSelect = document.getElementById("admin-edit-upi-select");
+      const saveBtn = document.getElementById("admin-edit-save-btn");
+      const nextStatus = statusSelect?.value === "paid" ? "paid" : "pending";
+      const nextUpi = nextStatus === "paid" ? (upiSelect?.value || "phonepe") : "";
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+      }
+      const ok = await setTeamPaymentStatus(activeAdminEditSlot, nextStatus, nextUpi);
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "✓ Save Status";
+      }
+      if (ok) {
+        closeAdminPaymentEditModal();
       }
     }
 
@@ -2061,12 +2276,17 @@
       fb.classList.add("hidden");
     }
 
-    function openAdminPrompt() {
+    function openAdminPrompt(customNotice = "") {
       clearAuthFeedback();
+      if (!customNotice) {
+        pendingPaymentEditSlot = null;
+      }
       const msgEl = document.getElementById("admin-only-message");
       if (currentUser && !isAdminUser) {
         const currentLabel = currentUser.email || "current account";
         msgEl.innerHTML = `Signed in as <strong class="text-white">${escapeHtml(currentLabel)}</strong> (view-only). Switch to <strong class="text-amber-300">${PRIMARY_ADMIN_EMAIL}</strong> or an authorized Co-Admin Google email to update payment statuses.`;
+      } else if (customNotice) {
+        msgEl.innerHTML = `${escapeHtml(customNotice)} (<strong class="text-amber-300">${PRIMARY_ADMIN_EMAIL}</strong> or Co-Admin email).`;
       } else {
         msgEl.innerHTML = `Sign in instantly with an authorized Tournament Admin Google account (<strong class="text-amber-300">${PRIMARY_ADMIN_EMAIL}</strong> or Co-Admin email).`;
       }
@@ -2076,6 +2296,7 @@
     }
 
     function closeAdminPrompt() {
+      pendingPaymentEditSlot = null;
       const modal = document.getElementById("admin-only-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
@@ -2090,8 +2311,12 @@
         const result = await signInWithPopup(auth, provider);
         const adminOk = await checkAdminStatus(result.user);
         if (adminOk) {
+          const slotToEdit = pendingPaymentEditSlot;
           closeAdminPrompt();
           showToast("Signed in as Tournament Admin.", "success");
+          if (slotToEdit !== null) {
+            openAdminPaymentEditModal(slotToEdit);
+          }
         } else {
           showAuthFeedback(
             `Account ${result.user.email} is not authorized as Admin. Use ${PRIMARY_ADMIN_EMAIL} or ask the primary admin to add your email via Co-Admin.`,
@@ -2256,13 +2481,447 @@
       renderTeams();
     }
 
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const radii = typeof r === "number" ? { tl: r, tr: r, br: r, bl: r } : r;
+      ctx.beginPath();
+      ctx.moveTo(x + radii.tl, y);
+      ctx.lineTo(x + w - radii.tr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radii.tr);
+      ctx.lineTo(x + w, y + h - radii.br);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - radii.br, y + h);
+      ctx.lineTo(x + radii.bl, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - radii.bl);
+      ctx.lineTo(x, y + radii.tl);
+      ctx.quadraticCurveTo(x, y, x + radii.tl, y);
+      ctx.closePath();
+    }
+
+    function loadCanvasImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function loadRosterBadgeImage() {
+      const img = await loadCanvasImage("images/cks_logo.png");
+      if (img && img.naturalWidth > 0) return img;
+      return null;
+    }
+
+    function drawFallbackCksCrest(ctx, x, y, size) {
+      const cx = x + size / 2;
+      const cy = y + size / 2;
+      const r = size * 0.44;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#76b837";
+      ctx.stroke();
+
+      ctx.fillStyle = "#14532d";
+      ctx.font = "900 17px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CKS", cx, cy + 1);
+      ctx.restore();
+    }
+
+    function renderRosterPdfPageCanvas(pageTeams, summary, pageIndex, totalPages, badgeImg) {
+      const W = 2200;
+      const H = 1555;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Dark navy radial gradient background matching roster template
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.3, 120, W * 0.5, H * 0.5, W * 0.8);
+      bgGrad.addColorStop(0, "#121c33");
+      bgGrad.addColorStop(0.55, "#0b1222");
+      bgGrad.addColorStop(1, "#070b15");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top gold accent bar
+      const topBarGrad = ctx.createLinearGradient(0, 0, W, 0);
+      topBarGrad.addColorStop(0, "#b45309");
+      topBarGrad.addColorStop(0.5, "#fbbf24");
+      topBarGrad.addColorStop(1, "#b45309");
+      ctx.fillStyle = topBarGrad;
+      ctx.fillRect(0, 0, W, 10);
+
+      // Subtle decorative corner diagonal lines
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.14)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(40 + i * 24, 18);
+        ctx.lineTo(18 + i * 24, 105);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(W - 40 - i * 24, 18);
+        ctx.lineTo(W - 18 - i * 24, 105);
+        ctx.stroke();
+      }
+
+      // Top pill: OFFICIAL REGISTERED TEAMS (24 / 24)
+      const pillW = 600;
+      const pillH = 44;
+      const pillX = (W - pillW) / 2;
+      const pillY = 34;
+      drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 22);
+      ctx.fillStyle = "rgba(30, 35, 52, 0.9)";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "700 20px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`◆  OFFICIAL REGISTERED TEAMS (${summary.total} / 24)  ◆`, W / 2, pillY + pillH / 2 + 1);
+
+      // Gold-bordered title banner
+      const bannerX = 56;
+      const bannerY = 98;
+      const bannerW = W - 112;
+      const bannerH = 92;
+      drawRoundedRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 18);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 38px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        "Sri ChennaKesavaSwamy Association | CKS Cricket Fever (CKS-2027) - Roster",
+        W / 2,
+        bannerY + bannerH / 2 + 2
+      );
+
+      // Summary pills (Paid, Pending, Exported On)
+      const chips = [
+        {
+          text: `Paid : ${summary.paid}`,
+          bg: "rgba(16, 185, 129, 0.16)",
+          border: "rgba(52, 211, 153, 0.6)",
+          color: "#34d399",
+          w: 190
+        },
+        {
+          text: `Pending : ${summary.pending}`,
+          bg: "rgba(245, 158, 11, 0.16)",
+          border: "rgba(251, 191, 36, 0.6)",
+          color: "#fbbf24",
+          w: 225
+        },
+        {
+          text: `Exported On : ${summary.exportedOn}`,
+          bg: "rgba(51, 65, 85, 0.42)",
+          border: "rgba(148, 163, 184, 0.45)",
+          color: "#cbd5e1",
+          w: 390
+        }
+      ];
+      const chipGap = 24;
+      const totalChipsW = chips.reduce((acc, c) => acc + c.w, 0) + chipGap * (chips.length - 1);
+      let chipX = (W - totalChipsW) / 2;
+      const chipY = 214;
+      const chipH = 44;
+
+      for (const chip of chips) {
+        drawRoundedRectPath(ctx, chipX, chipY, chip.w, chipH, 22);
+        ctx.fillStyle = chip.bg;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = chip.border;
+        ctx.stroke();
+        ctx.fillStyle = chip.color;
+        ctx.font = "700 21px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(chip.text, chipX + chip.w / 2, chipY + chipH / 2 + 1);
+        chipX += chip.w + chipGap;
+      }
+
+      // Main Table Container
+      const tblX = 56;
+      const tblY = 282;
+      const tblW = W - 112;
+      const headerH = 74;
+      const rowH = 92;
+      const tblH = headerH + pageTeams.length * rowH;
+
+      drawRoundedRectPath(ctx, tblX, tblY, tblW, tblH, 22);
+      ctx.fillStyle = "#0d1424";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(51, 65, 85, 0.75)";
+      ctx.stroke();
+
+      // Gold Table Header Bar
+      drawRoundedRectPath(ctx, tblX, tblY, tblW, headerH, { tl: 22, tr: 22, br: 0, bl: 0 });
+      const hdrGrad = ctx.createLinearGradient(tblX, tblY, tblX + tblW, tblY);
+      hdrGrad.addColorStop(0, "#f59e0b");
+      hdrGrad.addColorStop(0.5, "#fbbf24");
+      hdrGrad.addColorStop(1, "#f59e0b");
+      ctx.fillStyle = hdrGrad;
+      ctx.fill();
+
+      const colX = {
+        teamName: tblX + 40,
+        captain: tblX + 780,
+        mobile: tblX + 1310,
+        payment: tblX + tblW - 44
+      };
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 22px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const hdrMidY = tblY + headerH / 2 + 1;
+      ctx.fillText("TEAM NAME", colX.teamName, hdrMidY);
+      ctx.fillText("TEAM CAPTAIN", colX.captain, hdrMidY);
+      ctx.fillText("MOBILE NO", colX.mobile, hdrMidY);
+      ctx.textAlign = "right";
+      ctx.fillText("PAYMENT", colX.payment, hdrMidY);
+
+      // Table Rows
+      pageTeams.forEach((team, i) => {
+        const ry = tblY + headerH + i * rowH;
+        const midY = ry + rowH / 2 + 1;
+        const isLast = i === pageTeams.length - 1;
+
+        if (i % 2 === 1) {
+          if (isLast) {
+            drawRoundedRectPath(ctx, tblX + 2, ry, tblW - 4, rowH - 2, { tl: 0, tr: 0, br: 20, bl: 20 });
+            ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+            ctx.fillRect(tblX + 2, ry, tblW - 4, rowH);
+          }
+        }
+
+        if (i > 0) {
+          ctx.strokeStyle = "rgba(30, 41, 59, 0.9)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tblX + 24, ry);
+          ctx.lineTo(tblX + tblW - 24, ry);
+          ctx.stroke();
+        }
+
+        // Badge icon + Team Name
+        const iconSize = 54;
+        const iconX = colX.teamName;
+        const iconY = midY - iconSize / 2;
+        ctx.save();
+        drawRoundedRectPath(ctx, iconX, iconY, iconSize, iconSize, 10);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.clip();
+        if (badgeImg) {
+          try {
+            ctx.drawImage(badgeImg, iconX + 2, iconY + 2, iconSize - 4, iconSize - 4);
+          } catch {
+            drawFallbackCksCrest(ctx, iconX, iconY, iconSize);
+          }
+        } else {
+          drawFallbackCksCrest(ctx, iconX, iconY, iconSize);
+        }
+        ctx.restore();
+
+        // Team Name
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 25px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(String(team.teamName || "").toUpperCase(), iconX + iconSize + 20, midY);
+
+        // Team Captain
+        const captainLabel = String(team.captainName || "N/A").toUpperCase();
+        ctx.fillStyle = captainLabel === "N/A" ? "#64748b" : "#94a3b8";
+        ctx.font = "600 24px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(captainLabel, colX.captain, midY);
+
+        // Mobile No
+        const mobileLabel = String(team.captainMobile || "N/A");
+        ctx.fillStyle = mobileLabel === "N/A" ? "#64748b" : "#f8fafc";
+        ctx.font = "700 25px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(mobileLabel, colX.mobile, midY);
+
+        // Payment Status
+        const isPaid = team.paymentStatus === "paid";
+        ctx.textAlign = "right";
+        ctx.fillStyle = isPaid ? "#34d399" : "#f97316";
+        ctx.font = "800 25px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(isPaid ? "PAID" : "PENDING", colX.payment, midY);
+      });
+
+      // Footer
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 18px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.fillText("CKS Cricket Fever 2027 • Entry Fee: ₹12,000 • Sri ChennaKesavaSwamy Association", 64, H - 30);
+
+      ctx.textAlign = "right";
+      ctx.fillText(`Page ${pageIndex + 1} of ${totalPages}`, W - 64, H - 30);
+
+      return canvas;
+    }
+
+    function buildMultiPagePdfBlob(canvases) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+
+      const pushBytes = (bytes) => {
+        chunks.push(bytes);
+        byteOffset += bytes.length;
+      };
+      const pushStr = (str) => {
+        pushBytes(encoder.encode(str));
+      };
+
+      pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+
+      const pageCount = canvases.length;
+      const totalObjs = 2 + pageCount * 3;
+      const offsets = new Array(totalObjs + 1).fill(0);
+      const pageObjIds = [];
+      for (let i = 0; i < pageCount; i++) {
+        pageObjIds.push(5 + i * 3);
+      }
+
+      // Obj 1: Catalog
+      offsets[1] = byteOffset;
+      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      // Obj 2: Pages
+      offsets[2] = byteOffset;
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageCount} >>\nendobj\n`);
+
+      // A4 Landscape in points (842 x 595)
+      const ptW = 842;
+      const ptH = 595;
+
+      for (let i = 0; i < pageCount; i++) {
+        const canvas = canvases[i];
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.93);
+        const base64 = dataUrl.split(",")[1];
+        const binStr = atob(base64);
+        const jpgBytes = new Uint8Array(binStr.length);
+        for (let b = 0; b < binStr.length; b++) {
+          jpgBytes[b] = binStr.charCodeAt(b);
+        }
+
+        const imgObjId = 3 + i * 3;
+        const contentObjId = 4 + i * 3;
+        const pageObjId = 5 + i * 3;
+
+        offsets[imgObjId] = byteOffset;
+        pushStr(
+          `${imgObjId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`
+        );
+        pushBytes(jpgBytes);
+        pushStr("\nendstream\nendobj\n");
+
+        const contentStream = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
+        offsets[contentObjId] = byteOffset;
+        pushStr(`${contentObjId} 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+        offsets[pageObjId] = byteOffset;
+        pushStr(
+          `${pageObjId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${imgObjId} 0 R >> >> /Contents ${contentObjId} 0 R >>\nendobj\n`
+        );
+      }
+
+      const xrefOffset = byteOffset;
+      pushStr(`xref\n0 ${totalObjs + 1}\n`);
+      pushStr("0000000000 65535 f \n");
+      for (let id = 1; id <= totalObjs; id++) {
+        pushStr(`${String(offsets[id]).padStart(10, "0")} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    async function exportAllTeamsRosterPdf() {
+      const btn = document.getElementById("export-teams-pdf-btn");
+      const originalHtml = btn ? btn.innerHTML : "";
+      try {
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = `<span>Generating Roster PDF...</span>`;
+        }
+        const teams = buildMergedTeams();
+        const paid = teams.filter((t) => t.paymentStatus === "paid").length;
+        const pending = teams.length - paid;
+        const now = new Date();
+        const exportedOn = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        const summary = {
+          total: teams.length,
+          paid,
+          pending,
+          exportedOn
+        };
+
+        const badgeImg = await loadRosterBadgeImage();
+        const pageSize = 12;
+        const pageChunks = [];
+        for (let i = 0; i < teams.length; i += pageSize) {
+          pageChunks.push(teams.slice(i, i + pageSize));
+        }
+        const canvases = pageChunks.map((chunk, idx) =>
+          renderRosterPdfPageCanvas(chunk, summary, idx, pageChunks.length, badgeImg)
+        );
+        const pdfBlob = buildMultiPagePdfBlob(canvases);
+        const blobUrl = URL.createObjectURL(pdfBlob);
+
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = `CKS-2027-Teams-Roster.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+        showToast("Exported CKS-2027-Teams-Roster.pdf (24 teams).", "success");
+      } catch (err) {
+        console.error("Roster PDF export error:", err);
+        showToast("Failed to export teams roster PDF.", "error");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+    }
+
     window.renderTeams = renderTeams;
     window.setPaymentFilter = setPaymentFilter;
+    window.exportAllTeamsRosterPdf = exportAllTeamsRosterPdf;
     window.openUpiModal = openUpiModal;
     window.closeUpiModal = closeUpiModal;
     window.openWhatsAppNotifyModal = openWhatsAppNotifyModal;
     window.closeWhatsAppNotifyModal = closeWhatsAppNotifyModal;
     window.handlePaymentStatusClick = toggleTeamPaymentStatus;
+    window.openPaymentEditFlow = openPaymentEditFlow;
+    window.openAdminPaymentEditModal = openAdminPaymentEditModal;
+    window.closeAdminPaymentEditModal = closeAdminPaymentEditModal;
+    window.syncAdminEditUpiOption = syncAdminEditUpiOption;
+    window.saveAdminPaymentEdit = saveAdminPaymentEdit;
     window.handleScreenshotSelect = handleScreenshotSelect;
     window.clearSelectedScreenshot = clearSelectedScreenshot;
     window.sharePaymentScreenshot = sharePaymentScreenshot;
