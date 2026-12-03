@@ -133,6 +133,94 @@
         }
       },
       "required": ["nextSlot"]
+    },
+    "CksTeam": {
+      "title": "CksTeam",
+      "description": "Confirmed team slot (1 to 24) for CKS Cricket Fever 2027 with registration and admin-controlled UPI/PhonePe payment status.",
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "description": "Sequential slot number from 1 to 24."
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Official confirmed team name."
+        },
+        "registrationStatus": {
+          "type": "string",
+          "enum": ["registered"],
+          "description": "Registration status of the confirmed team."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending", "paid"],
+          "description": "Fee payment status controlled exclusively by admin (pending or paid)."
+        },
+        "entryFee": {
+          "type": "integer",
+          "description": "Tournament entry fee amount in INR (12000)."
+        },
+        "upiMethod": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": ["phonepe", "upi", ""],
+          "description": "UPI payment channel label used when marked paid."
+        },
+        "registeredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when team slot was initialized in Firestore."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status update."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin who last updated the record."
+        }
+      },
+      "required": [
+        "slot",
+        "teamName",
+        "registrationStatus",
+        "paymentStatus",
+        "entryFee",
+        "registeredAt",
+        "updatedAt"
+      ]
+    },
+    "AdminEmailGrant": {
+      "title": "AdminEmailGrant",
+      "description": "Additional verified Google email address authorized by the primary admin for tournament payment management.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
+          "description": "Normalized lowercase Google email address granted admin access."
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the primary admin who granted access."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the co-admin email grant was created."
+        }
+      },
+      "required": ["email", "addedByUid", "addedAt"]
     }
   },
   "firestore": {
@@ -155,6 +243,14 @@
     "/registrationMeta/{metaId}": {
       "schema": { "$ref": "#/entities/RegistrationSequence" },
       "description": "Registration sequence metadata document at registrationMeta/sequence."
+    },
+    "/cksTeams/{teamId}": {
+      "schema": { "$ref": "#/entities/CksTeam" },
+      "description": "Confirmed 24 teams for CKS Cricket Fever 2027 (slot-1 through slot-24) with Registered and Payment Pending/Paid status managed by admin only."
+    },
+    "/adminEmails/{emailId}": {
+      "schema": { "$ref": "#/entities/AdminEmailGrant" },
+      "description": "Co-admin verified Google email allowlist managed exclusively by the primary admin."
     }
   }
 }

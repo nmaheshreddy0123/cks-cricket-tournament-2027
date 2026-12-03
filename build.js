@@ -20,6 +20,10 @@ fs.cpSync(sourceImages, distImages, {
   recursive: true,
   filter: (sourcePath) => path.basename(sourcePath) !== 'README.md',
 });
+const sourcePublicAssets = path.join(root, 'public', 'assets');
+if (fs.existsSync(sourcePublicAssets)) {
+  fs.cpSync(sourcePublicAssets, path.join(dist, 'public', 'assets'), { recursive: true });
+}
 fs.copyFileSync(path.join(root, 'firebase-applet-config.json'), path.join(dist, 'firebase-applet-config.json'));
 
 // Keep source URLs rooted at /images locally while making them deploy-safe.

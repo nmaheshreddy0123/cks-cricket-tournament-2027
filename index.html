@@ -237,23 +237,7 @@
           <span class="h-2 w-2 animate-ping rounded-full bg-red-600"></span>
           <span>Live on CricHeroes</span>
         </a>
-
-        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
-                class="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-sm font-bold text-slate-300 lg:hidden">
-          ☰
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden flex-col gap-3 border-t border-slate-800 bg-slate-950 px-5 py-4 text-sm font-medium text-slate-300 lg:hidden">
-      <a href="#dates" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Dates</a>
-      <a href="#prizes" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Prizes &amp; Awards</a>
-      <a href="#teams" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">24 Teams</a>
-      <a href="#schedule" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Match Schedule</a>
-      <a href="#venue" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Gallery, Videos &amp; Google Map</a>
-      <a href="#history" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Tournament History</a>
-      <a href="#sponsors" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber-400">Sponsors &amp; Supporters</a>
     </div>
   </nav>
 
@@ -528,24 +512,49 @@
 
   <!-- ==================== 6. REGISTERED TEAMS (ALL 24 CONFIRMED) ==================== -->
   <section id="teams" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Official 2027 Lineup</span>
         <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">REGISTERED TEAMS (24/24)</h2>
-        <p class="mt-1 text-xs text-slate-400">Format: League Stage → Top 2 teams qualify to knockouts</p>
+        <p class="mt-1 text-xs text-slate-400">Format: League Stage → Top 2 teams qualify to knockouts • Entry Fee: ₹12,000 via PhonePe / UPI</p>
       </div>
 
-      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-        <input type="text" id="team-search" oninput="renderTeams(this.value)"
+      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <input type="text" id="team-search" oninput="renderTeams()"
                placeholder="🔍 Search your team..."
-               class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:w-56" />
-        <span class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-center text-xs font-bold text-emerald-400">
-          ✅ All 24 Slots Confirmed
-        </span>
+               class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none sm:w-52" />
+
+        <div id="admin-auth-controls" class="flex flex-wrap items-center gap-2">
+          <button id="admin-login-btn" onclick="openAdminPrompt()"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+            🔐 Admin Login
+          </button>
+        </div>
       </div>
     </div>
 
-    <div id="teams-grid" class="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"></div>
+    <!-- Live Payment Status Filters & Admin Sync -->
+    <div class="mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:flex-row sm:items-center">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setPaymentFilter('all', this)" class="payment-filter-btn rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition">
+          All Registered (<span id="count-all">24</span>)
+        </button>
+        <button onclick="setPaymentFilter('pending', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-red-400 transition hover:bg-slate-700">
+          ⏳ Payment Pending (<span id="count-pending">24</span>)
+        </button>
+        <button onclick="setPaymentFilter('paid', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-emerald-400 transition hover:bg-slate-700">
+          ✅ Payment Done (<span id="count-paid">0</span>)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button id="seed-teams-btn" onclick="seedConfirmedTeamsToFirebase()" class="hidden rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400">
+          ☁️ Sync 24 Teams to Firebase
+        </button>
+      </div>
+    </div>
+
+    <div id="teams-grid" class="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"></div>
   </section>
 
   <!-- ==================== 7. MATCH SCHEDULE & CRICHEROES ==================== -->
@@ -919,75 +928,172 @@
     </div>
   </div>
 
+  <!-- ==================== PHONEPE / UPI PAYMENT MODAL ==================== -->
+  <div id="upi-payment-modal" onclick="closeUpiModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-4">
+    <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-purple-500/45 bg-slate-900 p-4 shadow-2xl sm:p-6" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5f259f] text-lg font-extrabold text-white shadow-md">पे</span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">PhonePe / UPI Payment</h3>
+            <p id="upi-modal-team" class="text-xs font-semibold text-amber-400">Team #01 • Team Name</p>
+          </div>
+        </div>
+        <button onclick="closeUpiModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <div class="rounded-xl border border-slate-800 bg-slate-950 p-3.5 text-center">
+        <div class="mb-2 flex items-center justify-center gap-2 text-xs font-bold text-purple-300">
+          <span class="rounded bg-[#5f259f] px-2.5 py-0.5 text-white">PhonePe</span>
+          <span class="rounded bg-slate-800 px-2 py-0.5 text-slate-200">UPI QR</span>
+          <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-emerald-300">₹12,000</span>
+        </div>
+        <img src="public/assets/aistudio/WhatsApp_Image_2026-12-03_at_3.37.40_PM_3acbde45.jpeg"
+             alt="PhonePe Accepted Here - Mr A NAVEEN QR Code"
+             class="mx-auto my-2 max-h-72 w-auto rounded-xl border-2 border-purple-500/40 bg-white object-contain p-1 shadow-lg" />
+        <p class="text-xs font-bold text-slate-100">Mr A NAVEEN • PhonePe Accepted Here</p>
+        <p class="mt-1 text-[11px] text-slate-400">After paying ₹12,000, tap the WhatsApp icon on your team card to attach screenshot &amp; notify UPI owner.</p>
+      </div>
+
+      <div id="upi-modal-admin-actions" class="mt-3 flex flex-col gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP NOTIFY PAYMENT OWNER MODAL ==================== -->
+  <div id="whatsapp-notify-modal" onclick="closeWhatsAppNotifyModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-4">
+    <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-emerald-500/45 bg-slate-900 p-4 shadow-2xl sm:p-6" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-slate-950 shadow-md">
+            <svg viewBox="0 0 32 32" class="h-5 w-5" aria-hidden="true">
+              <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.77 6.55L3 29l6.61-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.92 1.03 1.05-3.82-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.79-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.13 3.07 1.29 3.28.16.21 2.23 3.4 5.41 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Notify Payment Details :</h3>
+            <p id="wa-modal-team" class="text-xs font-semibold text-amber-400">Team#01 . Team Name</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeWhatsAppNotifyModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <!-- Attach Payment Screenshot & Notify -->
+      <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5 space-y-3">
+        <div>
+          <label class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-slate-900 px-3 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500 hover:text-slate-950">
+            📎 Attach Payment Screenshot
+            <input id="upi-screenshot-input" type="file" accept="image/*" class="hidden" onchange="handleScreenshotSelect(this)" />
+          </label>
+        </div>
+
+        <div id="upi-screenshot-preview-wrap" class="hidden flex-col gap-2 rounded-lg border border-slate-800 bg-slate-950 p-2.5">
+          <div class="flex items-center gap-2.5">
+            <img id="upi-screenshot-preview" src="" alt="Attached Payment Screenshot" class="h-14 w-14 shrink-0 rounded-md border border-emerald-500/40 object-cover" />
+            <div class="min-w-0 flex-1">
+              <p id="upi-screenshot-name" class="truncate text-[11px] font-bold text-white">screenshot.jpg</p>
+              <p id="upi-screenshot-ready-hint" class="text-[10px] text-emerald-400">Attached image ready</p>
+            </div>
+            <button type="button" onclick="copyAttachedScreenshotNow()"
+                    class="shrink-0 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-[10px] font-bold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300">
+              📋 Copy Image
+            </button>
+            <button type="button" onclick="clearSelectedScreenshot()" class="text-xs font-bold text-slate-400 hover:text-red-400">✕</button>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold text-slate-300">Message</p>
+          <pre id="upi-screenshot-message-preview" class="whitespace-pre-wrap rounded-lg border border-slate-800 bg-slate-950 px-3 py-2.5 font-sans text-[11px] leading-relaxed text-slate-200"></pre>
+        </div>
+
+        <a id="upi-whatsapp-notify-link"
+           href="https://wa.me/916303560843"
+           target="_blank" rel="noopener noreferrer"
+           onclick="return handleWhatsAppLinkClick(event)"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:brightness-105">
+          <svg viewBox="0 0 32 32" class="h-4 w-4 shrink-0" aria-hidden="true">
+            <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.77 6.55L3 29l6.61-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.92 1.03 1.05-3.82-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.79-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.13 3.07 1.29 3.28.16.21 2.23 3.4 5.41 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
+          </svg>
+          <span id="upi-whatsapp-link-label">Notify Payment Owner</span>
+        </a>
+        <a id="upi-whatsapp-fallback-link" href="https://wa.me/916303560843" target="_blank" rel="noopener noreferrer" class="hidden" aria-hidden="true"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (GOOGLE SIGN-IN ONLY) ==================== -->
+  <div id="admin-only-modal" onclick="closeAdminPrompt()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15 text-lg">🔒</div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Admin Google Login</h3>
+            <p class="text-[11px] text-slate-400">Only authorized Admin emails can mark Payment Done / Pending</p>
+          </div>
+        </div>
+        <button onclick="closeAdminPrompt()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <p id="admin-only-message" class="mb-4 text-xs leading-relaxed text-slate-300">
+        Sign in instantly with an authorized Tournament Admin Google account (<strong class="text-amber-300">nmaheshreddy0123@gmail.com</strong> or Co-Admin email).
+      </p>
+
+      <div id="admin-login-methods" class="space-y-3">
+        <button onclick="adminSignInWithGoogle()" class="gold-gradient flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-105 whitespace-nowrap">
+          🔐 Continue with Google
+        </button>
+
+        <p class="text-center text-[11px] text-slate-400">
+          Primary Admin (<span class="text-slate-200">nmaheshreddy0123@gmail.com</span>) can add or remove a Co-Admin email after signing in.
+        </p>
+
+        <div id="admin-auth-feedback" class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-2.5 text-[11px] leading-relaxed text-red-200"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CO-ADMIN EMAIL MODAL (PRIMARY ADMIN ONLY) ==================== -->
+  <div id="co-admin-modal" onclick="closeCoAdminModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/15 text-lg">👥</div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Manage Co-Admin Email</h3>
+            <p class="text-[11px] text-slate-400">Grant another Google email admin access alongside nmaheshreddy0123@gmail.com</p>
+          </div>
+        </div>
+        <button onclick="closeCoAdminModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="addCoAdminEmail(event)" class="space-y-2.5">
+        <label for="co-admin-email-input" class="block text-[11px] font-bold text-slate-300">Add Admin Google Email ID</label>
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <input id="co-admin-email-input" type="email" required maxlength="128"
+                 placeholder="example@gmail.com"
+                 class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+          <button id="add-co-admin-btn" type="submit"
+                  class="gold-gradient shrink-0 rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-105 whitespace-nowrap">
+            + Add Email
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-4 border-t border-slate-800 pt-3">
+        <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Authorized Co-Admin Emails</p>
+        <div id="co-admin-list" class="space-y-2 text-xs text-slate-300"></div>
+      </div>
+
+      <p id="co-admin-feedback" class="mt-3 hidden rounded-xl border border-red-500/40 bg-red-950/30 p-2.5 text-[11px] leading-relaxed text-red-200"></p>
+    </div>
+  </div>
+
+  <!-- ==================== STATUS TOAST ==================== -->
+  <div id="status-toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-xs rounded-xl border border-slate-700 bg-slate-900/95 px-4 py-3 text-xs font-semibold text-white shadow-2xl backdrop-blur-md"></div>
+
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    function toggleMobileMenu() {
-      const menu = document.getElementById("mobile-menu");
-      const btn = document.getElementById("mobile-menu-btn");
-      const isHidden = menu.classList.contains("hidden");
-      if (isHidden) {
-        menu.classList.remove("hidden");
-        menu.classList.add("flex");
-        btn.innerText = "✕";
-      } else {
-        menu.classList.add("hidden");
-        menu.classList.remove("flex");
-        btn.innerText = "☰";
-      }
-    }
-
-    const teamsList = [
-      "Chennareddy Palli-A",
-      "Chennareddy Palli-B",
-      "Jangalapalli",
-      "Govindareddypalli",
-      "Chinnabapanapalli",
-      "Dalavaipalli",
-      "Thimmireddypalli",
-      "Valasanellepalli",
-      "Onturu",
-      "Nagurupalli",
-      "SS Konda",
-      "Avalakandiga",
-      "Peddakondepalli",
-      "Krishnampalli",
-      "Bodapur",
-      "Varadharajapuram",
-      "Venugopalapuram",
-      "Kuppanapalli",
-      "Aravachenupalli",
-      "Battujanganapalli",
-      "Menatampalli",
-      "Balaganganapalli",
-      "Gaddampalli",
-      "Settivanatham"
-    ];
-
-    function renderTeams(filterText = "") {
-      const teamsGrid = document.getElementById("teams-grid");
-      teamsGrid.innerHTML = "";
-      const query = filterText.trim().toLowerCase();
-
-      teamsList.forEach((teamName, index) => {
-        if (query && !teamName.toLowerCase().includes(query)) return;
-        const num = String(index + 1).padStart(2, "0");
-        teamsGrid.innerHTML += `
-          <div class="rounded-xl border border-emerald-500/35 bg-slate-900 p-3.5 shadow-md transition hover:border-amber-400">
-            <div class="mb-2 flex items-center justify-between">
-              <span class="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-amber-400">#${num}</span>
-              <span class="h-2 w-2 rounded-full bg-emerald-400" title="Confirmed Team"></span>
-            </div>
-            <h4 class="text-sm font-bold leading-snug text-white">${teamName}</h4>
-            <p class="mt-1 text-[11px] text-emerald-400">Confirmed Squad</p>
-          </div>
-        `;
-      });
-
-      if (!teamsGrid.innerHTML) {
-        teamsGrid.innerHTML = `<p class="col-span-full py-6 text-center text-sm text-slate-400">No team found matching "${filterText}".</p>`;
-      }
-    }
-    renderTeams();
 
     const tournamentStart = new Date("Jan 10, 2027 07:00:00").getTime();
     function updateCountdown() {
@@ -1077,6 +1183,1171 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
+  </script>
+
+  <!-- ==================== FIREBASE REAL-TIME TEAMS & ADMIN ENGINE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      getDocFromServer,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      writeBatch,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const DEFAULT_TEAMS = [
+      "Chennareddy Palli-A",
+      "Chennareddy Palli-B",
+      "Jangalapalli",
+      "Govindareddypalli",
+      "Chinnabapanapalli",
+      "Dalavaipalli",
+      "Thimmireddypalli",
+      "Valasanellepalli",
+      "Onturu",
+      "Nagurupalli",
+      "SS Konda",
+      "Avalakandiga",
+      "Peddakondepalli",
+      "Krishnampalli",
+      "Bodapur",
+      "Varadharajapuram",
+      "Venugopalapuram",
+      "Kuppanapalli",
+      "Aravachenupalli",
+      "Battujanganapalli",
+      "Menatampalli",
+      "Balaganganapalli",
+      "Gaddampalli",
+      "Settivanatham"
+    ];
+
+    const DEFAULT_CAPTAIN_MOBILES = [
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A",
+      "9448082816",
+      "7411132445",
+      "7013471094",
+      "7288078568",
+      "7899345724",
+      "8247705130",
+      "9133707529",
+      "8123638747",
+      "9110847301",
+      "9505701876",
+      "9113003262",
+      "9731450758",
+      "9951023769",
+      "9381733981",
+      "9482102365",
+      "8106923021",
+      "9972804839",
+      "8985660775",
+      "8951067228",
+      "9502926908"
+    ];
+
+    const PRIMARY_ADMIN_EMAIL = "nmaheshreddy0123@gmail.com";
+    const EXTRA_ADMIN_EMAILS = [];
+    const EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+    const UPI_OWNER_WHATSAPP = "916303560843";
+
+    const OperationType = {
+      CREATE: "create",
+      UPDATE: "update",
+      DELETE: "delete",
+      LIST: "list",
+      GET: "get",
+      WRITE: "write"
+    };
+
+    let app;
+    let db;
+    let auth;
+    let currentUser = null;
+    let isAdminUser = false;
+    let isPrimaryAdminUser = false;
+    let coAdminEmails = [];
+    let activePaymentFilter = "all";
+    let firestoreDocsBySlot = new Map();
+    let updatingSlots = new Set();
+    let activeUpiSlot = null;
+    let activeWhatsAppSlot = null;
+    let selectedScreenshotFile = null;
+    let preparedClipboardPngBlob = null;
+    let preparedSharePngFile = null;
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message, tone = "info") {
+      const toast = document.getElementById("status-toast");
+      if (!toast) return;
+      const borderClass =
+        tone === "success"
+          ? "border-emerald-500/60 text-emerald-200"
+          : tone === "error"
+          ? "border-red-500/60 text-red-200"
+          : "border-amber-500/50 text-amber-100";
+      toast.className = `pointer-events-none fixed bottom-5 right-5 z-50 max-w-xs rounded-xl border bg-slate-900/95 px-4 py-3 text-xs font-semibold shadow-2xl backdrop-blur-md ${borderClass}`;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3600);
+    }
+
+    function handleFirestoreError(error, operationType, path) {
+      const user = auth?.currentUser;
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: user?.uid || null,
+          email: user?.email || null,
+          phoneNumber: user?.phoneNumber || null,
+          emailVerified: user?.emailVerified ?? null,
+          isAnonymous: user?.isAnonymous ?? null,
+          tenantId: user?.tenantId || null,
+          providerInfo:
+            user?.providerData?.map((provider) => ({
+              providerId: provider.providerId,
+              email: provider.email,
+              phoneNumber: provider.phoneNumber
+            })) || []
+        },
+        operationType,
+        path
+      };
+      console.error("Firestore Error: ", JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    function buildMergedTeams() {
+      return DEFAULT_TEAMS.map((defaultName, idx) => {
+        const slot = idx + 1;
+        const slotId = `slot-${slot}`;
+        const remote = firestoreDocsBySlot.get(slot);
+        return {
+          slot,
+          id: slotId,
+          teamName: remote?.teamName || defaultName,
+          captainMobile: remote?.captainMobile || DEFAULT_CAPTAIN_MOBILES[idx] || "N/A",
+          registrationStatus: remote?.registrationStatus || "registered",
+          paymentStatus: remote?.paymentStatus === "paid" ? "paid" : "pending",
+          entryFee: 12000,
+          upiMethod: remote?.upiMethod || "",
+          inFirestore: Boolean(remote)
+        };
+      });
+    }
+
+    function buildWhatsAppNotifyMessage(team) {
+      const num = String(team.slot).padStart(2, "0");
+      return `Hello CKS-2027 UPI owner,\n\nTeam Slot #${num},\nTeam Name: ${team.teamName},\n\nPlease find the attached payment screenshot.`;
+    }
+
+    function buildWhatsAppNotifyUrl(team) {
+      const msg = buildWhatsAppNotifyMessage(team);
+      return `https://wa.me/${UPI_OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function updateCountersAndAdminSync(teams) {
+      const total = teams.length;
+      const paidCount = teams.filter((t) => t.paymentStatus === "paid").length;
+      const pendingCount = total - paidCount;
+      const syncedCount = teams.filter((t) => t.inFirestore).length;
+
+      const allEl = document.getElementById("count-all");
+      const pendingEl = document.getElementById("count-pending");
+      const paidEl = document.getElementById("count-paid");
+      if (allEl) allEl.textContent = String(total);
+      if (pendingEl) pendingEl.textContent = String(pendingCount);
+      if (paidEl) paidEl.textContent = String(paidCount);
+
+      const seedBtn = document.getElementById("seed-teams-btn");
+      if (seedBtn) {
+        if (isAdminUser && syncedCount < total) {
+          seedBtn.classList.remove("hidden");
+        } else {
+          seedBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    function getPhonePeSvgIcon() {
+      return `
+        <svg viewBox="0 0 32 32" class="h-4 w-4 shrink-0" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="#ffffff" fill-opacity="0.18"/>
+          <path d="M10.5 11.2h11v2.1h-2.5v7.5h-2.3v-7.5h-2.7v2.4c0 1.4.6 2.1 1.7 2.1.4 0 .7-.1 1-.2l.4 1.9c-.6.2-1.3.4-2 .4-2.2 0-3.4-1.3-3.4-4v-2.6h-1.2v-2.1z" fill="#ffffff"/>
+        </svg>
+      `;
+    }
+
+    function getWhatsAppSvgIcon() {
+      return `
+        <svg viewBox="0 0 32 32" class="h-4 w-4 shrink-0" aria-hidden="true">
+          <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.77 6.55L3 29l6.61-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.92 1.03 1.05-3.82-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.79-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.13 3.07 1.29 3.28.16.21 2.23 3.4 5.41 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
+        </svg>
+      `;
+    }
+
+    function renderTeams() {
+      const teamsGrid = document.getElementById("teams-grid");
+      if (!teamsGrid) return;
+
+      const searchInput = document.getElementById("team-search");
+      const queryText = (searchInput?.value || "").trim().toLowerCase();
+      const allTeams = buildMergedTeams();
+      updateCountersAndAdminSync(allTeams);
+
+      const filtered = allTeams.filter((team) => {
+        const matchesSearch =
+          !queryText ||
+          team.teamName.toLowerCase().includes(queryText) ||
+          team.captainMobile.toLowerCase().includes(queryText);
+        const matchesStatus =
+          activePaymentFilter === "all" || team.paymentStatus === activePaymentFilter;
+        return matchesSearch && matchesStatus;
+      });
+
+      if (filtered.length === 0) {
+        teamsGrid.innerHTML = `<p class="col-span-full rounded-2xl border border-slate-800 bg-slate-900/60 py-8 text-center text-sm text-slate-400">No teams found matching your filter.</p>`;
+        return;
+      }
+
+      teamsGrid.innerHTML = filtered
+        .map((team) => {
+          const num = String(team.slot).padStart(2, "0");
+          const isPaid = team.paymentStatus === "paid";
+          const isBusy = updatingSlots.has(team.slot);
+
+          const cardTheme = isPaid
+            ? "border-2 border-emerald-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-emerald-500/10"
+            : "border-2 border-red-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-red-500/10";
+
+          const paymentHighlight = isPaid
+            ? `<div class="mt-1.5 flex items-center justify-between gap-1">
+                 <span class="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300 sm:px-2 sm:text-[10px]">
+                   <span>✅</span>
+                   <span>Payment: Done</span>
+                 </span>
+               </div>`
+            : `<div class="mt-1.5 flex items-center justify-between gap-1">
+                 <span class="inline-flex items-center gap-1 rounded-md border border-red-500/40 bg-red-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-red-300 sm:px-2 sm:text-[10px]">
+                   <span>⏳</span>
+                   <span>Payment: Pending</span>
+                 </span>
+                 <button type="button"
+                         onclick="openWhatsAppNotifyModal(${team.slot})"
+                         title="Notify Payment Owner (+91 6303560843) on WhatsApp with Screenshot"
+                         class="inline-flex shrink-0 items-center justify-center rounded-md bg-[#25D366] p-1 text-slate-950 shadow-sm transition hover:brightness-110">
+                   ${getWhatsAppSvgIcon()}
+                 </button>
+               </div>`;
+
+          let actionButtonHtml = "";
+          if (isAdminUser) {
+            if (isPaid) {
+              actionButtonHtml = `
+                <button onclick="handlePaymentStatusClick(${team.slot})" ${isBusy ? "disabled" : ""}
+                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-1.5 py-1 text-[9px] font-bold text-slate-200 transition hover:border-red-400 hover:text-red-300 disabled:opacity-50 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                  ${isBusy ? "..." : "↺ Pending"}
+                </button>
+              `;
+            } else {
+              actionButtonHtml = `
+                <button onclick="handlePaymentStatusClick(${team.slot})" ${isBusy ? "disabled" : ""}
+                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-emerald-500 px-1.5 py-1 text-[9px] font-extrabold text-slate-950 shadow-sm transition hover:bg-emerald-400 disabled:opacity-50 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                  ${isBusy ? "..." : `✓ <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>`}
+                </button>
+              `;
+            }
+          } else {
+            if (isPaid) {
+              actionButtonHtml = `
+                <button onclick="handlePaymentStatusClick(${team.slot})"
+                        title="Admin only can change status"
+                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-1 text-[9px] font-bold text-emerald-300 transition hover:bg-emerald-500/25 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                  🔒 <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>
+                </button>
+              `;
+            } else {
+              actionButtonHtml = `
+                <button onclick="handlePaymentStatusClick(${team.slot})"
+                        title="Admin Google Login required to mark Payment Done"
+                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-700 bg-slate-900/95 px-1.5 py-1 text-[9px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                  🔒 <span class="sm:hidden">Done</span><span class="hidden sm:inline">Payment Done</span>
+                </button>
+              `;
+            }
+          }
+
+          return `
+            <div class="flex flex-col justify-between rounded-xl ${cardTheme} p-2.5 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:p-3">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="rounded bg-slate-950/90 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-400 sm:text-[11px]">Team #${num}</span>
+                  <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-emerald-300 sm:text-[9px]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    Registered
+                  </span>
+                </div>
+
+                <p class="mt-1.5 truncate text-[10px] font-semibold text-slate-300 sm:text-xs" title="${escapeHtml(team.teamName)}">
+                  Name: <span class="font-extrabold text-white">${escapeHtml(team.teamName)}</span>
+                </p>
+
+                <div class="mt-1 flex flex-wrap items-center justify-between gap-1">
+                  <p class="text-[9px] font-semibold text-slate-400 sm:text-[11px]">
+                    Entry Fee: <span class="font-bold text-slate-100">₹12,000</span>
+                  </p>
+                </div>
+
+                <p class="mt-1 flex flex-wrap items-baseline gap-x-1 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
+                  <span>Captain Mobile No:</span>
+                  ${
+                    team.captainMobile && team.captainMobile !== "N/A"
+                      ? `<a href="tel:${escapeHtml(team.captainMobile)}" class="font-bold text-amber-300 hover:underline">${escapeHtml(team.captainMobile)}</a>`
+                      : `<span class="font-bold text-slate-400">N/A</span>`
+                  }
+                </p>
+
+                ${paymentHighlight}
+              </div>
+
+              <div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
+                <button onclick="openUpiModal(${team.slot})"
+                        title="Open PhonePe / UPI QR Scanner"
+                        class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
+                  ${getPhonePeSvgIcon()}
+                  <span>UPI</span>
+                </button>
+
+                ${actionButtonHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function updateAdminAuthUI() {
+      const container = document.getElementById("admin-auth-controls");
+      if (!container) return;
+
+      if (currentUser && isAdminUser) {
+        const label = currentUser.email || "Verified";
+        const coAdminBtn = isPrimaryAdminUser
+          ? `<button onclick="openCoAdminModal()"
+                     class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap">
+               👥 Co-Admin${coAdminEmails.length > 0 ? ` (${coAdminEmails.length})` : ""}
+             </button>`
+          : "";
+        container.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-300">
+            🛡️ ${isPrimaryAdminUser ? "Admin" : "Co-Admin"}: ${escapeHtml(label)}
+          </span>
+          ${coAdminBtn}
+          <button onclick="adminSignOut()"
+                  class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
+            Sign Out
+          </button>
+        `;
+      } else if (currentUser && !isAdminUser) {
+        const label = currentUser.email || "Signed In";
+        container.innerHTML = `
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300">
+            👤 ${escapeHtml(label)} (View Only)
+          </span>
+          <button onclick="openAdminPrompt()"
+                  class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap">
+            Switch Account
+          </button>
+          <button onclick="adminSignOut()"
+                  class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-800 whitespace-nowrap">
+            Sign Out
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button onclick="openAdminPrompt()"
+                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap">
+            🔐 Admin Login
+          </button>
+        `;
+      }
+    }
+
+    async function checkAdminStatus(user) {
+      isPrimaryAdminUser = false;
+      if (!user) return false;
+
+      const email = (user.email || "").trim().toLowerCase();
+      if (email && user.emailVerified) {
+        if (email === PRIMARY_ADMIN_EMAIL) {
+          isPrimaryAdminUser = true;
+          return true;
+        }
+        if (EXTRA_ADMIN_EMAILS.includes(email)) {
+          return true;
+        }
+        if (EMAIL_REGEX.test(email)) {
+          try {
+            const grantSnap = await getDoc(doc(db, "adminEmails", email));
+            if (grantSnap.exists()) return true;
+          } catch {}
+        }
+      }
+
+      try {
+        const adminSnap = await getDoc(doc(db, "admins", user.uid));
+        return adminSnap.exists();
+      } catch {
+        return false;
+      }
+    }
+
+    async function seedConfirmedTeamsToFirebase(silent = false) {
+      if (!isAdminUser || !auth.currentUser) {
+        openAdminPrompt();
+        return;
+      }
+
+      const missingSlots = DEFAULT_TEAMS.map((name, idx) => ({
+        slot: idx + 1,
+        teamName: name
+      })).filter((item) => !firestoreDocsBySlot.has(item.slot));
+
+      if (missingSlots.length === 0) {
+        if (!silent) showToast("All 24 teams are already synced with Firebase.", "success");
+        return;
+      }
+
+      const path = "cksTeams";
+      try {
+        const batch = writeBatch(db);
+        for (const item of missingSlots) {
+          const teamRef = doc(db, path, `slot-${item.slot}`);
+          batch.set(teamRef, {
+            slot: item.slot,
+            teamName: item.teamName,
+            registrationStatus: "registered",
+            paymentStatus: "pending",
+            entryFee: 12000,
+            upiMethod: "",
+            registeredAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        }
+        await batch.commit();
+        showToast(`Synced ${missingSlots.length} confirmed teams to Firebase.`, "success");
+      } catch (error) {
+        showToast("Failed to sync teams to Firebase.", "error");
+        handleFirestoreError(error, OperationType.WRITE, path);
+      }
+    }
+
+    async function toggleTeamPaymentStatus(slot) {
+      if (!isAdminUser || !auth.currentUser) {
+        openAdminPrompt();
+        return;
+      }
+      const teams = buildMergedTeams();
+      const team = teams.find((t) => t.slot === slot);
+      if (!team || updatingSlots.has(slot)) return;
+
+      const nextStatus = team.paymentStatus === "paid" ? "pending" : "paid";
+      const nextUpi = nextStatus === "paid" ? "phonepe" : "";
+      const docPath = `cksTeams/${team.id}`;
+
+      updatingSlots.add(slot);
+      renderTeams();
+
+      try {
+        const ref = doc(db, "cksTeams", team.id);
+        if (!team.inFirestore) {
+          await setDoc(ref, {
+            slot: team.slot,
+            teamName: team.teamName,
+            registrationStatus: "registered",
+            paymentStatus: nextStatus,
+            entryFee: 12000,
+            upiMethod: nextUpi,
+            registeredAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        } else {
+          await updateDoc(ref, {
+            paymentStatus: nextStatus,
+            upiMethod: nextUpi,
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        }
+
+        showToast(
+          `${team.teamName}: ${nextStatus === "paid" ? "Payment Done" : "Payment Pending"}`,
+          "success"
+        );
+        if (activeUpiSlot === slot) {
+          renderUpiModalAdminAction(slot);
+        }
+      } catch (error) {
+        showToast("Permission denied or network error updating status.", "error");
+        handleFirestoreError(error, OperationType.UPDATE, docPath);
+      } finally {
+        updatingSlots.delete(slot);
+        renderTeams();
+      }
+    }
+
+    function renderUpiModalAdminAction(slot) {
+      const container = document.getElementById("upi-modal-admin-actions");
+      if (!container) return;
+      const team = buildMergedTeams().find((t) => t.slot === slot);
+      if (!team) return;
+
+      const isPaid = team.paymentStatus === "paid";
+      if (isAdminUser) {
+        container.innerHTML = `
+          <button onclick="handlePaymentStatusClick(${slot})"
+                  class="${
+                    isPaid
+                      ? "rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-slate-200 hover:border-orange-400"
+                      : "rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 hover:bg-emerald-400"
+                  } w-full transition">
+            ${isPaid ? "↺ Change Status to Payment Pending (Admin)" : "✓ Mark Payment Done (Admin)"}
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <button onclick="closeUpiModal(); openAdminPrompt();"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-bold text-amber-300 transition hover:border-amber-400">
+            🔒 Admin Login to Mark Payment Done
+          </button>
+        `;
+      }
+    }
+
+    function clearSelectedScreenshot() {
+      selectedScreenshotFile = null;
+      preparedClipboardPngBlob = null;
+      preparedSharePngFile = null;
+      const input = document.getElementById("upi-screenshot-input");
+      if (input) input.value = "";
+      const wrap = document.getElementById("upi-screenshot-preview-wrap");
+      if (wrap) {
+        wrap.classList.add("hidden");
+        wrap.classList.remove("flex");
+      }
+      const waLabel = document.getElementById("upi-whatsapp-link-label");
+      if (waLabel) {
+        waLabel.textContent = "Notify Payment Owner";
+      }
+    }
+
+    function isMobileBrowser() {
+      return (
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") ||
+        (navigator.maxTouchPoints > 1 && Boolean(window.matchMedia?.("(pointer: coarse)")?.matches))
+      );
+    }
+
+    function isWebSharePermitted() {
+      if (typeof navigator.share !== "function") return false;
+      const policy = document.permissionsPolicy || document.featurePolicy;
+      if (policy && typeof policy.allowsFeature === "function") {
+        try {
+          if (!policy.allowsFeature("web-share")) return false;
+        } catch {
+          // ignore policy probe errors
+        }
+      }
+      return true;
+    }
+
+    function getShareablePaymentFile() {
+      const candidates = [preparedSharePngFile, selectedScreenshotFile].filter(Boolean);
+      for (const candidate of candidates) {
+        try {
+          if (!navigator.canShare || navigator.canShare({ files: [candidate] })) {
+            return candidate;
+          }
+        } catch {
+          // try next candidate
+        }
+      }
+      return null;
+    }
+
+    async function convertFileToPngBlob(file) {
+      if (!file) return null;
+      try {
+        const imgUrl = URL.createObjectURL(file);
+        return await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1920;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              const scale = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              URL.revokeObjectURL(imgUrl);
+              return reject(new Error("Canvas unavailable"));
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob((blob) => {
+              URL.revokeObjectURL(imgUrl);
+              if (blob) resolve(blob);
+              else reject(new Error("Blob conversion failed"));
+            }, "image/png");
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(imgUrl);
+            reject(new Error("Image load failed"));
+          };
+          img.src = imgUrl;
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function writeBlobToClipboard(pngBlob) {
+      if (!pngBlob || !navigator.clipboard?.write || typeof ClipboardItem === "undefined") return false;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function copyAttachedScreenshotNow() {
+      if (!selectedScreenshotFile) return;
+      if (!preparedClipboardPngBlob) {
+        preparedClipboardPngBlob = await convertFileToPngBlob(selectedScreenshotFile);
+      }
+      const ok = await writeBlobToClipboard(preparedClipboardPngBlob);
+      if (ok) {
+        showToast("Screenshot copied! Paste (Ctrl+V) in WhatsApp chat.", "success");
+      } else {
+        showToast("Use the attach button inside WhatsApp to select your screenshot.", "info");
+      }
+    }
+
+    async function handleScreenshotSelect(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      selectedScreenshotFile = file;
+      preparedClipboardPngBlob = null;
+      preparedSharePngFile = null;
+
+      const previewImg = document.getElementById("upi-screenshot-preview");
+      const nameEl = document.getElementById("upi-screenshot-name");
+      const hintEl = document.getElementById("upi-screenshot-ready-hint");
+      const msgPreview = document.getElementById("upi-screenshot-message-preview");
+      const wrap = document.getElementById("upi-screenshot-preview-wrap");
+
+      if (previewImg) previewImg.src = URL.createObjectURL(file);
+      if (nameEl) nameEl.textContent = file.name;
+
+      const team = activeWhatsAppSlot !== null ? buildMergedTeams().find((t) => t.slot === activeWhatsAppSlot) : null;
+      if (msgPreview && team) {
+        msgPreview.textContent = buildWhatsAppNotifyMessage(team);
+      }
+
+      if (wrap) {
+        wrap.classList.remove("hidden");
+        wrap.classList.add("flex");
+      }
+
+      preparedClipboardPngBlob = await convertFileToPngBlob(file);
+      if (preparedClipboardPngBlob) {
+        const num = team ? String(team.slot).padStart(2, "0") : "00";
+        preparedSharePngFile = new File(
+          [preparedClipboardPngBlob],
+          `CKS-2027-Team-${num}-Payment.png`,
+          { type: "image/png" }
+        );
+      }
+
+      const copied = await writeBlobToClipboard(preparedClipboardPngBlob);
+      const canNativeShareFile = isMobileBrowser() && isWebSharePermitted() && Boolean(getShareablePaymentFile());
+
+      if (hintEl) {
+        if (canNativeShareFile) {
+          hintEl.textContent = "Tap 'Notify Payment Owner' → choose WhatsApp to send image & message together";
+        } else if (copied) {
+          hintEl.textContent = "Image copied! Tap 'Notify Payment Owner' & paste in WhatsApp chat";
+        } else {
+          hintEl.textContent = "Tap 'Notify Payment Owner' & attach this image in WhatsApp";
+        }
+      }
+    }
+
+    function handleWhatsAppLinkClick(event) {
+      const shareFile = getShareablePaymentFile();
+      if (isMobileBrowser() && shareFile && isWebSharePermitted()) {
+        if (event) event.preventDefault();
+        sharePaymentScreenshot(shareFile);
+        return false;
+      }
+
+      if (selectedScreenshotFile) {
+        if (preparedClipboardPngBlob && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+          navigator.clipboard
+            .write([new ClipboardItem({ "image/png": preparedClipboardPngBlob })])
+            .then(() => {
+              showToast("Image copied! Paste (Ctrl+V) or attach it inside the WhatsApp chat.", "success");
+            })
+            .catch(() => {
+              showToast("Attach your screenshot inside the WhatsApp chat.", "info");
+            });
+        } else {
+          showToast("Attach your screenshot inside the WhatsApp chat.", "info");
+        }
+      }
+      return true;
+    }
+
+    async function sharePaymentScreenshot(explicitFile = null) {
+      const fileToShare = explicitFile || getShareablePaymentFile();
+      if (!fileToShare || activeWhatsAppSlot === null) return;
+      const team = buildMergedTeams().find((t) => t.slot === activeWhatsAppSlot);
+      if (!team) return;
+      const text = buildWhatsAppNotifyMessage(team);
+      try {
+        await navigator.share({
+          files: [fileToShare],
+          text
+        });
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          const fallbackLink = document.getElementById("upi-whatsapp-fallback-link");
+          if (fallbackLink) {
+            fallbackLink.href = buildWhatsAppNotifyUrl(team);
+            fallbackLink.click();
+          }
+          const copied = await writeBlobToClipboard(preparedClipboardPngBlob);
+          showToast(
+            copied
+              ? "Image copied! Opening WhatsApp — paste/attach the image in chat."
+              : "Opening WhatsApp — please attach your screenshot image in chat.",
+            "info"
+          );
+        }
+      }
+    }
+
+    function openWhatsAppNotifyModal(slot) {
+      const team = buildMergedTeams().find((t) => t.slot === slot);
+      if (!team) return;
+      activeWhatsAppSlot = slot;
+      clearSelectedScreenshot();
+      const num = String(team.slot).padStart(2, "0");
+      const titleEl = document.getElementById("wa-modal-team");
+      if (titleEl) {
+        titleEl.textContent = `Team#${num} . ${team.teamName}`;
+      }
+      const msgPreview = document.getElementById("upi-screenshot-message-preview");
+      if (msgPreview) {
+        msgPreview.textContent = buildWhatsAppNotifyMessage(team);
+      }
+      const waUrl = buildWhatsAppNotifyUrl(team);
+      const waLink = document.getElementById("upi-whatsapp-notify-link");
+      if (waLink) waLink.href = waUrl;
+      const fallbackLink = document.getElementById("upi-whatsapp-fallback-link");
+      if (fallbackLink) fallbackLink.href = waUrl;
+      const modal = document.getElementById("whatsapp-notify-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWhatsAppNotifyModal() {
+      activeWhatsAppSlot = null;
+      const modal = document.getElementById("whatsapp-notify-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openUpiModal(slot) {
+      const team = buildMergedTeams().find((t) => t.slot === slot);
+      if (!team) return;
+      activeUpiSlot = slot;
+      const num = String(team.slot).padStart(2, "0");
+      document.getElementById("upi-modal-team").textContent = `Team #${num} • ${team.teamName} • ${
+        team.paymentStatus === "paid" ? "Payment: Done" : "Payment: Pending"
+      }`;
+      renderUpiModalAdminAction(slot);
+      const modal = document.getElementById("upi-payment-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeUpiModal() {
+      activeUpiSlot = null;
+      const modal = document.getElementById("upi-payment-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function showAuthFeedback(msg, allowRetryGoogle = false) {
+      const fb = document.getElementById("admin-auth-feedback");
+      if (!fb) return;
+      fb.textContent = "";
+      const p = document.createElement("p");
+      p.textContent = msg;
+      fb.appendChild(p);
+
+      if (allowRetryGoogle) {
+        const actions = document.createElement("div");
+        actions.className = "mt-2.5 flex flex-wrap gap-2";
+
+        const googleBtn = document.createElement("button");
+        googleBtn.type = "button";
+        googleBtn.className = "gold-gradient rounded-lg px-3 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:brightness-105";
+        googleBtn.textContent = "🔐 Choose Another Google Account";
+        googleBtn.onclick = () => adminSignInWithGoogle();
+        actions.appendChild(googleBtn);
+
+        fb.appendChild(actions);
+      }
+
+      fb.classList.remove("hidden");
+    }
+
+    function clearAuthFeedback() {
+      const fb = document.getElementById("admin-auth-feedback");
+      if (!fb) return;
+      fb.textContent = "";
+      fb.classList.add("hidden");
+    }
+
+    function openAdminPrompt() {
+      clearAuthFeedback();
+      const msgEl = document.getElementById("admin-only-message");
+      if (currentUser && !isAdminUser) {
+        const currentLabel = currentUser.email || "current account";
+        msgEl.innerHTML = `Signed in as <strong class="text-white">${escapeHtml(currentLabel)}</strong> (view-only). Switch to <strong class="text-amber-300">${PRIMARY_ADMIN_EMAIL}</strong> or an authorized Co-Admin Google email to update payment statuses.`;
+      } else {
+        msgEl.innerHTML = `Sign in instantly with an authorized Tournament Admin Google account (<strong class="text-amber-300">${PRIMARY_ADMIN_EMAIL}</strong> or Co-Admin email).`;
+      }
+      const modal = document.getElementById("admin-only-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAdminPrompt() {
+      const modal = document.getElementById("admin-only-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function adminSignInWithGoogle() {
+      if (!auth) return;
+      clearAuthFeedback();
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        const result = await signInWithPopup(auth, provider);
+        const adminOk = await checkAdminStatus(result.user);
+        if (adminOk) {
+          closeAdminPrompt();
+          showToast("Signed in as Tournament Admin.", "success");
+        } else {
+          showAuthFeedback(
+            `Account ${result.user.email} is not authorized as Admin. Use ${PRIMARY_ADMIN_EMAIL} or ask the primary admin to add your email via Co-Admin.`,
+            true
+          );
+        }
+      } catch (error) {
+        console.error("Google sign-in error:", error);
+        showAuthFeedback("Google sign-in was cancelled or blocked. Please allow popups and try again.");
+      }
+    }
+
+    function showCoAdminFeedback(msg) {
+      const fb = document.getElementById("co-admin-feedback");
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.classList.remove("hidden");
+    }
+
+    function clearCoAdminFeedback() {
+      const fb = document.getElementById("co-admin-feedback");
+      if (!fb) return;
+      fb.textContent = "";
+      fb.classList.add("hidden");
+    }
+
+    function renderCoAdminList() {
+      const listEl = document.getElementById("co-admin-list");
+      if (!listEl) return;
+      if (coAdminEmails.length === 0) {
+        listEl.innerHTML = `<p class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5 text-[11px] text-slate-400">No Co-Admin email added yet. Enter a Google email above to grant access.</p>`;
+        return;
+      }
+      listEl.innerHTML = coAdminEmails
+        .map(
+          (email) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2">
+            <span class="truncate text-xs font-bold text-emerald-200">${escapeHtml(email)}</span>
+            <button type="button" onclick="removeCoAdminEmail('${escapeHtml(email)}')"
+                    class="shrink-0 rounded-lg border border-red-500/40 bg-red-950/60 px-2.5 py-1 text-[11px] font-bold text-red-200 transition hover:bg-red-600 hover:text-white">
+              Remove
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    async function loadCoAdminEmails() {
+      if (!db || !isPrimaryAdminUser) {
+        coAdminEmails = [];
+        return;
+      }
+      try {
+        const snap = await getDocs(collection(db, "adminEmails"));
+        coAdminEmails = snap.docs
+          .map((d) => (d.data()?.email || d.id || "").trim().toLowerCase())
+          .filter(Boolean)
+          .sort();
+        renderCoAdminList();
+        updateAdminAuthUI();
+      } catch (error) {
+        console.error("Failed to load co-admin emails:", error);
+      }
+    }
+
+    function openCoAdminModal() {
+      if (!isPrimaryAdminUser) return;
+      clearCoAdminFeedback();
+      renderCoAdminList();
+      loadCoAdminEmails();
+      const modal = document.getElementById("co-admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCoAdminModal() {
+      const modal = document.getElementById("co-admin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function addCoAdminEmail(event) {
+      event.preventDefault();
+      if (!isPrimaryAdminUser || !auth?.currentUser) return;
+      clearCoAdminFeedback();
+
+      const input = document.getElementById("co-admin-email-input");
+      const addBtn = document.getElementById("add-co-admin-btn");
+      const email = (input?.value || "").trim().toLowerCase();
+
+      if (!email || email.length > 128 || !EMAIL_REGEX.test(email)) {
+        showCoAdminFeedback("Enter a valid Google email address (e.g., name@gmail.com).");
+        return;
+      }
+      if (email === PRIMARY_ADMIN_EMAIL) {
+        showCoAdminFeedback(`${PRIMARY_ADMIN_EMAIL} is already the primary Admin.`);
+        return;
+      }
+
+      const path = `adminEmails/${email}`;
+      try {
+        if (addBtn) {
+          addBtn.disabled = true;
+          addBtn.textContent = "Adding...";
+        }
+        await setDoc(doc(db, "adminEmails", email), {
+          email,
+          addedByUid: auth.currentUser.uid,
+          addedAt: serverTimestamp()
+        });
+        if (input) input.value = "";
+        await loadCoAdminEmails();
+        showToast(`Co-Admin granted to ${email}.`, "success");
+      } catch (error) {
+        showCoAdminFeedback("Could not add Co-Admin email. Check permissions and try again.");
+        handleFirestoreError(error, OperationType.CREATE, path);
+      } finally {
+        if (addBtn) {
+          addBtn.disabled = false;
+          addBtn.textContent = "+ Add Email";
+        }
+      }
+    }
+
+    async function removeCoAdminEmail(email) {
+      if (!isPrimaryAdminUser || !auth?.currentUser) return;
+      clearCoAdminFeedback();
+      const normalized = (email || "").trim().toLowerCase();
+      if (!normalized) return;
+      const path = `adminEmails/${normalized}`;
+      try {
+        await deleteDoc(doc(db, "adminEmails", normalized));
+        await loadCoAdminEmails();
+        showToast(`Removed Co-Admin access for ${normalized}.`, "info");
+      } catch (error) {
+        showCoAdminFeedback("Failed to remove Co-Admin email.");
+        handleFirestoreError(error, OperationType.DELETE, path);
+      }
+    }
+
+    async function adminSignOut() {
+      if (!auth) return;
+      closeCoAdminModal();
+      await signOut(auth);
+      showToast("Signed out.", "info");
+    }
+
+    function setPaymentFilter(filter, activeBtn) {
+      activePaymentFilter = filter;
+      document.querySelectorAll(".payment-filter-btn").forEach((btn) => {
+        btn.classList.remove("bg-amber-500", "text-slate-950");
+        btn.classList.add("bg-slate-800");
+        if (btn.textContent.includes("Pending")) btn.classList.add("text-red-400");
+        else if (btn.textContent.includes("Done")) btn.classList.add("text-emerald-400");
+        else btn.classList.add("text-slate-200");
+      });
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-slate-800", "text-red-400", "text-emerald-400", "text-slate-200");
+        activeBtn.classList.add("bg-amber-500", "text-slate-950");
+      }
+      renderTeams();
+    }
+
+    window.renderTeams = renderTeams;
+    window.setPaymentFilter = setPaymentFilter;
+    window.openUpiModal = openUpiModal;
+    window.closeUpiModal = closeUpiModal;
+    window.openWhatsAppNotifyModal = openWhatsAppNotifyModal;
+    window.closeWhatsAppNotifyModal = closeWhatsAppNotifyModal;
+    window.handlePaymentStatusClick = toggleTeamPaymentStatus;
+    window.handleScreenshotSelect = handleScreenshotSelect;
+    window.clearSelectedScreenshot = clearSelectedScreenshot;
+    window.sharePaymentScreenshot = sharePaymentScreenshot;
+    window.copyAttachedScreenshotNow = copyAttachedScreenshotNow;
+    window.handleWhatsAppLinkClick = handleWhatsAppLinkClick;
+    window.adminSignInWithGoogle = adminSignInWithGoogle;
+    window.openCoAdminModal = openCoAdminModal;
+    window.closeCoAdminModal = closeCoAdminModal;
+    window.addCoAdminEmail = addCoAdminEmail;
+    window.removeCoAdminEmail = removeCoAdminEmail;
+    window.adminSignOut = adminSignOut;
+    window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
+    window.openAdminPrompt = openAdminPrompt;
+    window.closeAdminPrompt = closeAdminPrompt;
+
+    // Initial instant render before Firebase completes handshake
+    renderTeams();
+
+    async function testConnection() {
+      try {
+        await getDocFromServer(doc(db, "test", "connection"));
+      } catch (error) {
+        if (error instanceof Error && error.message.includes("the client is offline")) {
+          console.error("Please check your Firebase configuration.");
+        }
+      }
+    }
+
+    async function initFirebase() {
+      try {
+        const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load firebase-applet-config.json");
+        const firebaseConfig = await res.json();
+
+        app = initializeApp(firebaseConfig);
+        db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+        auth = getAuth(app);
+
+        testConnection();
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          isAdminUser = await checkAdminStatus(user);
+          updateAdminAuthUI();
+          renderTeams();
+          if (activeUpiSlot !== null) {
+            renderUpiModalAdminAction(activeUpiSlot);
+          }
+          if (isPrimaryAdminUser) {
+            loadCoAdminEmails().catch(() => {});
+          } else {
+            coAdminEmails = [];
+          }
+          if (isAdminUser && firestoreDocsBySlot.size < DEFAULT_TEAMS.length) {
+            seedConfirmedTeamsToFirebase(true).catch(() => {});
+          }
+        });
+
+        const teamsQuery = query(collection(db, "cksTeams"), orderBy("slot", "asc"));
+        onSnapshot(
+          teamsQuery,
+          (snapshot) => {
+            const nextMap = new Map();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (typeof data.slot === "number") {
+                nextMap.set(data.slot, data);
+              }
+            });
+            firestoreDocsBySlot = nextMap;
+            renderTeams();
+            if (activeUpiSlot !== null) {
+              renderUpiModalAdminAction(activeUpiSlot);
+            }
+          },
+          (error) => {
+            handleFirestoreError(error, OperationType.LIST, "cksTeams");
+          }
+        );
+      } catch (error) {
+        console.error("Firebase initialization failed:", error);
+      }
+    }
+
+    initFirebase();
   </script>
 </body>
 </html>
