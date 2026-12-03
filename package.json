@@ -1,0 +1,20 @@
+{
+  "name": "cks-cricket-tournament-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CKS Cricket Fever 2027 | Sri ChennaKesavaSwamy Association",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node build.js",
+    "lint": "node --check server.js && node --check build.js && npx eslint firestore.rules"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.15.0"
+  }
+}

@@ -1,2 +1,1 @@
-# cks-cricket-tournament-2027
-CKS Cricket Tournaments
+# CKS Cricket Fever 2027

@@ -6,13 +6,13 @@
   <title>CKS Cricket Fever 2027 | Sri ChennaKesavaSwamy Association</title>
 
   <!-- Browser Tab Favicon -->
-  <link rel="icon" type="image/jpeg" href="images/cks-logo.jpg" id="site-favicon" />
+  <link rel="icon" type="image/png" href="images/cks_logo.png" id="site-favicon" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="CKS Cricket Fever 2027 | Official Tournament Hub" />
   <meta property="og:description" content="24 Teams • ₹60K Winners & ₹40K Runners • 10th–16th Jan 2027 • Live Scores on CricHeroes" />
-  <meta property="og:url" content="https://csk-cricket-tournament-2027.netlify.app/" />
-  <meta property="og:image" content="https://nmaheshreddy0123.github.io/cks-cricket-tournament-2027/images/cks-logo.jpg" />
+  <meta property="og:url" content="https://cks-cricket-tournament-2027.netlify.app/" />
+  <meta property="og:image" content="https://nmaheshreddy0123.github.io/cks-cricket-tournament-2027/images/cks_logo.png" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -75,10 +75,10 @@
 
     function handleLogoError(img) {
       const candidates = [
+        "images/cks_logo.png",
+        "cks_logo.png",
         "images/cks-logo.jpg",
         "cks-logo.jpg",
-        "images/cks-logo.png",
-        "cks-logo.png",
         "images/cks-logo.jpeg",
         "cks-logo.jpeg"
       ];
@@ -134,7 +134,7 @@
       try {
         const db = await openMediaDB();
         const tx = db.transaction("media", "readwrite");
-        tx.objectStore("media").put({ name: file.name, blob: file }, "cks_promo_video");
+        tx.objectStore("media").put({ name: file.name, blob: file }, "cks_video");
       } catch (e) {}
     }
 
@@ -143,7 +143,7 @@
         const db = await openMediaDB();
         return await new Promise((resolve) => {
           const tx = db.transaction("media", "readonly");
-          const req = tx.objectStore("media").get("cks_promo_video");
+          const req = tx.objectStore("media").get("cks_video");
           req.onsuccess = () => resolve(req.result || null);
           req.onerror = () => resolve(null);
         });
@@ -205,7 +205,7 @@
   <nav class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
       <a href="#" class="flex min-w-0 items-center gap-2.5 sm:gap-3">
-        <img src="images/cks-logo.jpg"
+        <img src="images/cks_logo.png"
              alt="CKS Association Logo"
              data-attempt="0"
              onerror="handleLogoError(this)"
@@ -297,7 +297,7 @@
             </div>
 
             <div class="flex flex-col items-center justify-between rounded-xl border border-amber-400/30 bg-slate-950/70 p-3 text-center">
-              <img src="images/cks-logo.jpg" data-attempt="0" onerror="handleLogoError(this)"
+              <img src="images/cks_logo.png" data-attempt="0" onerror="handleLogoError(this)"
                    class="mb-2 h-20 w-20 rounded-full border-2 border-amber-400 bg-white p-0.5 shadow-lg" alt="CKS Crest" />
               <span class="inline-block rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">Prize Money + Trophy</span>
               <div class="mt-2 grid w-full grid-cols-2 gap-1">
@@ -709,7 +709,7 @@
                  onerror="handlePhotoError(this, 'cks_schedule', 'gallery-fb-2')"
                  class="h-64 w-full bg-slate-950 object-contain transition duration-500 group-hover:scale-105 sm:h-72" />
             <div id="gallery-fb-2" data-flex="true" class="hidden relative h-64 flex-col items-center justify-center bg-gradient-to-b from-sky-600 via-blue-900 to-slate-950 p-4 text-center sm:h-72">
-              <img src="images/cks-logo.jpg" data-attempt="0" onerror="handleLogoError(this)" class="mb-2 h-16 w-16 rounded-full border-2 border-amber-400 bg-white p-0.5" />
+              <img src="images/cks_logo.png" data-attempt="0" onerror="handleLogoError(this)" class="mb-2 h-16 w-16 rounded-full border-2 border-amber-400 bg-white p-0.5" />
               <p class="font-display text-2xl text-amber-400">CKS CRICKET FEVER - 2027</p>
               <p class="mt-1 text-[11px] text-white">24 Teams • ₹60K / ₹40K • 10–16 Jan '27</p>
               <label onclick="event.stopPropagation()"
@@ -728,18 +728,18 @@
         <!-- Video Card -->
         <div class="media-card overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-xl transition hover:border-amber-500/50 sm:col-span-2" data-type="video">
           <video id="tournament-video-player"
-                 src="images/cks_promo.mp4"
+                 src="images/cks_video.mp4"
                  controls playsInline preload="metadata"
                  poster="images/cks_mat.jpeg"
                  data-attempt="0"
-                 onerror="handleVideoError(this, 'cks_promo', 'gallery-video-fb')"
+                 onerror="handleVideoError(this, 'cks_video', 'gallery-video-fb')"
                  class="h-64 w-full bg-black object-cover sm:h-80 md:h-96"></video>
 
           <div id="gallery-video-fb" class="hidden h-64 flex-col items-center justify-center bg-slate-950 p-6 text-center sm:h-72">
             <span class="mb-2 text-4xl">🎬</span>
             <p class="text-sm font-bold text-sky-400">CKS Cricket Fever 2027 - Tournament Video</p>
             <p class="mt-1 max-w-md text-xs text-slate-400">
-              Select your video once below to remember &amp; play it on refresh, or save it as <code class="text-amber-300">images/cks_promo.mp4</code>:
+              Select your video once below to remember &amp; play it on refresh, or save it as <code class="text-amber-300">images/cks_video.mp4</code>:
             </p>
             <label class="mt-4 cursor-pointer rounded-xl bg-sky-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-sky-400">
               📂 Select &amp; Save Video for Preview
@@ -750,7 +750,7 @@
           <div class="flex items-center justify-between border-t border-slate-800 bg-slate-950/90 p-3">
             <span class="text-xs font-bold text-sky-400">🎬 Tournament Video</span>
             <div class="flex items-center gap-3">
-              <span id="video-status-label" class="text-[11px] text-slate-400">From images/cks_promo.mp4</span>
+              <span id="video-status-label" class="text-[11px] text-slate-400">From images/cks_video.mp4</span>
               <label id="change-video-btn" class="hidden cursor-pointer text-[11px] font-bold text-amber-400 underline hover:text-amber-300">
                 Change
                 <input type="file" accept="video/*" class="hidden" onchange="previewLocalVideo(this)" />
@@ -851,22 +851,26 @@
       </p>
 
       <div class="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <a href="tel:+918019996896" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
           <span class="block text-xs text-slate-400">📞 Organizer 1</span>
-          <span class="text-sm font-bold text-white">+91-8019996896</span>
-        </a>
-        <a href="tel:+919494368741" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
+          <a href="tel:+918019996896" class="mt-1 block text-sm font-bold text-white">+91-8019996896</a>
+          <a href="https://wa.me/918019996896" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500">WhatsApp Organizer</a>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
           <span class="block text-xs text-slate-400">📞 Organizer 2</span>
-          <span class="text-sm font-bold text-white">+91-9494368741</span>
-        </a>
-        <a href="tel:+918123541235" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
+          <a href="tel:+919494368741" class="mt-1 block text-sm font-bold text-white">+91-9494368741</a>
+          <a href="https://wa.me/919494368741" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500">WhatsApp Organizer</a>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
           <span class="block text-xs text-slate-400">📞 Organizer 3</span>
-          <span class="text-sm font-bold text-white">+91-8123541235</span>
-        </a>
-        <a href="tel:+918328169704" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
+          <a href="tel:+918123541235" class="mt-1 block text-sm font-bold text-white">+91-8123541235</a>
+          <a href="https://wa.me/918123541235" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500">WhatsApp Organizer</a>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
           <span class="block text-xs text-slate-400">📞 Organizer 4</span>
-          <span class="text-sm font-bold text-white">+91-8328169704</span>
-        </a>
+          <a href="tel:+918328169704" class="mt-1 block text-sm font-bold text-white">+91-8328169704</a>
+          <a href="https://wa.me/918328169704" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-500">WhatsApp Organizer</a>
+        </div>
       </div>
 
       <!-- REPLACE href WITH YOUR CRICHEROES LINK -->
@@ -893,7 +897,7 @@
 
       <div class="my-8 h-px w-full max-w-md bg-gradient-to-r from-transparent via-slate-800 to-transparent sm:my-10"></div>
 
-      <img src="images/cks-logo.jpg"
+      <img src="images/cks_logo.png"
            alt="CKS Logo"
            data-attempt="0"
            onerror="handleLogoError(this)"
