@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth overflow-x-clip">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
       scroll-padding-top: 5rem;
     }
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
     }
     body {
@@ -97,11 +97,117 @@
     .history-track::-webkit-scrollbar {
       display: none;
     }
+    .cks-select {
+      color-scheme: dark;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+    .cks-select option {
+      background-color: #0b1222;
+      color: #f8fafc;
+    }
+    @keyframes paid-aurora-flow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    @keyframes paid-aura-pulse {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.35), 0 0 22px rgba(34, 197, 94, 0.18), inset 0 0 10px rgba(52, 211, 153, 0.18);
+        border-color: rgba(52, 211, 153, 0.72);
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(34, 197, 94, 0.65), 0 0 34px rgba(16, 185, 129, 0.38), inset 0 0 16px rgba(110, 231, 183, 0.32);
+        border-color: rgba(110, 231, 183, 0.98);
+        transform: translateY(-1px) scale(1.015);
+      }
+    }
+    @keyframes paid-shine-sweep {
+      0% {
+        transform: translateX(-160%) skewX(-24deg);
+      }
+      45%, 100% {
+        transform: translateX(260%) skewX(-24deg);
+      }
+    }
+    @keyframes paid-ball-kinetic {
+      0%, 100% {
+        transform: translateY(0) rotate(-10deg) scale(1);
+      }
+      25% {
+        transform: translateY(-3px) rotate(14deg) scale(1.2);
+      }
+      50% {
+        transform: translateY(0) rotate(-6deg) scale(1.05);
+      }
+      75% {
+        transform: translateY(-2px) rotate(18deg) scale(1.18);
+      }
+    }
+    @keyframes paid-spark-flash {
+      0%, 100% {
+        opacity: 0.7;
+        transform: scale(0.9) rotate(-8deg);
+        filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.55));
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.28) rotate(12deg);
+        filter: drop-shadow(0 0 10px rgba(134, 239, 172, 0.95));
+      }
+    }
+    @keyframes paid-text-shimmer {
+      0%, 100% {
+        text-shadow: 0 0 8px rgba(74, 222, 128, 0.45), 0 0 16px rgba(16, 185, 129, 0.25);
+        letter-spacing: 0.015em;
+      }
+      50% {
+        text-shadow: 0 0 14px rgba(134, 239, 172, 0.85), 0 0 26px rgba(34, 197, 94, 0.55);
+        letter-spacing: 0.03em;
+      }
+    }
+    .paid-ready-banner {
+      background: linear-gradient(120deg, #052e16 0%, #047857 25%, #16a34a 50%, #059669 75%, #064e3b 100%);
+      background-size: 260% 260%;
+      animation: paid-aurora-flow 4.2s ease infinite, paid-aura-pulse 2.2s ease-in-out infinite;
+    }
+    .paid-ready-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, rgba(167, 243, 208, 0.42) 50%, transparent 100%);
+      animation: paid-shine-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    .paid-ready-ball {
+      animation: paid-ball-kinetic 1.8s ease-in-out infinite;
+    }
+    .paid-ready-spark {
+      animation: paid-spark-flash 1.4s ease-in-out infinite;
+    }
+    .paid-ready-text {
+      animation: paid-text-shimmer 2.2s ease-in-out infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
       .scroll-top-button,
-      .history-track {
+      .history-track,
+      .paid-ready-banner,
+      .paid-ready-banner::after,
+      .paid-ready-ball,
+      .paid-ready-spark,
+      .paid-ready-text {
         transition: none;
         scroll-behavior: auto;
+        animation: none;
       }
     }
   </style>
@@ -283,13 +389,6 @@
       </a>
 
       <div class="flex shrink-0 items-center gap-2">
-        <div id="admin-auth-controls" class="flex flex-wrap items-center justify-end gap-1.5 text-right sm:gap-2">
-          <button id="admin-login-btn" onclick="openAdminPrompt()"
-                  class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 sm:px-4 sm:text-xs">
-            🔐 Admin Login
-          </button>
-        </div>
-
         <button id="menu-toggle-btn"
                 type="button"
                 aria-label="Open navigation menu"
@@ -308,118 +407,88 @@
           </svg>
         </button>
       </div>
-    </div>
 
-    <!-- Navigation Menu Drawer -->
-    <div id="site-menu-backdrop" class="fixed inset-0 top-16 z-30 hidden bg-black/70 backdrop-blur-sm" aria-hidden="true"></div>
-    <div id="site-menu-drawer"
-         role="region"
-         aria-label="Site navigation menu"
-         class="absolute left-0 right-0 top-full z-40 hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-800/90 bg-slate-950/95 shadow-2xl">
-      <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
-        <div class="mb-3 flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-          <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Tournament Navigation</span>
-          <span class="text-[11px] font-semibold text-slate-400">10–16 Jan 2027</span>
+      <!-- Compact Smart Navigation Menu Drawer -->
+      <div id="site-menu-drawer"
+           role="region"
+           aria-label="Site navigation menu"
+           class="absolute right-4 top-[calc(100%+0.4rem)] z-40 hidden w-[calc(100vw-2rem)] max-w-[420px] max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-slate-800/90 bg-slate-950/95 p-3 shadow-2xl shadow-black/70 backdrop-blur-xl sm:right-6 lg:right-8">
+        <div class="mb-2 flex items-center justify-between border-b border-slate-800/80 pb-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Quick Menu</span>
+          <span class="text-[10px] font-semibold text-slate-400">10–16 Jan '27</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
           <a href="#" data-nav-section="top"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">🏏</span>
-              <span>Home &amp; Countdown</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🏏</span>
+            <span class="truncate">Home</span>
           </a>
 
           <a href="#dates" data-nav-section="dates"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">📅</span>
-              <span>Important Dates</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">📅</span>
+            <span class="truncate">Dates</span>
           </a>
 
           <a href="#prizes" data-nav-section="prizes"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">🏆</span>
-              <span>Prizes &amp; Awards</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🏆</span>
+            <span class="truncate">Prizes</span>
           </a>
 
           <a href="#teams" data-nav-section="teams"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">👥</span>
-              <span>Registered Teams (24)</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">👥</span>
+            <span class="truncate">Teams (24)</span>
           </a>
 
           <a href="#schedule" data-nav-section="schedule"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">🗓️</span>
-              <span>Match Schedule</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🗓️</span>
+            <span class="truncate">Schedule</span>
           </a>
 
           <a href="#venue" data-nav-section="venue"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">📍</span>
-              <span>Gallery &amp; Ground Map</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">📍</span>
+            <span class="truncate">Ground Map</span>
           </a>
 
           <a href="#history" data-nav-section="history"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">🎖️</span>
-              <span>Tournament History</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🎖️</span>
+            <span class="truncate">History</span>
           </a>
 
           <a href="#register" data-nav-section="register"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">📞</span>
-              <span>Founders &amp; Organisers</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">📞</span>
+            <span class="truncate">Organisers</span>
           </a>
 
           <a href="#sponsors" data-nav-section="sponsors"
-             class="site-menu-link flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3.5 py-2.5 text-sm font-bold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span class="flex items-center gap-2.5">
-              <span aria-hidden="true">🙏</span>
-              <span>Sponsors &amp; Gratitude</span>
-            </span>
-            <span class="text-xs text-slate-500">↗</span>
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🙏</span>
+            <span class="truncate">Sponsors</span>
           </a>
         </div>
 
-        <div class="mt-3 flex flex-col gap-2 border-t border-slate-800/80 pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <a href="https://cricheroes.com/tournament/2307569/cks-cricket-fever-2027/matches/live-matches"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="site-menu-link inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400">
-            <span class="h-2 w-2 rounded-full bg-red-600" aria-hidden="true"></span>
-            <span>Open Live Scoring on CricHeroes ↗</span>
-          </a>
-          <p class="text-center text-[11px] font-semibold text-slate-400 sm:text-right">
-            Sri ChennaKesavaSwamy Association • Entry Fee: ₹12,000
-          </p>
+        <div id="menu-admin-auth-controls" class="mt-2.5 border-t border-slate-800/80 pt-2.5">
+          <button type="button"
+                  onclick="closeSiteMenu(); adminSignInWithGoogle();"
+                  class="flex w-full items-center justify-between rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+            <span class="flex items-center gap-1.5">
+              <span aria-hidden="true">🔐</span>
+              <span>Admin Login</span>
+            </span>
+            <span class="text-[10px] opacity-80">Sign in →</span>
+          </button>
         </div>
       </div>
     </div>
   </nav>
+  <div id="site-menu-backdrop" class="fixed inset-0 z-30 hidden bg-black/60 backdrop-blur-[2px]" aria-hidden="true"></div>
 
   <!-- ==================== 3. HERO SECTION (POSTER + COUNTDOWN + ACTION BUTTONS) ==================== -->
   <header class="relative overflow-hidden border-b border-slate-800/80 pb-8 pt-2 sm:pb-12 sm:pt-4">
@@ -1495,27 +1564,46 @@
 
       <form onsubmit="saveAdminPaymentEdit(event)" class="space-y-3.5">
         <div>
-          <label for="admin-edit-payment-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <label for="admin-edit-payment-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-amber-300">
             Payment Status
           </label>
-          <select id="admin-edit-payment-select"
-                  onchange="syncAdminEditUpiOption()"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none">
-            <option value="pending">⏳ Payment Pending (Unpaid)</option>
-            <option value="paid">✅ Payment Done (Verified Paid)</option>
-          </select>
+          <div class="relative">
+            <select id="admin-edit-payment-select"
+                    onchange="syncAdminEditUpiOption()"
+                    class="cks-select w-full cursor-pointer rounded-xl border-2 border-amber-500/50 bg-slate-950 py-3 pl-3.5 pr-12 text-xs font-bold text-white shadow-inner transition focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 sm:text-sm">
+              <option value="pending" class="bg-[#0b1222] text-amber-300">⏳ Payment Pending (Unpaid)</option>
+              <option value="paid" class="bg-[#0b1222] text-emerald-300">✅ Payment Done (Verified Paid)</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center" aria-hidden="true">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-300 shadow-sm">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </span>
+          </div>
         </div>
 
         <div>
-          <label for="admin-edit-upi-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+          <label for="admin-edit-upi-select" class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-amber-300">
             Payment Channel
           </label>
-          <select id="admin-edit-upi-select"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs font-semibold text-slate-200 focus:border-amber-400 focus:outline-none">
-            <option value="">Not Received Yet</option>
-            <option value="phonepe">PhonePe QR / UPI</option>
-            <option value="upi">Other UPI App</option>
-          </select>
+          <div class="relative">
+            <select id="admin-edit-upi-select"
+                    onchange="updateAdminEditDropdownThemes()"
+                    class="cks-select w-full cursor-pointer rounded-xl border-2 border-slate-700 bg-slate-950 py-3 pl-3.5 pr-12 text-xs font-bold text-slate-200 shadow-inner transition focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 sm:text-sm">
+              <option value="" class="bg-[#0b1222] text-slate-300">⏳ Not Received Yet</option>
+              <option value="phonepe" class="bg-[#0b1222] text-purple-300">📱 PhonePe QR / UPI</option>
+              <option value="upi" class="bg-[#0b1222] text-emerald-300">💳 Other UPI App</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center" aria-hidden="true">
+              <span class="flex h-7 w-7 items-center justify-center rounded-lg border border-amber-400/50 bg-amber-500/15 text-amber-300 shadow-sm">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </span>
+          </div>
         </div>
 
         <div class="flex items-center gap-2 pt-1">
@@ -1671,6 +1759,8 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -1741,7 +1831,7 @@
       "8106923021",
       "9972804839",
       "8985660775",
-      "8951067228",
+      "8073209078",
       "9502926908"
     ];
 
@@ -1768,7 +1858,7 @@
       "Venkatesh",
       "Gangireddy",
       "Guna",
-      "Mahesh",
+      "Yogesh",
       "Charan"
     ];
 
@@ -1800,6 +1890,7 @@
     let activeWhatsAppSlot = null;
     let activeAdminEditSlot = null;
     let pendingPaymentEditSlot = null;
+    let isSigningIn = false;
     let selectedScreenshotFile = null;
     let preparedClipboardPngBlob = null;
     let preparedSharePngFile = null;
@@ -1863,7 +1954,7 @@
       const digits = value.replace(/\D/g, "");
       if (digits.length === 10) return `+91 ${digits}`;
       if (digits.length === 12 && digits.startsWith("91")) return `+91 ${digits.slice(2)}`;
-      return value.startsWith("+91") ? value : `+91 ${value}`;
+      return /^\+?91/.test(value) ? value.replace(/^\+?91[\s-]*/, "+91 ") : `+91 ${value}`;
     }
 
     function buildMergedTeams() {
@@ -1898,8 +1989,8 @@
 
     function buildCaptainWhatsAppMessage(team) {
       const num = String(team.slot).padStart(2, "0");
-      const statusText = team.paymentStatus === "paid" ? "Payment Done (Paid)" : "Payment Pending";
-      return `Hello Captain,\n\nTeam Slot: #${num}\nTeam Name: ${team.teamName}\nCaptain Name: ${team.captainName || "N/A"}\nEntry Fee: ₹12,000\nPayment Status: ${statusText}`;
+      const statusText = team.paymentStatus === "paid" ? "Paid" : "Pending";
+      return `Hello Captain,\n\nTeam Slot: #${num}\nTeam Name: ${team.teamName}\nCaptain Name: ${team.captainName || "N/A"}\nEntry Fee: ₹12,000\nPayment Status: ${statusText}\n\nThank you`;
     }
 
     function buildCaptainWhatsAppUrl(team) {
@@ -1958,6 +2049,14 @@
       `;
     }
 
+    function getCallSvgIcon(sizeClass = "h-3 w-3") {
+      return `
+        <svg viewBox="0 0 24 24" class="${sizeClass} shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      `;
+    }
+
     function renderTeams() {
       const teamsGrid = document.getElementById("teams-grid");
       if (!teamsGrid) return;
@@ -1994,25 +2093,50 @@
             : "border-2 border-red-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-red-500/10";
 
           const captainWaUrl = buildCaptainWhatsAppUrl(team);
-          const contactRowHtml =
-            team.captainMobile && team.captainMobile !== "N/A"
-              ? `<div class="mt-0.5 flex flex-wrap items-center gap-1 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
-                   <span>Contact No:</span>
-                   <a href="tel:${escapeHtml(team.captainMobile.replace(/\s+/g, ""))}" class="font-bold text-amber-300 hover:underline">${escapeHtml(team.captainMobile)}</a>
-                   ${
-                     captainWaUrl
-                       ? `<a href="${escapeHtml(captainWaUrl)}"
-                             target="_blank" rel="noopener noreferrer"
-                             title="Message Captain on WhatsApp"
-                             class="inline-flex shrink-0 items-center justify-center rounded bg-[#25D366] p-0.5 text-slate-950 shadow-sm transition hover:brightness-110">
-                            ${getWhatsAppSvgIcon("h-3 w-3")}
-                          </a>`
-                       : ""
-                   }
-                 </div>`
-              : `<p class="mt-0.5 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
-                   Contact No: <span class="font-bold text-slate-400">N/A</span>
-                 </p>`;
+          const hasCaptainPhone = Boolean(team.captainMobile && team.captainMobile !== "N/A");
+          const captainPhoneDigits = hasCaptainPhone ? team.captainMobile.replace(/\s+/g, "") : "";
+
+          const captainActionIconsHtml =
+            isAdminUser && hasCaptainPhone
+              ? `<div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                 <a href="tel:${escapeHtml(captainPhoneDigits)}"
+                    title="Call Captain (${escapeHtml(team.captainMobile)})"
+                    aria-label="Call Captain"
+                    class="inline-flex shrink-0 items-center justify-center rounded bg-amber-400/20 p-0.5 text-amber-300 ring-1 ring-amber-400/40 transition hover:bg-amber-400 hover:text-slate-950">
+                   ${getCallSvgIcon("h-3 w-3")}
+                 </a>
+                 ${
+                   captainWaUrl
+                     ? `<a href="${escapeHtml(captainWaUrl)}"
+                           target="_blank" rel="noopener noreferrer"
+                           title="Message Captain on WhatsApp"
+                           aria-label="Message Captain on WhatsApp"
+                           class="inline-flex shrink-0 items-center justify-center rounded bg-[#25D366] p-0.5 text-slate-950 shadow-sm transition hover:brightness-110">
+                          ${getWhatsAppSvgIcon("h-3 w-3")}
+                        </a>`
+                     : ""
+                 }
+               </div>`
+            : "";
+
+          const contactRowHtml = hasCaptainPhone
+            ? `<p class="mt-0.5 truncate text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
+                 Contact No: <span class="select-text font-bold tabular-nums [word-spacing:0.18em] text-amber-300">${escapeHtml(team.captainMobile)}</span>
+               </p>`
+            : `<p class="mt-0.5 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
+                 Contact No: <span class="font-bold text-slate-400">N/A</span>
+               </p>`;
+
+          const paymentAdminControlsHtml = isAdminUser
+            ? `<button type="button"
+                       onclick="openPaymentEditFlow(${team.slot})"
+                       ${isBusy ? "disabled" : ""}
+                       title="Edit Payment Status (Admin)"
+                       aria-label="Edit Payment Status"
+                       class="inline-flex shrink-0 items-center justify-center rounded-md border border-slate-700 bg-slate-800/90 p-1 text-amber-300 transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-50">
+                 ${isBusy ? `<span class="text-[8px] font-bold">...</span>` : getEditPencilSvgIcon()}
+               </button>`
+            : "";
 
           const paymentStatusRowHtml = `
             <div class="mt-1.5 flex items-center justify-between gap-1">
@@ -2024,15 +2148,35 @@
                 <span>${isPaid ? "✅" : "⏳"}</span>
                 <span>${isPaid ? "Payment Done" : "Payment Pending"}</span>
               </span>
-              <button type="button"
-                      onclick="openPaymentEditFlow(${team.slot})"
-                      ${isBusy ? "disabled" : ""}
-                      title="${isAdminUser ? "Edit Payment Status (Admin)" : "Admin login required to edit payment status"}"
-                      class="inline-flex shrink-0 items-center justify-center rounded-md border border-slate-700 bg-slate-800/90 p-1 text-amber-300 transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950 disabled:opacity-50">
-                ${isBusy ? `<span class="text-[8px] font-bold">...</span>` : getEditPencilSvgIcon()}
-              </button>
+              ${paymentAdminControlsHtml}
             </div>
           `;
+
+          const cardBottomHtml = isPaid
+            ? `<div class="mt-2 border-t border-emerald-500/25 pt-2">
+                 <div class="paid-ready-banner relative flex w-full items-center justify-center gap-1 overflow-hidden rounded-lg border border-emerald-400/70 px-1.5 py-1.5 text-center sm:gap-1.5 sm:px-2">
+                   <span class="paid-ready-ball relative z-10 inline-flex shrink-0 items-center justify-center text-[10px] sm:text-xs" aria-hidden="true">🏏</span>
+                   <span class="paid-ready-text relative z-10 truncate text-[8.5px] font-black text-emerald-100 sm:text-[10.5px]">Get Ready to Play</span>
+                   <span class="paid-ready-spark relative z-10 inline-flex shrink-0 text-[9px] sm:text-[11px]" aria-hidden="true">⚡</span>
+                 </div>
+               </div>`
+            : `<div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
+                 <button type="button"
+                         onclick="openUpiModal(${team.slot})"
+                         title="Open PhonePe / UPI QR Scanner"
+                         class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
+                   ${getPhonePeSvgIcon()}
+                   <span>UPI</span>
+                 </button>
+
+                 <button type="button"
+                         onclick="openWhatsAppNotifyModal(${team.slot})"
+                         title="Notify Organisers on WhatsApp with Screenshot"
+                         class="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-[#25D366] px-1.5 py-1 text-[8.5px] font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                   ${getWhatsAppSvgIcon("h-3.5 w-3.5")}
+                   <span class="truncate">Notify Organisers</span>
+                 </button>
+               </div>`;
 
           return `
             <div class="flex flex-col justify-between rounded-xl ${cardTheme} p-2.5 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:p-3">
@@ -2049,10 +2193,11 @@
                   Name: <span class="font-extrabold text-white">${escapeHtml(team.teamName)}</span>
                 </p>
 
-                <div class="mt-1 flex flex-wrap items-center justify-between gap-1">
-                  <p class="text-[9px] font-semibold text-slate-400 sm:text-[11px]">
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <p class="min-w-0 truncate text-[9px] font-semibold text-slate-400 sm:text-[11px]">
                     Entry Fee: <span class="font-bold text-slate-100">₹12,000</span>
                   </p>
+                  ${captainActionIconsHtml}
                 </div>
 
                 <p class="mt-1 truncate text-[9px] font-semibold text-slate-400 sm:text-[11px]" title="${escapeHtml(team.captainName)}">
@@ -2064,23 +2209,7 @@
                 ${paymentStatusRowHtml}
               </div>
 
-              <div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
-                <button type="button"
-                        onclick="openUpiModal(${team.slot})"
-                        title="Open PhonePe / UPI QR Scanner"
-                        class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
-                  ${getPhonePeSvgIcon()}
-                  <span>UPI</span>
-                </button>
-
-                <button type="button"
-                        onclick="openWhatsAppNotifyModal(${team.slot})"
-                        title="Notify CKS Organisers on WhatsApp with Screenshot"
-                        class="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-[#25D366] px-1.5 py-1 text-[8.5px] font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                  ${getWhatsAppSvgIcon("h-3.5 w-3.5")}
-                  <span class="truncate">Notify CKS Organisers</span>
-                </button>
-              </div>
+              ${cardBottomHtml}
             </div>
           `;
         })
@@ -2088,47 +2217,57 @@
     }
 
     function updateAdminAuthUI() {
-      const container = document.getElementById("admin-auth-controls");
-      if (!container) return;
+      const menuContainer = document.getElementById("menu-admin-auth-controls");
+      if (!menuContainer) return;
 
-      if (currentUser && isAdminUser) {
-        const label = currentUser.email || "Verified";
-        const coAdminBtn = isPrimaryAdminUser
-          ? `<button onclick="openCoAdminModal()"
-                     class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap">
-               👥 Co-Admin${coAdminEmails.length > 0 ? ` (${coAdminEmails.length})` : ""}
-             </button>`
-          : "";
-        container.innerHTML = `
-          <span class="hidden max-w-[160px] items-center gap-1.5 truncate rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-2 text-[11px] font-bold text-emerald-300 sm:inline-flex sm:max-w-none sm:px-3 sm:text-xs">
-            🛡️ ${isPrimaryAdminUser ? "Admin" : "Co-Admin"}: ${escapeHtml(label)}
-          </span>
-          ${coAdminBtn}
-          <button onclick="adminSignOut()"
-                  class="rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-2 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap sm:px-3 sm:text-xs">
-            Sign Out
-          </button>
+      if (currentUser && isPrimaryAdminUser) {
+        const label = currentUser.email || PRIMARY_ADMIN_EMAIL;
+        const coAdminCount = coAdminEmails.length > 0 ? ` (${coAdminEmails.length})` : "";
+        menuContainer.innerHTML = `
+          <div class="space-y-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="truncate font-bold text-emerald-300" title="${escapeHtml(label)}">
+                🛡️ User ID: ${escapeHtml(label)}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button"
+                      onclick="closeSiteMenu(); openCoAdminModal();"
+                      class="flex-1 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap">
+                👥 Co-Admin${coAdminCount}
+              </button>
+              <button type="button"
+                      onclick="closeSiteMenu(); adminSignOut();"
+                      class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
+                Logout
+              </button>
+            </div>
+          </div>
         `;
-      } else if (currentUser && !isAdminUser) {
-        const label = currentUser.email || "Signed In";
-        container.innerHTML = `
-          <span class="hidden max-w-[160px] items-center gap-1.5 truncate rounded-xl border border-slate-700 bg-slate-800 px-2.5 py-2 text-[11px] font-semibold text-slate-300 sm:inline-flex sm:max-w-none sm:px-3 sm:text-xs">
-            👤 ${escapeHtml(label)} (View Only)
-          </span>
-          <button onclick="openAdminPrompt()"
-                  class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-2.5 py-2 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap sm:px-3 sm:text-xs">
-            Switch Account
-          </button>
-          <button onclick="adminSignOut()"
-                  class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-[11px] font-bold text-slate-300 transition hover:bg-slate-800 whitespace-nowrap sm:px-3 sm:text-xs">
-            Sign Out
-          </button>
+      } else if (currentUser) {
+        const label = currentUser.email || currentUser.uid || "Signed In";
+        menuContainer.innerHTML = `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-2.5 py-2">
+            <span class="min-w-0 truncate text-[11px] font-semibold text-slate-200" title="${escapeHtml(label)}">
+              User ID: <span class="font-bold text-amber-300">${escapeHtml(label)}</span>
+            </span>
+            <button type="button"
+                    onclick="closeSiteMenu(); adminSignOut();"
+                    class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
+              Logout
+            </button>
+          </div>
         `;
       } else {
-        container.innerHTML = `
-          <button onclick="openAdminPrompt()"
-                  class="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950 whitespace-nowrap sm:px-4 sm:text-xs">
-            🔐 Admin Login
+        menuContainer.innerHTML = `
+          <button type="button"
+                  onclick="closeSiteMenu(); adminSignInWithGoogle();"
+                  class="flex w-full items-center justify-between rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+            <span class="flex items-center gap-1.5">
+              <span aria-hidden="true">🔐</span>
+              <span>Admin Login</span>
+            </span>
+            <span class="text-[10px] opacity-80">Sign in →</span>
           </button>
         `;
       }
@@ -2299,6 +2438,7 @@
       if (upiSelect) {
         upiSelect.value = team.paymentStatus === "paid" ? (team.upiMethod || "phonepe") : "";
       }
+      updateAdminEditDropdownThemes();
 
       const modal = document.getElementById("admin-payment-edit-modal");
       if (modal) {
@@ -2316,6 +2456,30 @@
       }
     }
 
+    function updateAdminEditDropdownThemes() {
+      const statusSelect = document.getElementById("admin-edit-payment-select");
+      const upiSelect = document.getElementById("admin-edit-upi-select");
+      const baseClass = "cks-select w-full cursor-pointer rounded-xl border-2 py-3 pl-3.5 pr-12 text-xs font-bold shadow-inner transition focus:outline-none focus:ring-2 sm:text-sm";
+
+      if (statusSelect) {
+        if (statusSelect.value === "paid") {
+          statusSelect.className = `${baseClass} border-emerald-500/60 bg-emerald-950/35 text-emerald-200 focus:border-emerald-400 focus:ring-emerald-400/25`;
+        } else {
+          statusSelect.className = `${baseClass} border-amber-500/60 bg-slate-950 text-amber-200 focus:border-amber-400 focus:ring-amber-400/25`;
+        }
+      }
+
+      if (upiSelect) {
+        if (upiSelect.value === "phonepe") {
+          upiSelect.className = `${baseClass} border-purple-500/60 bg-purple-950/25 text-purple-100 focus:border-purple-400 focus:ring-purple-400/25`;
+        } else if (upiSelect.value === "upi") {
+          upiSelect.className = `${baseClass} border-emerald-500/50 bg-emerald-950/25 text-emerald-100 focus:border-emerald-400 focus:ring-emerald-400/25`;
+        } else {
+          upiSelect.className = `${baseClass} border-slate-700 bg-slate-950 text-slate-300 focus:border-amber-400 focus:ring-amber-400/25`;
+        }
+      }
+    }
+
     function syncAdminEditUpiOption() {
       const statusSelect = document.getElementById("admin-edit-payment-select");
       const upiSelect = document.getElementById("admin-edit-upi-select");
@@ -2325,6 +2489,7 @@
       } else if (statusSelect.value === "pending") {
         upiSelect.value = "";
       }
+      updateAdminEditDropdownThemes();
     }
 
     async function saveAdminPaymentEdit(event) {
@@ -2616,7 +2781,8 @@
       modal.classList.remove("flex");
     }
 
-    function showAuthFeedback(msg, allowRetryGoogle = false) {
+    function showAuthFeedback(msg, options = {}) {
+      const opts = typeof options === "boolean" ? { allowRetryGoogle: options } : options;
       const fb = document.getElementById("admin-auth-feedback");
       if (!fb) return;
       fb.textContent = "";
@@ -2624,16 +2790,37 @@
       p.textContent = msg;
       fb.appendChild(p);
 
-      if (allowRetryGoogle) {
+      if (opts.allowRetryGoogle || opts.allowRedirect || opts.allowNewTab) {
         const actions = document.createElement("div");
         actions.className = "mt-2.5 flex flex-wrap gap-2";
 
-        const googleBtn = document.createElement("button");
-        googleBtn.type = "button";
-        googleBtn.className = "gold-gradient rounded-lg px-3 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:brightness-105";
-        googleBtn.textContent = "🔐 Choose Another Google Account";
-        googleBtn.onclick = () => adminSignInWithGoogle();
-        actions.appendChild(googleBtn);
+        if (opts.allowRetryGoogle) {
+          const googleBtn = document.createElement("button");
+          googleBtn.type = "button";
+          googleBtn.className = "gold-gradient rounded-lg px-3 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:brightness-105";
+          googleBtn.textContent = opts.retryLabel || "🔐 Choose Another Google Account";
+          googleBtn.onclick = () => adminSignInWithGoogle();
+          actions.appendChild(googleBtn);
+        }
+
+        if (opts.allowRedirect) {
+          const redirectBtn = document.createElement("button");
+          redirectBtn.type = "button";
+          redirectBtn.className = "rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500 hover:text-slate-950";
+          redirectBtn.textContent = "↪ Try Redirect Sign-In";
+          redirectBtn.onclick = () => adminSignInWithRedirect();
+          actions.appendChild(redirectBtn);
+        }
+
+        if (opts.allowNewTab) {
+          const newTabLink = document.createElement("a");
+          newTabLink.href = window.location.href;
+          newTabLink.target = "_blank";
+          newTabLink.rel = "noopener noreferrer";
+          newTabLink.className = "rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700";
+          newTabLink.textContent = "↗ Open in New Tab";
+          actions.appendChild(newTabLink);
+        }
 
         fb.appendChild(actions);
       }
@@ -2648,9 +2835,9 @@
       fb.classList.add("hidden");
     }
 
-    function openAdminPrompt(customNotice = "") {
+    function openAdminPrompt(customNotice = "", preservePending = false) {
       clearAuthFeedback();
-      if (!customNotice) {
+      if (!customNotice && !preservePending) {
         pendingPaymentEditSlot = null;
       }
       const msgEl = document.getElementById("admin-only-message");
@@ -2674,30 +2861,93 @@
       modal.classList.remove("flex");
     }
 
-    async function adminSignInWithGoogle() {
+    async function adminSignInWithRedirect() {
       if (!auth) return;
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        await signInWithRedirect(auth, provider);
+      } catch (err) {
+        console.error("Redirect sign-in error:", err);
+        showAuthFeedback(`Redirect sign-in failed (${err?.code || "error"}): ${err?.message || "Please try again."}`, {
+          allowNewTab: window.self !== window.top
+        });
+      }
+    }
+
+    async function adminSignInWithGoogle() {
+      if (isSigningIn) return;
+      if (!auth) {
+        showToast("Authentication is still initializing. Please try again in a moment.", "info");
+        return;
+      }
       clearAuthFeedback();
+      isSigningIn = true;
       try {
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
         const result = await signInWithPopup(auth, provider);
         const adminOk = await checkAdminStatus(result.user);
+        currentUser = result.user;
+        isAdminUser = adminOk;
+        updateAdminAuthUI();
+        renderTeams();
+
         if (adminOk) {
           const slotToEdit = pendingPaymentEditSlot;
           closeAdminPrompt();
-          showToast("Signed in as Tournament Admin.", "success");
+          showToast(isPrimaryAdminUser ? "Signed in as Primary Admin." : "Signed in as Co-Admin.", "success");
           if (slotToEdit !== null) {
             openAdminPaymentEditModal(slotToEdit);
           }
-        } else {
+        } else if (pendingPaymentEditSlot !== null) {
+          openAdminPrompt("", true);
           showAuthFeedback(
-            `Account ${result.user.email} is not authorized as Admin. Use ${PRIMARY_ADMIN_EMAIL} or ask the primary admin to add your email via Co-Admin.`,
-            true
+            `Account ${result.user.email} is view-only. Use ${PRIMARY_ADMIN_EMAIL} or ask the primary admin to add your email via Co-Admin.`,
+            { allowRetryGoogle: true }
           );
+        } else {
+          closeAdminPrompt();
+          showToast(`Signed in as ${result.user.email} (View-only).`, "info");
         }
       } catch (error) {
         console.error("Google sign-in error:", error);
-        showAuthFeedback("Google sign-in was cancelled or blocked. Please allow popups and try again.");
+        const code = error?.code || "";
+        const inIframe = window.self !== window.top;
+
+        if ((code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") && !inIframe) {
+          await adminSignInWithRedirect();
+          return;
+        }
+
+        const modal = document.getElementById("admin-only-modal");
+        if (modal && modal.classList.contains("hidden")) {
+          openAdminPrompt("", true);
+        }
+
+        if (code === "auth/unauthorized-domain") {
+          showAuthFeedback(
+            `Domain "${window.location.hostname}" is not authorized in Firebase Auth (${code}). Add this domain in Firebase Console → Authentication → Settings → Authorized domains.`,
+            { allowNewTab: inIframe }
+          );
+        } else if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+          showAuthFeedback(
+            "Popup was blocked by your browser. Allow popups for this site and retry, or open the app in a new tab.",
+            { allowRetryGoogle: true, retryLabel: "🔐 Retry Google Sign-In", allowRedirect: !inIframe, allowNewTab: inIframe }
+          );
+        } else if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+          showAuthFeedback(
+            "Google sign-in window was closed before completing. Click below to sign in.",
+            { allowRetryGoogle: true, retryLabel: "🔐 Continue with Google", allowNewTab: inIframe }
+          );
+        } else {
+          showAuthFeedback(
+            `Google sign-in failed (${code || "unknown-error"}): ${error?.message || "Please try again."}`,
+            { allowRetryGoogle: true, retryLabel: "🔐 Try Again", allowNewTab: inIframe }
+          );
+        }
+      } finally {
+        isSigningIn = false;
       }
     }
 
@@ -2877,11 +3127,39 @@
       });
     }
 
+    let cachedRosterBadgeImg = null;
+
     async function loadRosterBadgeImage() {
       const img = await loadCanvasImage("images/cks_logo.png");
-      if (img && img.naturalWidth > 0) return img;
+      if (img && img.naturalWidth > 0) {
+        cachedRosterBadgeImg = img;
+        return img;
+      }
       return null;
     }
+
+    function getReadyRosterBadgeImgSync() {
+      if (cachedRosterBadgeImg && cachedRosterBadgeImg.naturalWidth > 0) {
+        return cachedRosterBadgeImg;
+      }
+      const domLogos = document.querySelectorAll("img");
+      for (const img of domLogos) {
+        const srcAttr = img.getAttribute("src") || "";
+        const currentSrc = img.currentSrc || "";
+        if (
+          img.complete &&
+          img.naturalWidth > 0 &&
+          (srcAttr.includes("cks_logo") || currentSrc.includes("cks_logo")) &&
+          (currentSrc.startsWith(window.location.origin) || currentSrc.startsWith("data:"))
+        ) {
+          cachedRosterBadgeImg = img;
+          return img;
+        }
+      }
+      return null;
+    }
+
+    loadRosterBadgeImage().catch(() => {});
 
     function drawFallbackCksCrest(ctx, x, y, size) {
       const cx = x + size / 2;
@@ -2963,9 +3241,9 @@
 
       // Gold-bordered title banner
       const bannerX = 56;
-      const bannerY = 98;
+      const bannerY = 88;
       const bannerW = W - 112;
-      const bannerH = 92;
+      const bannerH = 82;
       drawRoundedRectPath(ctx, bannerX, bannerY, bannerW, bannerH, 18);
       ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
       ctx.fill();
@@ -2974,13 +3252,19 @@
       ctx.stroke();
 
       ctx.fillStyle = "#fbbf24";
-      ctx.font = "800 38px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.font = "800 36px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
         "Sri ChennaKesavaSwamy Association | CKS Cricket Fever (CKS-2027) - Roster",
         W / 2,
         bannerY + bannerH / 2 + 2
       );
+
+      // Attached roster intro line
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 20px 'Plus Jakarta Sans', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("So far, Registered teams and payment details", W / 2, 192);
 
       // Summary pills (Paid, Pending, Exported On)
       const chips = [
@@ -3009,7 +3293,7 @@
       const chipGap = 24;
       const totalChipsW = chips.reduce((acc, c) => acc + c.w, 0) + chipGap * (chips.length - 1);
       let chipX = (W - totalChipsW) / 2;
-      const chipY = 214;
+      const chipY = 218;
       const chipH = 44;
 
       for (const chip of chips) {
@@ -3051,10 +3335,12 @@
       ctx.fill();
 
       const colX = {
-        teamName: tblX + 40,
-        captain: tblX + 780,
-        mobile: tblX + 1310,
-        payment: tblX + tblW - 44
+        slot: tblX + 34,
+        teamName: tblX + 125,
+        captain: tblX + 790,
+        mobile: tblX + 1230,
+        entryFee: tblX + 1575,
+        payment: tblX + tblW - 40
       };
 
       ctx.fillStyle = "#0f172a";
@@ -3062,9 +3348,11 @@
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       const hdrMidY = tblY + headerH / 2 + 1;
+      ctx.fillText("SLOT", colX.slot, hdrMidY);
       ctx.fillText("TEAM NAME", colX.teamName, hdrMidY);
       ctx.fillText("TEAM CAPTAIN", colX.captain, hdrMidY);
       ctx.fillText("MOBILE NO", colX.mobile, hdrMidY);
+      ctx.fillText("ENTRY FEE", colX.entryFee, hdrMidY);
       ctx.textAlign = "right";
       ctx.fillText("PAYMENT", colX.payment, hdrMidY);
 
@@ -3073,6 +3361,7 @@
         const ry = tblY + headerH + i * rowH;
         const midY = ry + rowH / 2 + 1;
         const isLast = i === pageTeams.length - 1;
+        const slotLabel = `#${String(team.slot).padStart(2, "0")}`;
 
         if (i % 2 === 1) {
           if (isLast) {
@@ -3094,8 +3383,14 @@
           ctx.stroke();
         }
 
+        // Team Slot
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 23px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(slotLabel, colX.slot, midY);
+
         // Badge icon + Team Name
-        const iconSize = 54;
+        const iconSize = 52;
         const iconX = colX.teamName;
         const iconY = midY - iconSize / 2;
         ctx.save();
@@ -3117,26 +3412,31 @@
         // Team Name
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
-        ctx.font = "800 25px 'Plus Jakarta Sans', Arial, sans-serif";
-        ctx.fillText(String(team.teamName || "").toUpperCase(), iconX + iconSize + 20, midY);
+        ctx.font = "800 24px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(String(team.teamName || "").toUpperCase(), iconX + iconSize + 18, midY);
 
         // Team Captain
         const captainLabel = String(team.captainName || "N/A").toUpperCase();
         ctx.fillStyle = captainLabel === "N/A" ? "#64748b" : "#94a3b8";
-        ctx.font = "600 24px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.font = "600 23px 'Plus Jakarta Sans', Arial, sans-serif";
         ctx.fillText(captainLabel, colX.captain, midY);
 
         // Mobile No
         const mobileLabel = String(team.captainMobile || "N/A");
         ctx.fillStyle = mobileLabel === "N/A" ? "#64748b" : "#f8fafc";
-        ctx.font = "700 25px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.font = "700 24px 'Plus Jakarta Sans', Arial, sans-serif";
         ctx.fillText(mobileLabel, colX.mobile, midY);
+
+        // Entry Fee
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 23px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText("₹12,000", colX.entryFee, midY);
 
         // Payment Status
         const isPaid = team.paymentStatus === "paid";
         ctx.textAlign = "right";
         ctx.fillStyle = isPaid ? "#34d399" : "#f97316";
-        ctx.font = "800 25px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.font = "800 24px 'Plus Jakarta Sans', Arial, sans-serif";
         ctx.fillText(isPaid ? "PAID" : "PENDING", colX.payment, midY);
       });
 
@@ -3152,7 +3452,7 @@
       return canvas;
     }
 
-    function buildMultiPagePdfBlob(canvases) {
+    function buildMultiPagePdfBytes(canvases) {
       const encoder = new TextEncoder();
       const chunks = [];
       let byteOffset = 0;
@@ -3189,7 +3489,7 @@
 
       for (let i = 0; i < pageCount; i++) {
         const canvas = canvases[i];
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.93);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
         const base64 = dataUrl.split(",")[1];
         const binStr = atob(base64);
         const jpgBytes = new Uint8Array(binStr.length);
@@ -3226,12 +3526,31 @@
       }
       pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
 
-      return new Blob(chunks, { type: "application/pdf" });
+      const pdfBytes = new Uint8Array(byteOffset);
+      let cursor = 0;
+      for (const chunk of chunks) {
+        pdfBytes.set(chunk, cursor);
+        cursor += chunk.length;
+      }
+      return pdfBytes;
+    }
+
+    function uint8ArrayToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const sub = bytes.subarray(i, i + chunkSize);
+        binary += String.fromCharCode.apply(null, sub);
+      }
+      return btoa(binary);
     }
 
     async function exportAllTeamsRosterPdf() {
       const btn = document.getElementById("export-teams-pdf-btn");
       const originalHtml = btn ? btn.innerHTML : "";
+      const exportNoteText = "So far, Registered teams and payment details";
+      const fileName = "CKS-2027-Teams-Roster.pdf";
+
       try {
         if (btn) {
           btn.disabled = true;
@@ -3249,7 +3568,8 @@
           exportedOn
         };
 
-        const badgeImg = await loadRosterBadgeImage();
+        // Keep PDF generation synchronous so mobile Web Share retains user gesture activation
+        const badgeImg = getReadyRosterBadgeImgSync();
         const pageSize = 12;
         const pageChunks = [];
         for (let i = 0; i < teams.length; i += pageSize) {
@@ -3258,18 +3578,59 @@
         const canvases = pageChunks.map((chunk, idx) =>
           renderRosterPdfPageCanvas(chunk, summary, idx, pageChunks.length, badgeImg)
         );
-        const pdfBlob = buildMultiPagePdfBlob(canvases);
-        const blobUrl = URL.createObjectURL(pdfBlob);
+        const pdfBytes = buildMultiPagePdfBytes(canvases);
+        const pdfFile = new File([pdfBytes], fileName, { type: "application/pdf" });
 
-        const link = document.createElement("a");
-        link.href = blobUrl;
-        link.download = `CKS-2027-Teams-Roster.pdf`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        let sharedViaNativeSheet = false;
+        if (isMobileBrowser() && isWebSharePermitted()) {
+          let canShareFile = true;
+          if (typeof navigator.canShare === "function") {
+            try {
+              canShareFile =
+                navigator.canShare({ files: [pdfFile], text: exportNoteText }) ||
+                navigator.canShare({ files: [pdfFile] });
+            } catch {
+              canShareFile = false;
+            }
+          }
+          if (canShareFile) {
+            try {
+              if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(exportNoteText).catch(() => {});
+              }
+              await navigator.share({
+                files: [pdfFile],
+                text: exportNoteText
+              });
+              sharedViaNativeSheet = true;
+              showToast(`Shared ${fileName} with details.`, "success");
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === "AbortError") {
+                return;
+              }
+            }
+          }
+        }
 
-        showToast("Exported CKS-2027-Teams-Roster.pdf (24 teams).", "success");
+        if (!sharedViaNativeSheet) {
+          const pdfDataUrl = `data:application/pdf;base64,${uint8ArrayToBase64(pdfBytes)}`;
+          const link = document.createElement("a");
+          link.href = pdfDataUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(exportNoteText).catch(() => {});
+          }
+          showToast(
+            isMobileBrowser()
+              ? `Downloaded ${fileName}. Attach it in WhatsApp with message copied.`
+              : `Exported ${fileName} (${teams.length} teams).`,
+            "success"
+          );
+        }
       } catch (err) {
         console.error("Roster PDF export error:", err);
         showToast("Failed to export teams roster PDF.", "error");
@@ -3293,6 +3654,7 @@
     window.openAdminPaymentEditModal = openAdminPaymentEditModal;
     window.closeAdminPaymentEditModal = closeAdminPaymentEditModal;
     window.syncAdminEditUpiOption = syncAdminEditUpiOption;
+    window.updateAdminEditDropdownThemes = updateAdminEditDropdownThemes;
     window.saveAdminPaymentEdit = saveAdminPaymentEdit;
     window.handleScreenshotSelect = handleScreenshotSelect;
     window.clearSelectedScreenshot = clearSelectedScreenshot;
@@ -3332,6 +3694,24 @@
         auth = getAuth(app);
 
         testConnection();
+
+        getRedirectResult(auth)
+          .then(async (result) => {
+            if (result?.user) {
+              const adminOk = await checkAdminStatus(result.user);
+              showToast(
+                adminOk
+                  ? isPrimaryAdminUser
+                    ? "Signed in as Primary Admin."
+                    : "Signed in as Co-Admin."
+                  : `Signed in as ${result.user.email} (View-only).`,
+                adminOk ? "success" : "info"
+              );
+            }
+          })
+          .catch((error) => {
+            console.error("Redirect sign-in error:", error);
+          });
 
         onAuthStateChanged(auth, async (user) => {
           currentUser = user;
@@ -3415,6 +3795,8 @@
           menuBtn.focus();
         }
       }
+
+      window.closeSiteMenu = () => setMenuOpen(false);
 
       function highlightActiveSection() {
         const scrollPos = window.scrollY + 140;
