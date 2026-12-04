@@ -36,6 +36,7 @@ function sendHtmlWithMetadata(req, res) {
 
 app.get(['/', '/index.html'], sendHtmlWithMetadata);
 
+app.use(express.static(path.join(__dirname, 'public'), { index: false, dotfiles: 'ignore' }));
 app.use(express.static(__dirname, { index: false, dotfiles: 'ignore' }));
 
 app.use(sendHtmlWithMetadata);

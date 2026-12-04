@@ -23,6 +23,7 @@ fs.cpSync(sourceImages, distImages, {
 const sourcePublicAssets = path.join(root, 'public', 'assets');
 if (fs.existsSync(sourcePublicAssets)) {
   fs.cpSync(sourcePublicAssets, path.join(dist, 'public', 'assets'), { recursive: true });
+  fs.cpSync(sourcePublicAssets, path.join(dist, 'assets'), { recursive: true });
 }
 fs.copyFileSync(path.join(root, 'firebase-applet-config.json'), path.join(dist, 'firebase-applet-config.json'));
 

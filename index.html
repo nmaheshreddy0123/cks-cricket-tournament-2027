@@ -257,6 +257,28 @@
         animation: none;
       }
     }
+    .notepad-paper-lines {
+      background-color: #fffdf7;
+      background-image: linear-gradient(to bottom, transparent 95%, rgba(148, 163, 184, 0.22) 96%);
+      background-size: 100% 1.75rem;
+    }
+    .notepad-dark-lines {
+      background-color: #090f1d;
+      background-image: linear-gradient(to bottom, transparent 95%, rgba(51, 65, 85, 0.35) 96%);
+      background-size: 100% 1.75rem;
+    }
+    @media print {
+      body.printing-rules > *:not(#rules-print-area) {
+        display: none !important;
+      }
+      body.printing-rules {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body.printing-rules #rules-print-area {
+        display: block !important;
+      }
+    }
   </style>
 
   <!-- Smart Media Auto-Loaders + Persistent Browser Video Cache + Static Fallbacks -->
@@ -493,7 +515,7 @@
           <a href="#schedule" data-nav-section="schedule"
              class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
             <span aria-hidden="true">🗓️</span>
-            <span class="truncate">Schedule</span>
+            <span class="truncate">Schedule &amp; Rules</span>
           </a>
 
           <a href="#venue" data-nav-section="venue"
@@ -874,24 +896,50 @@
     <div id="teams-grid" class="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"></div>
   </section>
 
-  <!-- ==================== 7. MATCH SCHEDULE & CRICHEROES ==================== -->
+  <!-- ==================== 7. MATCH SCHEDULE & RULES ==================== -->
   <section id="schedule" class="border-y border-slate-800/80 bg-slate-900/50 py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">10th – 16th Jan 2027</span>
-          <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">MATCH SCHEDULE</h2>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">10th – 16th Jan 2027 • Official Rulebook</span>
+          <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">MATCH SCHEDULE &amp; RULES</h2>
           <p class="mt-1 text-xs text-emerald-400">📢 Official full fixtures will be released on Sunday, 13th Dec 2026.</p>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <button onclick="filterMatches('all', this)" class="match-filter-btn rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition">All</button>
+          <button onclick="filterMatches('rules', this)" class="match-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">Rules &amp; Regulations</button>
           <button onclick="filterMatches('league', this)" class="match-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">League Stage</button>
           <button onclick="filterMatches('knockout', this)" class="match-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">Knockouts</button>
         </div>
       </div>
 
       <div class="space-y-4">
+        <div onclick="openRulesNotepadModal()"
+             onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openRulesNotepadModal(); }"
+             role="button"
+             tabindex="0"
+             class="match-card rules group flex cursor-pointer flex-col justify-between gap-4 rounded-2xl border border-amber-400/45 bg-gradient-to-r from-amber-500/15 via-slate-900 to-emerald-500/10 p-4 shadow-lg transition hover:border-amber-400 hover:shadow-amber-500/10 sm:p-5 md:flex-row md:items-center">
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="min-w-[80px] shrink-0 rounded-xl border border-amber-400/45 bg-slate-950 px-3 py-2 text-center sm:min-w-[85px] sm:px-4">
+              <span class="block text-xs font-extrabold text-amber-400">📜 RULES</span>
+              <span class="block text-[11px] text-emerald-300 sm:text-xs">Notepad</span>
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Official Tournament Rulebook • One-Window View</span>
+              <h4 class="text-base font-bold text-white transition group-hover:text-amber-300 sm:text-lg">Rules and Regulations</h4>
+              <p class="text-xs text-slate-300">Introduction, Conduction, 10-Over Format, Umpiring Rules (Part 1 &amp; 2), Important Issues &amp; Add-ons</p>
+            </div>
+          </div>
+          <div class="flex w-full shrink-0 flex-col gap-2 sm:flex-row md:w-auto">
+            <button type="button"
+                    onclick="event.stopPropagation(); openRulesNotepadModal();"
+                    class="gold-gradient w-full rounded-xl px-5 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow-md transition hover:brightness-105 md:w-auto">
+              📝 Open Rules Notepad
+            </button>
+          </div>
+        </div>
+
         <div class="match-card league flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 md:flex-row md:items-center">
           <div class="flex items-center gap-3 sm:gap-4">
             <div class="min-w-[80px] shrink-0 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-center sm:min-w-[85px] sm:px-4">
@@ -1560,14 +1608,19 @@
         <a id="upi-whatsapp-notify-link"
            target="_blank" rel="noopener noreferrer"
            aria-disabled="true" tabindex="-1"
+           onpointerdown="prepareClipboardScreenshotOnPress()"
+           onkeydown="prepareClipboardScreenshotOnPress()"
            onclick="return handleWhatsAppLinkClick(event)"
            class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-extrabold text-slate-950 opacity-50 shadow-md transition">
           <svg viewBox="0 0 32 32" class="h-4 w-4 shrink-0" aria-hidden="true">
             <path fill="currentColor" d="M16 3C8.82 3 3 8.82 3 16c0 2.31.61 4.56 1.77 6.55L3 29l6.61-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.92 1.03 1.05-3.82-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.79-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.13 3.07 1.29 3.28.16.21 2.23 3.4 5.41 4.77.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.07-.13-.29-.21-.61-.37z"/>
           </svg>
-          <span id="upi-whatsapp-link-label">Notify CKS Organisers</span>
+          <span id="upi-whatsapp-link-label">Notify Organisers</span>
         </a>
-        <a id="upi-whatsapp-fallback-link" href="https://wa.me/916303560843" target="_blank" rel="noopener noreferrer" class="hidden" aria-hidden="true"></a>
+        <p class="text-center text-[10px] text-slate-400">
+          Opens WhatsApp so you can select the CKS Organisers group — screenshot is copied for quick paste (Ctrl+V).
+        </p>
+        <a id="upi-whatsapp-fallback-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="hidden" aria-hidden="true"></a>
       </div>
     </div>
   </div>
@@ -1606,6 +1659,137 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== RULES & REGULATIONS NOTEPAD MODAL ==================== -->
+  <div id="rules-notepad-modal"
+       onclick="closeRulesNotepadModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-2 backdrop-blur-sm sm:p-5">
+    <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-amber-500/45 bg-slate-900 shadow-2xl"
+         onclick="event.stopPropagation()">
+      <!-- Notepad Window Title Bar -->
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-3.5 py-2.5 sm:px-5">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-500/15 text-base">📝</span>
+          <div class="min-w-0">
+            <h3 class="truncate text-xs font-extrabold text-white sm:text-sm">CKS_Rules_and_Regulations.txt — Notepad</h3>
+            <p class="truncate text-[10px] text-amber-300 sm:text-[11px]">All Tournament Rules &amp; Regulations in One Window</p>
+          </div>
+        </div>
+        <button type="button"
+                onclick="closeRulesNotepadModal()"
+                aria-label="Close Rules Notepad"
+                class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 transition hover:bg-red-600 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Advanced Notepad Toolbar -->
+      <div class="flex flex-col gap-2 border-b border-slate-800 bg-slate-900/95 px-3 py-2.5 sm:px-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Find in Notepad -->
+          <div class="flex min-w-[200px] flex-1 items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1">
+            <span class="text-xs text-slate-400" aria-hidden="true">🔍</span>
+            <input id="rules-search-input"
+                   type="search"
+                   placeholder="Find rule, penalty, over, super over..."
+                   oninput="handleRulesSearchInput(this.value)"
+                   onkeydown="if (event.key === 'Enter') { event.preventDefault(); stepRulesSearchMatch(event.shiftKey ? -1 : 1); }"
+                   class="w-full bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none" />
+            <span id="rules-search-count" class="shrink-0 text-[10px] font-bold text-amber-300"></span>
+            <button type="button"
+                    onclick="stepRulesSearchMatch(-1)"
+                    title="Previous match"
+                    class="rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-800 hover:text-white">
+              ▲
+            </button>
+            <button type="button"
+                    onclick="stepRulesSearchMatch(1)"
+                    title="Next match"
+                    class="rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-800 hover:text-white">
+              ▼
+            </button>
+            <button type="button"
+                    id="rules-search-clear-btn"
+                    onclick="clearRulesSearch()"
+                    title="Clear search"
+                    class="hidden rounded px-1 py-0.5 text-[10px] font-bold text-slate-400 hover:text-red-400">
+              ✕
+            </button>
+          </div>
+
+          <!-- Notepad View & Document Actions -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button"
+                    id="rules-theme-btn"
+                    onclick="toggleRulesNotepadTheme()"
+                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:border-amber-400/60 hover:bg-slate-700">
+              🌙 Dark
+            </button>
+            <button type="button"
+                    id="rules-lines-btn"
+                    onclick="toggleRulesLineNumbers()"
+                    class="rounded-lg border border-amber-500/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500/25">
+              # Lines
+            </button>
+            <div class="inline-flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-800">
+              <button type="button"
+                      onclick="adjustRulesFontSize(-1)"
+                      title="Decrease font size"
+                      class="px-2 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
+                A-
+              </button>
+              <button type="button"
+                      onclick="adjustRulesFontSize(1)"
+                      title="Increase font size"
+                      class="border-l border-slate-700 px-2 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
+                A+
+              </button>
+            </div>
+            <button type="button"
+                    onclick="copyAllRulesText()"
+                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/15">
+              📋 Copy
+            </button>
+            <button type="button"
+                    onclick="downloadRulesTxt()"
+                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-sky-300 transition hover:border-sky-400/60 hover:bg-sky-500/15">
+              ⬇️ .TXT
+            </button>
+            <button type="button"
+                    onclick="printRulesNotepad()"
+                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
+              🖨️ Print
+            </button>
+            <a href="/assets/aistudio/Points_to_discuss_on_14.12.2025_44556c88.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+              📄 PDF
+            </a>
+          </div>
+        </div>
+
+        <!-- Section Quick-Jump Bar -->
+        <div id="rules-section-nav" class="history-track flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      </div>
+
+      <!-- Single-Window Continuous Notepad Document -->
+      <div id="rules-notepad-scroll"
+           onscroll="updateRulesScrollProgress()"
+           class="notepad-paper-lines flex-1 overflow-y-auto px-2 py-3 text-slate-900 sm:px-5 sm:py-4">
+        <div id="rules-notepad-sheet" class="mx-auto max-w-4xl font-mono text-xs leading-7 sm:text-[13px]"></div>
+      </div>
+
+      <!-- Classic Notepad Status Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-950 px-3.5 py-2 text-[10px] font-semibold text-slate-400 sm:px-5 sm:text-[11px]">
+        <span id="rules-notepad-stats">0 Lines • 8 Sections • UTF-8</span>
+        <span id="rules-notepad-progress">Scroll: 0% • Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print Container for Clean Rules Printing -->
+  <div id="rules-print-area" class="hidden p-8 font-mono text-xs leading-relaxed text-slate-900"></div>
 
   <!-- ==================== ADMIN LOGIN MODAL (GOOGLE SIGN-IN ONLY) ==================== -->
   <div id="admin-only-modal" onclick="closeAdminPrompt()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
@@ -1847,6 +2031,505 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
+
+    const RULES_NOTEPAD_SECTIONS = [
+      {
+        id: "rule-sec-1",
+        chip: "1. Intro",
+        heading: "1. Introduction....",
+        items: [
+          "Official CKS Cricket Fever Tournament Rulebook (Points to Discuss & Playing Conditions)."
+        ]
+      },
+      {
+        id: "rule-sec-2",
+        chip: "2. Conduction",
+        heading: "2. Conduction of the tournament ....",
+        items: [
+          "1. Team members of two teams will be introduced mutually in the presence of referees and guest of the day (if any one comes on the match day).",
+          "2. Captains of both the teams may raise objections, if any, at that time.",
+          "3. During the play, if the team has any doubt/issue, only the captain of the team should raise the same.",
+          "4. Teams should attend the ground at least 20 minutes before the scheduled time, so that checking of the players and toss will be completed well before the match scheduled time. The teams having first match on a particular day should attend the match as per schedule. 10 Mnts grace time will be given on normal days. Grace time will be extended upto clearance of snow in the ground, if snow fall is there in the ground. Snow fall in the ground will only be considered for grace time. Snow fall in the villages will not be considered.",
+          "   If a team attends the ground lately, then penalty runs will be awarded to opponent team @ 5 runs for every 5 minutes. If both the teams are late for the match, match will be conducted with reduced overs. 1 over will be reduced in each innings for every 5 minutes late.",
+          "   Example: Let the match is between A & B. If A attend the ground with all 11 players on time, and B attended the ground lately by 5 minutes even after grace time and if A bats first, then 5 additional runs will be awarded to A. If B bats first, 5 runs will be deducted from the total score of B.",
+          "5. The team should come well prepared with their fielding plans to avoid delay in the start of the match. Bowling end will be changed after five overs. Toss winning captain has the opportunity to decide the end from which they will bat/bowl. The second innings will be started in the same pattern as the first innings.",
+          "6. Captains have to maintain over rate. 10 overs per 45 minutes (including drinks break). Captains should ensure that their team has quality bowling without too many extras wasting match time. If any team fails to start 10th over within 45 minutes, then only 4 fielders are allowed outside 30-yard circle for the remaining innings. If batting team selects power surge in any over of this remaining innings, then only 1 fielder is allowed outside the 30-yard circle.",
+          "7. Beside the winner and runner trophies, there will be man of the match trophy for every match. Rs.500/- will be awarded to man of the match from pre-quarter final stage along with the trophy. On the final day, trophies for Best striker of the tournament (Batting), Best Striker of the tournament (Bowling), best fielder of the tournament (golden hands - more no. of catches) will also be given. Further, the committee decides to issue two more awards i.e Fair play award and emerging player award. Emerging player will be awarded to the player who will play at the batting strike rate between 130-150 or bowling strike rate at 10-20. Emerging player award will be given to the young player who shows the performance as mentioned above. Fair play award will be awarded to the team who played with friendly, supportive, pleasant and gently. Fair play awardee will get an amount of Rs.5000/- as cash prize along with the certificate.",
+          "8. There will be two referees for every match in addition to the umpires."
+        ]
+      },
+      {
+        id: "rule-sec-3",
+        chip: "3. Game Format",
+        heading: "3. Format of the game..........",
+        items: [
+          "1. Each innings - 10 overs. Red Hard Tennis (Vicky) Ball will be used. Balls will be provided by the management.",
+          "2. Overs limit for all matches: 2 overs per each bowler.",
+          "3. Power Play: First two overs of each innings (only two fielders outside 30 yd circle).",
+          "   Power Surge: Batting side can choose One over from over no.7 to over no.10 (only two fielders outside 30 yd circle). If the batting team forget to choose Power Surge in 7, 8 and 9 overs, Main umpire will signal 10th over as Power Surge.",
+          "4. Super over when scores tied. Super over continues till any team wins super over.",
+          "5. There will be gap of 5 minutes between two innings. If the captain fails to set the fielding within 5 Mnts after the end of 1st innings, then the target will be reduced by 5 runs. If the openers of the 2nd innings fail to be in the crease within 5 minutes after the first innings, then the target will be increased by 5 runs."
+        ]
+      },
+      {
+        id: "rule-sec-4",
+        chip: "4. Umpiring Part-1",
+        heading: "4. Umpiring Rules.......Part-1",
+        items: [
+          "1. All extras will be there including Byes. Leg Byes will not be there as LBW is not there.",
+          "2. Free hit for all kinds of no-balls (except for illegal bowling check no-ball). If the bowler or keeper disturbs the stumps, that ball will also be given no-ball.",
+          "3. Only 5 fielders are allowed on leg side. Also with 5 Fielders on the leg side if the bowler chooses to come round the wicket then it will be called a No-Ball.",
+          "4. There should be minimum 4 fielders inside 30 yards circle. If not then it's a No-BALL.",
+          "5. If any umpire doesn't notice the breach of fielding restrictions as mentioned in point 3 and 4 above, referee can declare it as No-Ball.",
+          "6. If the Bowler does not announce guard then umpire will ask for it. It will be umpire's responsibility to verify guard with the Bowler and inform the batsman at the strikers end. No-Ball will not be given if the bowler forget to inform guard. Don't worry about forgetting to inform guard.",
+          "7. Main Umpire can override the decision of the leg Umpire if any given wrongly. If either of the umpires is not confident of the occurrence, he will discuss with other umpire and give the decision.",
+          "8. If the Bowler Steps on the line with some part of foot behind the line then it cannot be a No Ball. Even if the Bowler slides out after landing or lifts his leg while delivering the ball or after delivering the ball, it does not matter as per ICC rule for overstepping. What matters is where the bowler landed his foot. Remember only where he landed counts, what happens after that does not count as overstepping.",
+          "9. Balls down the leg side will be declared wide. But if the batsman moves over intentionally to escape from the ball then it will be umpire's call to decide.",
+          "10. If a batsman caught out, then new batsman will take strike, irrespective of run-up of the batsman (except for the last ball of the over).",
+          "11. Regarding mankading: When ball comes into the play (Bowler is ready to bowl or umpire permits bowler to bowl), the non striker should not leave the crease, until the ball is released from bowler hands. If the non striker leaves the crease, then the bowler can run out the non striker."
+        ]
+      },
+      {
+        id: "rule-sec-5",
+        chip: "5. Umpiring Part-2",
+        heading: "5. Umpiring Rules.....Part-2",
+        items: [
+          "1. Umpires decisions are final. If any disputes/arguments, then referees of the match will take the decision.",
+          "2. When there is no clear evidence of 4s or 6s (boundary dispute), umpire can take the word from the nearest fielder/audience from the boundary (It's a gentleman's game), as we do not have cameras. If umpire feels that the fielder/audience is not genuine then he can decide to reach the boundary himself and make a judgment. Umpire's decision is final.",
+          "3. If a player is aggressive on the umpire or an opponent, do not engage in argument with him. Signal warning to his captain, if the player repeats the behavior in-spite of 2 warnings. Match referee can suspend the player from the match.",
+          "4. During a run out scenario, if the Bails are off the wicket in the first attempt and if the batsman continues to run, then in the second attempt the fielder has to uproot the stumps to claim run-out.",
+          "5. Wicket keeper can also bowl. No restrictions at all. No need to field before bowling.",
+          "6. Players cannot use cell phone while they are on the field. If found the bowling team will be penalised with NO-Ball.",
+          "7. Bi-Runners will not be allowed unless the player is injured during the course of the play. We won't grant Bi Runner just because the player aged, fat, tired, de-hydrated. If any player fell with an accident/had surgery recently, then he can avail bi-runner duly submitting proofs and getting consent from opponent captain.",
+          "8. If a player is substituted for more than 50% of the allotted overs for a team (in respect of first bowling team), then he cannot bat or bowl in the rest of the match but can come in as a fielder. The Substitute player who took field in his position will convert to a main player, he cannot bowl but can bat.",
+          "9. If a Player is Retired hurt due to genuine injury during the play and leaves the field in the middle of an innings, he can come to bat at any time at the fall of a wicket.",
+          "10. No fielder should leave the ground without permission from the umpire. If one leaves without permission, the umpire will award the ball as No-Ball."
+        ]
+      },
+      {
+        id: "rule-sec-other",
+        chip: "Other Issues",
+        heading: "Other Important Issues:",
+        items: [
+          "1. Illegal bowling action: On receiving appeal from the batsman, both umpires will check and arrive a decision.",
+          "   a) The ball for which the batsman appealed will be considered as Dead Ball, if he doesn't attempt a shot and inform umpires.",
+          "   b) If it is illegal during checking, cancel the bowler. No more bowling from him in that match.",
+          "   c) If it is legal during checking, Leg umpire will check the remaining balls in that over during the play. If any ball is found illegal, the umpire will signal that ball as NO-Ball. No free hit for this No-ball. Change the bowler. No more bowling from him in that match.",
+          "2. No ball:",
+          "   One short pitch ball is allowed per over. Short pitch delivery: Above shoulder height, when the batsman standing upright at the popping crease.",
+          "   a) In the first instance, if the ball is above shoulder height and upto the top of the head, call signal \"one for over\".",
+          "   b) In the first instance, if the ball is above the head, call signal \"wide\" and \"one for over\".",
+          "   c) In the second instance, if the ball is above the shoulder or head, call signal \"No ball\" by tapping head.",
+          "   d) If one more instance of no ball is bowled by the same bowler in that innings, then final warning. If such no ball is repeated again, bowler will be cancelled for that innings. Here free hit ball should be bowled by the new bowler.",
+          "   e) NOT OUT if the ball with height over waist meets sticks.",
+          "   f) Only one waist height no balls are permitted from the bowler for the whole innings. For first instance, final warning. If it is repeated second time, suspend the bowler in that innings. Here free hit ball should be bowled by the new bowler.",
+          "   g) OUTs for No ball: Run out, obstructing the field and Hitting the ball twice.",
+          "   h) No stump out for a No-ball and free hit ball.",
+          "   i) No field changes are allowed for Free hit. If the No ball is due to \"Field restriction breach\", then only field change is allowed.",
+          "   j) The umpire shall call and signal No ball if a ball which he/she considers to have been delivered, without having previously touched bat or person of the striker, - (a) bounces more than once or rolls along the ground before it reaches the popping crease. - (b) pitches wholly or partially off the pitch (outside area of pitch) before it reaches the line of the striker's wicket.",
+          "3. Mankading: The bowler should appeal for mankading, then only umpire has to take decision. If there is no appeal, the umpire call signal \"Dead ball\".",
+          "4. Super Over:",
+          "   a) Umpires will not change their ends.",
+          "   b) Field restrictions followed in the last over should be followed in the Super over.",
+          "   c) Fielding side captain can select any one of the ends to bowl.",
+          "   d) No new balls, fielding side captain can choose one of the balls from used balls.",
+          "5. No gloves are allowed for wicket keepers, as the ball is hard tennis only.",
+          "6. Over the wicket/Round the wicket: If the wickets are on same side of bowling arm, then it is over the wicket. If the return crease (side crease) is on same side of bowling arm, then it is round the wicket. It depends on the bowler, not the batsman.",
+          "7. Concussion replacement: If fully injured during the game, and he is unable to move, Umpires and referees will take decision for replacing injured player with one of the players in the reserve.",
+          "8. At the instant of the bowler's delivery there shall not be more than two fielders, other than the wicket-keeper, behind the popping crease on the on side (Leg side). If it is not followed, then No-Ball.",
+          "9. If Substitution/substitution cancelling is not intimated, No-ball and 5 penalty runs to batting side."
+        ]
+      },
+      {
+        id: "rule-sec-important",
+        chip: "Most Important",
+        heading: "Most Important:",
+        items: [
+          "1. All the players of one team should attend the match with similar dress code. Players without dress code will not be allowed strictly to play the match.",
+          "2. All the team captains should ensure that only 15 members of their team are available in the CricHeroes App by 05.01.2026.",
+          "3. Overall bat length shall not be more than 38 inches. Blade: Max width-4.25 inches, max depth-2.64 inches. The management will not check the bats, but whenever any opponent team complaints about the size of the bat, umpires will check for the measurements.",
+          "4. As runs are there for byes and over throws, some are applying for runout after keeping the ball with the fielder idle. For example, batter at striking end hit the ball and take a run. Batters settled for only one run and leave the crease for chat with each other or for bat exchange, then fielder/wicket keeper should not attempt a runout. As it is a gentlemen's game, be gentle. Both umpires are watching everything.",
+          "   a. It is advised to batters, not to leave the creases without the ball being dead. Ball will become dead, when it reaches bowler end or keeper end or if the fielder holds the ball intentionally for more than 5 seconds, even after the surroundings get settled.",
+          "   b. It is also advised to the batters to return to the crease, when you attempt any shot leaving the crease and miss the ball.",
+          "   c. It is advised to the fielders not to keep the ball for more time. Throw the ball to the either end of the wickets.",
+          "5. The umpire shall not adjudge a delivery as being a Wide, if the striker, by moving, either causes the ball to pass wide of him or brings the ball sufficiently within reach to be able to hit it by means of a normal cricket stroke.",
+          "6. Hit wicket will not be there for a No-ball.",
+          "7. If the batsman touched the wickets with his body or bat during a delivery and if the bowler doesn't deliver the ball, then there will be no hit wicket.",
+          "8. The bowler's back foot must land within and not touching the return crease appertaining to his stated mode of delivery. If it touches or crosses, then No-ball."
+        ]
+      },
+      {
+        id: "rule-sec-addons",
+        chip: "Add-ons",
+        heading: "Add-ons for CKS Cricket Fever-2026:",
+        items: [
+          "1. 500 cash prize for scoring of min 50 runs by an individual.",
+          "2. 500 cash prize for 5 wkt haul.",
+          "3. 500 cash prize for min 6 sixes in a match by an individual.",
+          "4. We will prepare a presentation card for \"game changer of the match\" and we present the same to that game changer. This is just only for photo purpose. No cash prize for this one.",
+          "5. Before starting of the tournament (during captains meet), we will give announcement that cash prize of Rs.1500/- for the best short film. Here, the short films should cover our tournament highlights and visuals. We announce this and ask the captains to share their village groups also. More youth will participate in this. Our tournament will get more audience by this way.",
+          "6. We can offer 1 over challenges to any player. Interested players of all teams should register with us. To participate in this, the interested players should register with us on payment of Rs.200/- per over. If he is a batter, he can challenge that he can hit atleast one six in one over. If he is a bowler, he can challenge that, he will not concede any six in his over. We can match the profiles, and arrange one over competitions after completion all the matches on every tournament day (except on final day). One player can participate any number of times. Winner of that one over competition will get 325 rs. 75 rs for us for conducting. Players and audience will get more entertainment with these type of challenges."
+        ]
+      }
+    ];
+
+    let rulesNotepadDark = false;
+    let rulesShowLineNumbers = true;
+    let rulesFontSizeIdx = 1;
+    let rulesSearchQuery = "";
+    let rulesActiveMatchIdx = -1;
+    let rulesTotalMatches = 0;
+    const RULES_FONT_CLASSES = ["text-[11px]", "text-xs sm:text-[13px]", "text-sm", "text-[15px] sm:text-base"];
+
+    function escapeRegExp(text) {
+      return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function escapeNotepadHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildPlainTextRulesDocument() {
+      const lines = [
+        "====================================================================",
+        "SHRI CHENNAKESAVASWAMY ASSOCIATION | CKS CRICKET FEVER",
+        "OFFICIAL TOURNAMENT RULES & REGULATIONS (NOTEPAD EDITION)",
+        "====================================================================",
+        ""
+      ];
+      for (const sec of RULES_NOTEPAD_SECTIONS) {
+        lines.push(sec.heading);
+        lines.push("-".repeat(Math.min(sec.heading.length, 60)));
+        for (const item of sec.items) {
+          lines.push(item);
+        }
+        lines.push("");
+      }
+      return lines.join("\n");
+    }
+
+    function highlightRulesSearchHtml(rawText, query, matchCounter) {
+      if (!query) return escapeNotepadHtml(rawText);
+      const regex = new RegExp(escapeRegExp(query), "gi");
+      let lastIndex = 0;
+      let result = "";
+      let match;
+      while ((match = regex.exec(rawText)) !== null) {
+        result += escapeNotepadHtml(rawText.slice(lastIndex, match.index));
+        const currentIdx = matchCounter.count++;
+        const isCurrent = currentIdx === rulesActiveMatchIdx;
+        const markClass = isCurrent
+          ? "rules-search-mark bg-amber-400 text-slate-950 font-extrabold rounded px-0.5 ring-2 ring-amber-500"
+          : "rules-search-mark bg-yellow-300/80 text-slate-950 font-bold rounded px-0.5";
+        result += `<mark data-match-idx="${currentIdx}" class="${markClass}">${escapeNotepadHtml(match[0])}</mark>`;
+        lastIndex = match.index + match[0].length;
+        if (match[0].length === 0) break;
+      }
+      result += escapeNotepadHtml(rawText.slice(lastIndex));
+      return result;
+    }
+
+    function renderRulesSectionChips(activeSectionId = RULES_NOTEPAD_SECTIONS[0].id) {
+      const nav = document.getElementById("rules-section-nav");
+      if (!nav) return;
+      nav.innerHTML = RULES_NOTEPAD_SECTIONS.map((sec) => {
+        const isActive = sec.id === activeSectionId;
+        const cls = isActive
+          ? "shrink-0 rounded-md border border-amber-400/70 bg-amber-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 transition"
+          : "shrink-0 rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300";
+        return `<button type="button" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${cls}">${escapeNotepadHtml(sec.chip)}</button>`;
+      }).join("");
+    }
+
+    function renderRulesNotepadDocument() {
+      const sheet = document.getElementById("rules-notepad-sheet");
+      const scrollWrap = document.getElementById("rules-notepad-scroll");
+      if (!sheet || !scrollWrap) return;
+
+      if (rulesNotepadDark) {
+        scrollWrap.classList.remove("notepad-paper-lines", "text-slate-900");
+        scrollWrap.classList.add("notepad-dark-lines", "text-slate-200");
+      } else {
+        scrollWrap.classList.add("notepad-paper-lines", "text-slate-900");
+        scrollWrap.classList.remove("notepad-dark-lines", "text-slate-200");
+      }
+
+      sheet.className = `mx-auto max-w-4xl font-mono leading-7 ${RULES_FONT_CLASSES[rulesFontSizeIdx]}`;
+
+      const query = rulesSearchQuery.trim();
+      const matchCounter = { count: 0 };
+      let lineNumber = 1;
+      const rows = [];
+
+      const pushNotepadLine = (htmlContent, extraClasses = "", sectionAttr = "") => {
+        const ln = String(lineNumber++).padStart(3, "0");
+        const gutterColor = rulesNotepadDark ? "text-slate-500 border-slate-800" : "text-slate-400 border-amber-200/80";
+        const gutterHtml = rulesShowLineNumbers
+          ? `<span class="w-10 shrink-0 select-none border-r pr-2 text-right text-[10px] leading-7 ${gutterColor}">${ln}</span>`
+          : "";
+        rows.push(
+          `<div ${sectionAttr} class="flex items-start gap-3 px-1.5 sm:px-2 ${extraClasses}">${gutterHtml}<div class="min-w-0 flex-1 whitespace-pre-wrap break-words">${htmlContent || "&nbsp;"}</div></div>`
+        );
+      };
+
+      const borderText = "====================================================================";
+      const headerCls = rulesNotepadDark ? "font-extrabold text-amber-300" : "font-extrabold text-amber-800";
+      const subBorderCls = rulesNotepadDark ? "text-slate-500" : "text-slate-400";
+      pushNotepadLine(`<span class="${subBorderCls}">${borderText}</span>`);
+      pushNotepadLine(`<span class="${headerCls}">SHRI CHENNAKESAVASWAMY ASSOCIATION | CKS CRICKET FEVER</span>`);
+      pushNotepadLine(`<span class="${headerCls}">OFFICIAL TOURNAMENT RULES &amp; REGULATIONS (NOTEPAD EDITION)</span>`);
+      pushNotepadLine(`<span class="${subBorderCls}">${borderText}</span>`);
+      pushNotepadLine("");
+
+      for (const sec of RULES_NOTEPAD_SECTIONS) {
+        const secHeadingCls = rulesNotepadDark
+          ? "font-extrabold text-emerald-300 underline decoration-emerald-500/40 underline-offset-4"
+          : "font-extrabold text-emerald-900 underline decoration-emerald-700/35 underline-offset-4";
+        pushNotepadLine(
+          `<span class="${secHeadingCls}">${highlightRulesSearchHtml(sec.heading, query, matchCounter)}</span>`,
+          "pt-1",
+          `id="${sec.id}" data-rule-section="${sec.id}"`
+        );
+        for (const item of sec.items) {
+          const isSubItem = item.startsWith("   ");
+          const itemCls = isSubItem
+            ? rulesNotepadDark
+              ? "text-slate-300"
+              : "text-slate-700"
+            : "";
+          pushNotepadLine(
+            `<span class="${itemCls}">${highlightRulesSearchHtml(item, query, matchCounter)}</span>`,
+            "py-0.5"
+          );
+        }
+        pushNotepadLine("");
+      }
+
+      sheet.innerHTML = rows.join("");
+      rulesTotalMatches = matchCounter.count;
+
+      const countEl = document.getElementById("rules-search-count");
+      const clearBtn = document.getElementById("rules-search-clear-btn");
+      if (countEl) {
+        if (!query) {
+          countEl.textContent = "";
+        } else if (rulesTotalMatches === 0) {
+          countEl.textContent = "0 found";
+        } else {
+          const shownIdx = rulesActiveMatchIdx >= 0 ? rulesActiveMatchIdx + 1 : 1;
+          countEl.textContent = `${shownIdx}/${rulesTotalMatches}`;
+        }
+      }
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !query);
+      }
+
+      const statsEl = document.getElementById("rules-notepad-stats");
+      if (statsEl) {
+        statsEl.textContent = `${lineNumber - 1} Lines • ${RULES_NOTEPAD_SECTIONS.length} Sections • UTF-8`;
+      }
+
+      const themeBtn = document.getElementById("rules-theme-btn");
+      if (themeBtn) {
+        themeBtn.textContent = rulesNotepadDark ? "☀️ Paper" : "🌙 Dark";
+      }
+
+      const linesBtn = document.getElementById("rules-lines-btn");
+      if (linesBtn) {
+        linesBtn.classList.toggle("border-amber-500/50", rulesShowLineNumbers);
+        linesBtn.classList.toggle("bg-amber-500/15", rulesShowLineNumbers);
+        linesBtn.classList.toggle("text-amber-300", rulesShowLineNumbers);
+        linesBtn.classList.toggle("border-slate-700", !rulesShowLineNumbers);
+        linesBtn.classList.toggle("bg-slate-800", !rulesShowLineNumbers);
+        linesBtn.classList.toggle("text-slate-400", !rulesShowLineNumbers);
+      }
+
+      updateRulesScrollProgress();
+    }
+
+    function scrollActiveRulesMatchIntoView() {
+      const sheet = document.getElementById("rules-notepad-sheet");
+      if (!sheet || rulesActiveMatchIdx < 0) return;
+      const target = sheet.querySelector(`mark[data-match-idx="${rulesActiveMatchIdx}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function handleRulesSearchInput(value) {
+      rulesSearchQuery = value || "";
+      rulesActiveMatchIdx = rulesSearchQuery.trim() ? 0 : -1;
+      renderRulesNotepadDocument();
+      scrollActiveRulesMatchIntoView();
+    }
+
+    function stepRulesSearchMatch(delta) {
+      if (!rulesSearchQuery.trim() || rulesTotalMatches === 0) return;
+      if (rulesActiveMatchIdx < 0) {
+        rulesActiveMatchIdx = 0;
+      } else {
+        rulesActiveMatchIdx = (rulesActiveMatchIdx + delta + rulesTotalMatches) % rulesTotalMatches;
+      }
+      renderRulesNotepadDocument();
+      scrollActiveRulesMatchIntoView();
+    }
+
+    function clearRulesSearch() {
+      const input = document.getElementById("rules-search-input");
+      if (input) input.value = "";
+      rulesSearchQuery = "";
+      rulesActiveMatchIdx = -1;
+      renderRulesNotepadDocument();
+    }
+
+    function updateActiveRuleChip(activeSectionId) {
+      const nav = document.getElementById("rules-section-nav");
+      if (!nav) return;
+      nav.querySelectorAll("button[data-rule-jump]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-rule-jump") === activeSectionId;
+        btn.className = isActive
+          ? "shrink-0 rounded-md border border-amber-400/70 bg-amber-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 transition"
+          : "shrink-0 rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300";
+      });
+    }
+
+    function jumpToRulesSection(sectionId) {
+      const scrollWrap = document.getElementById("rules-notepad-scroll");
+      const target = document.getElementById(sectionId);
+      if (scrollWrap && target) {
+        const offsetTop = Math.max(0, target.offsetTop - scrollWrap.offsetTop - 8);
+        scrollWrap.scrollTo({ top: offsetTop, behavior: "smooth" });
+      }
+      updateActiveRuleChip(sectionId);
+    }
+
+    function updateRulesScrollProgress() {
+      const scrollWrap = document.getElementById("rules-notepad-scroll");
+      const progressEl = document.getElementById("rules-notepad-progress");
+      if (!scrollWrap) return;
+      const maxScroll = Math.max(1, scrollWrap.scrollHeight - scrollWrap.clientHeight);
+      const pct = scrollWrap.scrollHeight <= scrollWrap.clientHeight
+        ? 100
+        : Math.min(100, Math.round((scrollWrap.scrollTop / maxScroll) * 100));
+      if (progressEl) {
+        progressEl.textContent = `Scroll: ${pct}% • Esc to close`;
+      }
+
+      const probeTop = scrollWrap.scrollTop + scrollWrap.offsetTop + 48;
+      let currentSecId = RULES_NOTEPAD_SECTIONS[0].id;
+      for (const sec of RULES_NOTEPAD_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (el && el.offsetTop <= probeTop) {
+          currentSecId = sec.id;
+        }
+      }
+      updateActiveRuleChip(currentSecId);
+    }
+
+    function toggleRulesNotepadTheme() {
+      rulesNotepadDark = !rulesNotepadDark;
+      renderRulesNotepadDocument();
+    }
+
+    function toggleRulesLineNumbers() {
+      rulesShowLineNumbers = !rulesShowLineNumbers;
+      renderRulesNotepadDocument();
+    }
+
+    function adjustRulesFontSize(delta) {
+      const next = Math.max(0, Math.min(RULES_FONT_CLASSES.length - 1, rulesFontSizeIdx + delta));
+      if (next === rulesFontSizeIdx) return;
+      rulesFontSizeIdx = next;
+      renderRulesNotepadDocument();
+    }
+
+    async function copyAllRulesText() {
+      const text = buildPlainTextRulesDocument();
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          if (typeof window.showToast === "function") {
+            window.showToast("All Rules & Regulations copied to clipboard!", "success");
+          }
+          return;
+        }
+      } catch {
+        // fallback below
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.className = "fixed -left-[9999px] opacity-0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (typeof window.showToast === "function") {
+          window.showToast("All Rules & Regulations copied to clipboard!", "success");
+        }
+      } catch {
+        // ignore copy error
+      }
+      ta.remove();
+    }
+
+    function downloadRulesTxt() {
+      const text = buildPlainTextRulesDocument();
+      const link = document.createElement("a");
+      link.href = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+      link.download = "CKS_Rules_and_Regulations.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function printRulesNotepad() {
+      const printArea = document.getElementById("rules-print-area");
+      if (!printArea) return;
+      const lines = buildPlainTextRulesDocument();
+      printArea.innerHTML = `<pre class="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-900">${escapeNotepadHtml(lines)}</pre>`;
+      document.body.classList.add("printing-rules");
+      const cleanup = () => document.body.classList.remove("printing-rules");
+      window.addEventListener("afterprint", cleanup, { once: true });
+      window.print();
+      setTimeout(cleanup, 1200);
+    }
+
+    function openRulesNotepadModal() {
+      const modal = document.getElementById("rules-notepad-modal");
+      if (!modal) return;
+      renderRulesSectionChips(RULES_NOTEPAD_SECTIONS[0].id);
+      renderRulesNotepadDocument();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      const scrollWrap = document.getElementById("rules-notepad-scroll");
+      if (scrollWrap) scrollWrap.scrollTop = 0;
+      const searchInput = document.getElementById("rules-search-input");
+      if (searchInput) {
+        setTimeout(() => searchInput.focus(), 60);
+      }
+    }
+
+    function closeRulesNotepadModal() {
+      const modal = document.getElementById("rules-notepad-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const modal = document.getElementById("rules-notepad-modal");
+        if (modal && !modal.classList.contains("hidden")) {
+          closeRulesNotepadModal();
+        }
+      }
+    });
   </script>
 
   <!-- ==================== FIREBASE REAL-TIME TEAMS & ADMIN ENGINE ==================== -->
@@ -1962,7 +2645,6 @@
     const PRIMARY_ADMIN_EMAIL = "nmaheshreddy0123@gmail.com";
     const EXTRA_ADMIN_EMAILS = [];
     const EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
-    const UPI_OWNER_WHATSAPP = "916303560843";
 
     const OperationType = {
       CREATE: "create",
@@ -1991,6 +2673,7 @@
     let selectedScreenshotFile = null;
     let preparedClipboardPngBlob = null;
     let preparedSharePngFile = null;
+    let isScreenshotCopiedToClipboard = false;
     let toastTimer = null;
 
     function escapeHtml(str) {
@@ -2080,14 +2763,43 @@
     }
 
     function buildWhatsAppNotifyUrl(team) {
-      const msg = buildWhatsAppNotifyMessage(team);
-      return `https://wa.me/${UPI_OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      return `https://wa.me/?text=${encodeURIComponent(buildWhatsAppNotifyMessage(team))}`;
     }
 
     function buildCaptainWhatsAppMessage(team) {
       const num = String(team.slot).padStart(2, "0");
-      const statusText = team.paymentStatus === "paid" ? "Paid" : "Pending";
-      return `Hello Captain,\n\nTeam Slot: #${num}\nTeam Name: ${team.teamName}\nCaptain Name: ${team.captainName || "N/A"}\nEntry Fee: ₹12,000\nPayment Status: ${statusText}\n\nThank you`;
+      const isPaid = team.paymentStatus === "paid";
+      const statusText = isPaid ? "Paid" : "Pending";
+      const upiId = (document.getElementById("payment-upi-id")?.textContent || "8328169704-3@ybl").trim();
+      const baseLines = [
+        "Hello Captain,",
+        "",
+        "This is a message from CKS-2027 UPI ID owner,",
+        "",
+        `Team Slot: #${num}`,
+        `Team Name: ${team.teamName}`,
+        `Captain Name: ${team.captainName || "N/A"}`,
+        "Entry Fee: ₹12,000",
+        `Payment Status: ${statusText}`,
+        "Payment Last Date: 6th Dec, 2026"
+      ];
+
+      if (!isPaid) {
+        baseLines.push(
+          "",
+          "⚠️ *Urgent Payment Reminder:* Your team's entry fee of ₹12,000 is still *Pending*. Kindly complete the payment immediately via UPI to lock and confirm your tournament slot on or before *6th Dec, 2026*, and send us the payment screenshot right away.",
+          "",
+          `*UPI ID:* ${upiId}`
+        );
+      } else {
+        baseLines.push(
+          "",
+          "✅ Your entry fee payment is confirmed. Get ready to play cricket in CKS Cricket Fever 2027!"
+        );
+      }
+
+      baseLines.push("", "Thank you");
+      return baseLines.join("\n");
     }
 
     function buildCaptainWhatsAppUrl(team) {
@@ -2616,6 +3328,7 @@
       selectedScreenshotFile = null;
       preparedClipboardPngBlob = null;
       preparedSharePngFile = null;
+      isScreenshotCopiedToClipboard = false;
       const input = document.getElementById("upi-screenshot-input");
       if (input) input.value = "";
       const wrap = document.getElementById("upi-screenshot-preview-wrap");
@@ -2625,7 +3338,7 @@
       }
       const waLabel = document.getElementById("upi-whatsapp-link-label");
       if (waLabel) {
-        waLabel.textContent = "Notify CKS Organisers";
+        waLabel.textContent = "Notify Organisers";
       }
       const waLink = document.getElementById("upi-whatsapp-notify-link");
       if (waLink) {
@@ -2713,13 +3426,23 @@
     }
 
     async function writeBlobToClipboard(pngBlob) {
-      if (!pngBlob || !navigator.clipboard?.write || typeof ClipboardItem === "undefined") return false;
-      try {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
-        return true;
-      } catch {
+      if (!pngBlob || !navigator.clipboard?.write || typeof ClipboardItem === "undefined") {
+        isScreenshotCopiedToClipboard = false;
         return false;
       }
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        isScreenshotCopiedToClipboard = true;
+        return true;
+      } catch {
+        isScreenshotCopiedToClipboard = false;
+        return false;
+      }
+    }
+
+    function prepareClipboardScreenshotOnPress() {
+      if (!selectedScreenshotFile || isMobileBrowser() || !preparedClipboardPngBlob) return;
+      writeBlobToClipboard(preparedClipboardPngBlob);
     }
 
     async function handleScreenshotSelect(input) {
@@ -2728,6 +3451,7 @@
       selectedScreenshotFile = file;
       preparedClipboardPngBlob = null;
       preparedSharePngFile = null;
+      isScreenshotCopiedToClipboard = false;
       const waLink = document.getElementById("upi-whatsapp-notify-link");
       if (waLink?.dataset.notifyUrl) {
         waLink.href = waLink.dataset.notifyUrl;
@@ -2746,8 +3470,9 @@
       if (nameEl) nameEl.textContent = file.name;
 
       const team = activeWhatsAppSlot !== null ? buildMergedTeams().find((t) => t.slot === activeWhatsAppSlot) : null;
-      if (msgPreview && team) {
-        msgPreview.textContent = buildWhatsAppNotifyMessage(team);
+      const notifyMsg = team ? buildWhatsAppNotifyMessage(team) : "";
+      if (msgPreview && notifyMsg) {
+        msgPreview.textContent = notifyMsg;
       }
 
       if (wrap) {
@@ -2781,19 +3506,22 @@
         return false;
       }
 
-      if (selectedScreenshotFile) {
-        if (preparedClipboardPngBlob && navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
-          navigator.clipboard
-            .write([new ClipboardItem({ "image/png": preparedClipboardPngBlob })])
-            .then(() => {
-              showToast("Image copied! Paste (Ctrl+V) or attach it inside the WhatsApp chat.", "success");
-            })
-            .catch(() => {
-              showToast("Attach your screenshot inside the WhatsApp chat.", "info");
-            });
-        } else {
-          showToast("Attach your screenshot inside the WhatsApp chat.", "info");
-        }
+      if (isScreenshotCopiedToClipboard) {
+        showToast(
+          "Opening WhatsApp — select CKS Organisers group, then press Ctrl+V (Cmd+V on Mac) to attach your screenshot!",
+          "success"
+        );
+      } else if (preparedClipboardPngBlob) {
+        writeBlobToClipboard(preparedClipboardPngBlob).then((copied) => {
+          showToast(
+            copied
+              ? "Opening WhatsApp — select CKS Organisers group, then press Ctrl+V (Cmd+V on Mac) to attach your screenshot!"
+              : "Opening WhatsApp — select CKS Organisers group and attach your screenshot!",
+            copied ? "success" : "info"
+          );
+        });
+      } else {
+        showToast("Opening WhatsApp — select CKS Organisers group and attach your screenshot!", "info");
       }
       return true;
     }
@@ -2811,16 +3539,16 @@
         });
       } catch (err) {
         if (err && err.name !== "AbortError") {
+          const copied = await writeBlobToClipboard(preparedClipboardPngBlob);
           const fallbackLink = document.getElementById("upi-whatsapp-fallback-link");
           if (fallbackLink) {
             fallbackLink.href = buildWhatsAppNotifyUrl(team);
             fallbackLink.click();
           }
-          const copied = await writeBlobToClipboard(preparedClipboardPngBlob);
           showToast(
             copied
-              ? "Image copied! Opening WhatsApp — paste/attach the image in chat."
-              : "Opening WhatsApp — please attach your screenshot image in chat.",
+              ? "Screenshot copied! Select the CKS Organisers group in WhatsApp and paste/attach."
+              : "Opening WhatsApp — select the CKS Organisers group and attach your screenshot.",
             "info"
           );
         }
@@ -3756,6 +4484,7 @@
     window.handleScreenshotSelect = handleScreenshotSelect;
     window.clearSelectedScreenshot = clearSelectedScreenshot;
     window.sharePaymentScreenshot = sharePaymentScreenshot;
+    window.prepareClipboardScreenshotOnPress = prepareClipboardScreenshotOnPress;
     window.handleWhatsAppLinkClick = handleWhatsAppLinkClick;
     window.adminSignInWithGoogle = adminSignInWithGoogle;
     window.openCoAdminModal = openCoAdminModal;
@@ -3764,6 +4493,7 @@
     window.removeCoAdminEmail = removeCoAdminEmail;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
+    window.showToast = showToast;
     function getWebsiteSharePayload() {
       const shareTitle = "Shri ChennaKesavaSwamy Association | CKS-2027";
       const cleanPath = window.location.pathname === "/index.html" ? "/" : window.location.pathname;
