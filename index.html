@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sri ChennaKesavaSwamy Association | CKS-2027</title>
+  <title>Shri ChennaKesavaSwamy Association | CKS-2027</title>
 
   <!-- Browser Tab Favicon -->
   <link rel="icon" type="image/png" href="images/cks_logo.png" id="site-favicon" />
 
-  <meta name="description" content="Official tournament hub for Sri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
+  <meta name="description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
   <link rel="canonical" href="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/" id="canonical-link" />
 
   <!-- OpenGraph Social Card -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Sri ChennaKesavaSwamy Association | CKS-2027" />
-  <meta property="og:title" content="Sri ChennaKesavaSwamy Association | CKS-2027" />
-  <meta property="og:description" content="Official tournament hub for Sri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
+  <meta property="og:site_name" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
+  <meta property="og:title" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
+  <meta property="og:description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
   <meta property="og:url" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/" id="og-url-meta" />
   <meta property="og:image" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="og-image-meta" />
-  <meta property="og:image:alt" content="Sri ChennaKesavaSwamy Association | CKS-2027" />
+  <meta property="og:image:alt" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
 
   <!-- Twitter / X Social Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sri ChennaKesavaSwamy Association | CKS-2027" />
-  <meta name="twitter:description" content="Official tournament hub for Sri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
+  <meta name="twitter:title" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
+  <meta name="twitter:description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
   <meta name="twitter:image" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="twitter-image-meta" />
 
   <!-- Schema.org Structured Data -->
@@ -31,14 +31,14 @@
     {
       "@context": "https://schema.org",
       "@type": "SportsEvent",
-      "name": "Sri ChennaKesavaSwamy Association | CKS-2027",
-      "description": "Official tournament hub for Sri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status.",
+      "name": "Shri ChennaKesavaSwamy Association | CKS-2027",
+      "description": "Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status.",
       "startDate": "2027-01-10",
       "endDate": "2027-01-16",
       "eventStatus": "https://schema.org/EventScheduled",
       "organizer": {
         "@type": "Organization",
-        "name": "Sri ChennaKesavaSwamy Association"
+        "name": "Shri ChennaKesavaSwamy Association"
       }
     }
   </script>
@@ -46,7 +46,8 @@
   <script>
     (function syncSocialMetadataUrl() {
       try {
-        const pageUrl = window.location.origin + window.location.pathname;
+        const cleanPath = window.location.pathname === "/index.html" ? "/" : window.location.pathname;
+        const pageUrl = window.location.origin + cleanPath;
         const logoUrl = new URL("images/cks_logo.png", pageUrl).href;
         const canonical = document.getElementById("canonical-link");
         const ogUrl = document.getElementById("og-url-meta");
@@ -441,7 +442,7 @@
                 aria-label="Share website link"
                 title="Share Website Link"
                 class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-slate-900/90 text-emerald-300 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400">
-          <svg viewBox="0 0 24 24" class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18" cy="5" r="3" />
             <circle cx="6" cy="12" r="3" />
             <circle cx="18" cy="19" r="3" />
@@ -534,7 +535,22 @@
           </a>
         </div>
 
-        <div id="menu-admin-auth-controls" class="mt-2.5 border-t border-slate-800/80 pt-2.5">
+        <div class="mt-2.5 flex items-center gap-1.5 border-t border-slate-800/80 pt-2.5">
+          <button type="button"
+                  onclick="closeSiteMenu(); copyWebsiteLinkWithMeta();"
+                  class="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500 hover:text-slate-950">
+            <span aria-hidden="true">🔗</span>
+            <span>Copy Website URL</span>
+          </button>
+          <button type="button"
+                  onclick="closeSiteMenu(); shareWebsiteLink();"
+                  class="flex items-center justify-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-[11px] font-bold text-sky-300 transition hover:bg-sky-500 hover:text-slate-950">
+            <span aria-hidden="true">📤</span>
+            <span>Share</span>
+          </button>
+        </div>
+
+        <div id="menu-admin-auth-controls" class="mt-2 border-t border-slate-800/80 pt-2">
           <button type="button"
                   onclick="closeSiteMenu(); adminSignInWithGoogle();"
                   class="flex w-full items-center justify-between rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
@@ -1566,6 +1582,41 @@
           <span id="upi-whatsapp-link-label">Notify CKS Organisers</span>
         </a>
         <a id="upi-whatsapp-fallback-link" href="https://wa.me/916303560843" target="_blank" rel="noopener noreferrer" class="hidden" aria-hidden="true"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHARE WEBSITE MODAL ==================== -->
+  <div id="share-website-modal" onclick="closeShareWebsiteModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-emerald-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Share Tournament Hub</span>
+          <h3 class="text-base font-extrabold text-white">Share Website Link</h3>
+        </div>
+        <button type="button" onclick="closeShareWebsiteModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white">✕</button>
+      </div>
+
+      <div class="mb-4 space-y-1.5">
+        <p class="text-[11px] font-bold text-slate-300">Link with Metadata</p>
+        <pre id="share-website-preview" class="whitespace-pre-wrap break-all rounded-xl border border-slate-800 bg-slate-950 px-3 py-2.5 font-sans text-xs leading-relaxed text-emerald-200"></pre>
+      </div>
+
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <button type="button"
+                onclick="copyWebsiteLinkWithMeta()"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-amber-400/50 bg-amber-500/15 px-3 py-2.5 text-xs font-extrabold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+          <span>📋</span>
+          <span>Copy Website URL</span>
+        </button>
+        <a id="share-website-whatsapp-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:brightness-110">
+          <span>💬</span>
+          <span>Share on WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>
@@ -3727,10 +3778,69 @@
     window.removeCoAdminEmail = removeCoAdminEmail;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
-    async function shareWebsiteLink() {
-      const shareTitle = "Sri ChennaKesavaSwamy Association | CKS-2027";
-      const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    function getWebsiteSharePayload() {
+      const shareTitle = "Shri ChennaKesavaSwamy Association | CKS-2027";
+      const cleanPath = window.location.pathname === "/index.html" ? "/" : window.location.pathname;
+      const shareUrl = `${window.location.origin}${cleanPath}`;
       const shareText = `${shareTitle}\n${shareUrl}`;
+      return { shareTitle, shareUrl, shareText };
+    }
+
+    function openShareWebsiteModal() {
+      const modal = document.getElementById("share-website-modal");
+      const preview = document.getElementById("share-website-preview");
+      const waLink = document.getElementById("share-website-whatsapp-link");
+      const { shareText } = getWebsiteSharePayload();
+      if (preview) preview.textContent = shareText;
+      if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeShareWebsiteModal() {
+      const modal = document.getElementById("share-website-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    async function copyWebsiteLinkWithMeta() {
+      const { shareText } = getWebsiteSharePayload();
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          ta.setAttribute("readonly", "");
+          ta.className = "fixed -left-[9999px] opacity-0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          ta.remove();
+        } catch {
+          copied = false;
+        }
+      }
+      if (copied) {
+        showToast("Copied website link with metadata!", "success");
+      } else {
+        openShareWebsiteModal();
+      }
+    }
+
+    async function shareWebsiteLink() {
+      const { shareTitle, shareUrl, shareText } = getWebsiteSharePayload();
 
       if (isWebSharePermitted()) {
         try {
@@ -3750,23 +3860,16 @@
         }
       }
 
-      let copied = false;
       if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(shareText);
-          copied = true;
-        } catch {
-          copied = false;
-        }
+        navigator.clipboard.writeText(shareText).catch(() => {});
       }
-      if (copied) {
-        showToast("Website link & title copied! Ready to paste in WhatsApp or any app.", "success");
-      } else {
-        showToast(shareText, "info");
-      }
+      openShareWebsiteModal();
     }
 
     window.shareWebsiteLink = shareWebsiteLink;
+    window.copyWebsiteLinkWithMeta = copyWebsiteLinkWithMeta;
+    window.openShareWebsiteModal = openShareWebsiteModal;
+    window.closeShareWebsiteModal = closeShareWebsiteModal;
     window.openAdminPrompt = openAdminPrompt;
     window.closeAdminPrompt = closeAdminPrompt;
 

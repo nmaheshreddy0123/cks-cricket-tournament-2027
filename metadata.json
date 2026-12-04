@@ -1,5 +1,8 @@
 {
   "name": "CKS Cricket Fever 2027",
   "description": "Official tournament hub for CKS Cricket Fever 2027 by Sri ChennaKesavaSwamy Association.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
