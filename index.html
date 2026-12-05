@@ -257,28 +257,6 @@
         animation: none;
       }
     }
-    .notepad-paper-lines {
-      background-color: #fffdf7;
-      background-image: linear-gradient(to bottom, transparent 95%, rgba(148, 163, 184, 0.22) 96%);
-      background-size: 100% 1.75rem;
-    }
-    .notepad-dark-lines {
-      background-color: #090f1d;
-      background-image: linear-gradient(to bottom, transparent 95%, rgba(51, 65, 85, 0.35) 96%);
-      background-size: 100% 1.75rem;
-    }
-    @media print {
-      body.printing-rules > *:not(#rules-print-area) {
-        display: none !important;
-      }
-      body.printing-rules {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-      body.printing-rules #rules-print-area {
-        display: block !important;
-      }
-    }
   </style>
 
   <!-- Smart Media Auto-Loaders + Persistent Browser Video Cache + Static Fallbacks -->
@@ -923,7 +901,7 @@
           <div class="flex items-center gap-3 sm:gap-4">
             <div class="min-w-[80px] shrink-0 rounded-xl border border-amber-400/45 bg-slate-950 px-3 py-2 text-center sm:min-w-[85px] sm:px-4">
               <span class="block text-xs font-extrabold text-amber-400">📜 RULES</span>
-              <span class="block text-[11px] text-emerald-300 sm:text-xs">Notepad</span>
+              <span class="block text-[11px] text-emerald-300 sm:text-xs">Rulebook</span>
             </div>
             <div class="min-w-0">
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Official Tournament Rulebook • One-Window View</span>
@@ -935,7 +913,7 @@
             <button type="button"
                     onclick="event.stopPropagation(); openRulesNotepadModal();"
                     class="gold-gradient w-full rounded-xl px-5 py-2.5 text-center text-xs font-extrabold text-slate-950 shadow-md transition hover:brightness-105 md:w-auto">
-              📝 Open Rules Notepad
+              📄 Open Rules Document
             </button>
           </div>
         </div>
@@ -1660,136 +1638,59 @@
     </div>
   </div>
 
-  <!-- ==================== RULES & REGULATIONS NOTEPAD MODAL ==================== -->
+  <!-- ==================== RULES & REGULATIONS WORDPAD DOCUMENT MODAL ==================== -->
   <div id="rules-notepad-modal"
        onclick="closeRulesNotepadModal()"
-       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-2 backdrop-blur-sm sm:p-5">
-    <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-amber-500/45 bg-slate-900 shadow-2xl"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 p-2 backdrop-blur-sm sm:p-5">
+    <div class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-300/30 bg-slate-100 shadow-2xl"
          onclick="event.stopPropagation()">
-      <!-- Notepad Window Title Bar -->
-      <div class="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-950 px-3.5 py-2.5 sm:px-5">
-        <div class="flex min-w-0 items-center gap-2.5">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-500/15 text-base">📝</span>
+      <!-- MS Word / WordPad Window Title Bar -->
+      <div class="flex items-center justify-between gap-3 bg-[#18488c] px-4 py-3 text-white sm:px-6">
+        <div class="flex min-w-0 items-center gap-3">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/25" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
           <div class="min-w-0">
-            <h3 class="truncate text-xs font-extrabold text-white sm:text-sm">CKS_Rules_and_Regulations.txt — Notepad</h3>
-            <p class="truncate text-[10px] text-amber-300 sm:text-[11px]">All Tournament Rules &amp; Regulations in One Window</p>
+            <h3 class="truncate text-sm font-bold tracking-tight text-white sm:text-base">CKS Rules &amp; Regulations — WordPad</h3>
+            <p class="truncate text-[11px] text-blue-100/90 sm:text-xs">Shri ChennaKesavaSwamy Association · Official Rulebook</p>
           </div>
         </div>
         <button type="button"
                 onclick="closeRulesNotepadModal()"
-                aria-label="Close Rules Notepad"
-                class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 transition hover:bg-red-600 hover:text-white">
+                aria-label="Close Rules Document"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white transition hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           ✕
         </button>
       </div>
 
-      <!-- Advanced Notepad Toolbar -->
-      <div class="flex flex-col gap-2 border-b border-slate-800 bg-slate-900/95 px-3 py-2.5 sm:px-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Find in Notepad -->
-          <div class="flex min-w-[200px] flex-1 items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1">
-            <span class="text-xs text-slate-400" aria-hidden="true">🔍</span>
-            <input id="rules-search-input"
-                   type="search"
-                   placeholder="Find rule, penalty, over, super over..."
-                   oninput="handleRulesSearchInput(this.value)"
-                   onkeydown="if (event.key === 'Enter') { event.preventDefault(); stepRulesSearchMatch(event.shiftKey ? -1 : 1); }"
-                   class="w-full bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none" />
-            <span id="rules-search-count" class="shrink-0 text-[10px] font-bold text-amber-300"></span>
-            <button type="button"
-                    onclick="stepRulesSearchMatch(-1)"
-                    title="Previous match"
-                    class="rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-800 hover:text-white">
-              ▲
-            </button>
-            <button type="button"
-                    onclick="stepRulesSearchMatch(1)"
-                    title="Next match"
-                    class="rounded px-1.5 py-0.5 text-[10px] font-bold text-slate-300 hover:bg-slate-800 hover:text-white">
-              ▼
-            </button>
-            <button type="button"
-                    id="rules-search-clear-btn"
-                    onclick="clearRulesSearch()"
-                    title="Clear search"
-                    class="hidden rounded px-1 py-0.5 text-[10px] font-bold text-slate-400 hover:text-red-400">
-              ✕
-            </button>
-          </div>
-
-          <!-- Notepad View & Document Actions -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button"
-                    id="rules-theme-btn"
-                    onclick="toggleRulesNotepadTheme()"
-                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition hover:border-amber-400/60 hover:bg-slate-700">
-              🌙 Dark
-            </button>
-            <button type="button"
-                    id="rules-lines-btn"
-                    onclick="toggleRulesLineNumbers()"
-                    class="rounded-lg border border-amber-500/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500/25">
-              # Lines
-            </button>
-            <div class="inline-flex items-center overflow-hidden rounded-lg border border-slate-700 bg-slate-800">
-              <button type="button"
-                      onclick="adjustRulesFontSize(-1)"
-                      title="Decrease font size"
-                      class="px-2 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
-                A-
-              </button>
-              <button type="button"
-                      onclick="adjustRulesFontSize(1)"
-                      title="Increase font size"
-                      class="border-l border-slate-700 px-2 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
-                A+
-              </button>
-            </div>
-            <button type="button"
-                    onclick="copyAllRulesText()"
-                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/15">
-              📋 Copy
-            </button>
-            <button type="button"
-                    onclick="downloadRulesTxt()"
-                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-sky-300 transition hover:border-sky-400/60 hover:bg-sky-500/15">
-              ⬇️ .TXT
-            </button>
-            <button type="button"
-                    onclick="printRulesNotepad()"
-                    class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:bg-slate-700">
-              🖨️ Print
-            </button>
-            <a href="/assets/aistudio/Points_to_discuss_on_14.12.2025_44556c88.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
-              📄 PDF
-            </a>
-          </div>
-        </div>
-
-        <!-- Section Quick-Jump Bar -->
-        <div id="rules-section-nav" class="history-track flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      <!-- Highlighted Section Bullet Tabs Toolbar -->
+      <div class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-5">
+        <div id="rules-section-nav"
+             role="tablist"
+             aria-label="Rules sections"
+             class="history-track flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
       </div>
 
-      <!-- Single-Window Continuous Notepad Document -->
+      <!-- Clean MS Word / WordPad Paper Viewport -->
       <div id="rules-notepad-scroll"
            onscroll="updateRulesScrollProgress()"
-           class="notepad-paper-lines flex-1 overflow-y-auto px-2 py-3 text-slate-900 sm:px-5 sm:py-4">
-        <div id="rules-notepad-sheet" class="mx-auto max-w-4xl font-mono text-xs leading-7 sm:text-[13px]"></div>
+           class="flex-1 overflow-y-auto bg-slate-200/80 px-2.5 py-4 sm:px-6 sm:py-6">
+        <article id="rules-notepad-sheet"
+                 class="mx-auto max-w-4xl rounded-md border border-slate-300/80 bg-white px-5 py-6 text-slate-800 shadow-sm sm:px-11 sm:py-10"></article>
       </div>
 
-      <!-- Classic Notepad Status Footer -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-950 px-3.5 py-2 text-[10px] font-semibold text-slate-400 sm:px-5 sm:text-[11px]">
-        <span id="rules-notepad-stats">0 Lines • 8 Sections • UTF-8</span>
-        <span id="rules-notepad-progress">Scroll: 0% • Esc to close</span>
+      <!-- Quiet Document Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] font-medium text-slate-600 sm:px-6">
+        <span id="rules-notepad-stats">8 Sections · Official Rulebook</span>
+        <span id="rules-notepad-progress" class="tabular-nums">Reading: 0% · Esc to close</span>
       </div>
     </div>
   </div>
-
-  <!-- Hidden Print Container for Clean Rules Printing -->
-  <div id="rules-print-area" class="hidden p-8 font-mono text-xs leading-relaxed text-slate-900"></div>
 
   <!-- ==================== ADMIN LOGIN MODAL (GOOGLE SIGN-IN ONLY) ==================== -->
   <div id="admin-only-modal" onclick="closeAdminPrompt()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
@@ -2035,16 +1936,16 @@
     const RULES_NOTEPAD_SECTIONS = [
       {
         id: "rule-sec-1",
-        chip: "1. Intro",
-        heading: "1. Introduction....",
+        chip: "Intro",
+        heading: "1. Introduction",
         items: [
           "Official CKS Cricket Fever Tournament Rulebook (Points to Discuss & Playing Conditions)."
         ]
       },
       {
         id: "rule-sec-2",
-        chip: "2. Conduction",
-        heading: "2. Conduction of the tournament ....",
+        chip: "Conduction",
+        heading: "2. Conduction of the Tournament",
         items: [
           "1. Team members of two teams will be introduced mutually in the presence of referees and guest of the day (if any one comes on the match day).",
           "2. Captains of both the teams may raise objections, if any, at that time.",
@@ -2060,8 +1961,8 @@
       },
       {
         id: "rule-sec-3",
-        chip: "3. Game Format",
-        heading: "3. Format of the game..........",
+        chip: "Game Format",
+        heading: "3. Format of the Game",
         items: [
           "1. Each innings - 10 overs. Red Hard Tennis (Vicky) Ball will be used. Balls will be provided by the management.",
           "2. Overs limit for all matches: 2 overs per each bowler.",
@@ -2073,8 +1974,8 @@
       },
       {
         id: "rule-sec-4",
-        chip: "4. Umpiring Part-1",
-        heading: "4. Umpiring Rules.......Part-1",
+        chip: "Umpiring Part-1",
+        heading: "4. Umpiring Rules — Part 1",
         items: [
           "1. All extras will be there including Byes. Leg Byes will not be there as LBW is not there.",
           "2. Free hit for all kinds of no-balls (except for illegal bowling check no-ball). If the bowler or keeper disturbs the stumps, that ball will also be given no-ball.",
@@ -2091,8 +1992,8 @@
       },
       {
         id: "rule-sec-5",
-        chip: "5. Umpiring Part-2",
-        heading: "5. Umpiring Rules.....Part-2",
+        chip: "Umpiring Part-2",
+        heading: "5. Umpiring Rules — Part 2",
         items: [
           "1. Umpires decisions are final. If any disputes/arguments, then referees of the match will take the decision.",
           "2. When there is no clear evidence of 4s or 6s (boundary dispute), umpire can take the word from the nearest fielder/audience from the boundary (It's a gentleman's game), as we do not have cameras. If umpire feels that the fielder/audience is not genuine then he can decide to reach the boundary himself and make a judgment. Umpire's decision is final.",
@@ -2109,7 +2010,7 @@
       {
         id: "rule-sec-other",
         chip: "Other Issues",
-        heading: "Other Important Issues:",
+        heading: "6. Other Important Issues",
         items: [
           "1. Illegal bowling action: On receiving appeal from the batsman, both umpires will check and arrive a decision.",
           "   a) The ball for which the batsman appealed will be considered as Dead Ball, if he doesn't attempt a shot and inform umpires.",
@@ -2143,7 +2044,7 @@
       {
         id: "rule-sec-important",
         chip: "Most Important",
-        heading: "Most Important:",
+        heading: "7. Most Important",
         items: [
           "1. All the players of one team should attend the match with similar dress code. Players without dress code will not be allowed strictly to play the match.",
           "2. All the team captains should ensure that only 15 members of their team are available in the CricHeroes App by 05.01.2026.",
@@ -2161,7 +2062,7 @@
       {
         id: "rule-sec-addons",
         chip: "Add-ons",
-        heading: "Add-ons for CKS Cricket Fever-2026:",
+        heading: "8. Add-ons for CKS Cricket Fever-2026",
         items: [
           "1. 500 cash prize for scoring of min 50 runs by an individual.",
           "2. 500 cash prize for 5 wkt haul.",
@@ -2173,18 +2074,6 @@
       }
     ];
 
-    let rulesNotepadDark = false;
-    let rulesShowLineNumbers = true;
-    let rulesFontSizeIdx = 1;
-    let rulesSearchQuery = "";
-    let rulesActiveMatchIdx = -1;
-    let rulesTotalMatches = 0;
-    const RULES_FONT_CLASSES = ["text-[11px]", "text-xs sm:text-[13px]", "text-sm", "text-[15px] sm:text-base"];
-
-    function escapeRegExp(text) {
-      return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
-
     function escapeNotepadHtml(text) {
       return String(text)
         .replace(/&/g, "&amp;")
@@ -2194,44 +2083,76 @@
         .replace(/'/g, "&#39;");
     }
 
-    function buildPlainTextRulesDocument() {
-      const lines = [
-        "====================================================================",
-        "SHRI CHENNAKESAVASWAMY ASSOCIATION | CKS CRICKET FEVER",
-        "OFFICIAL TOURNAMENT RULES & REGULATIONS (NOTEPAD EDITION)",
-        "====================================================================",
-        ""
-      ];
-      for (const sec of RULES_NOTEPAD_SECTIONS) {
-        lines.push(sec.heading);
-        lines.push("-".repeat(Math.min(sec.heading.length, 60)));
-        for (const item of sec.items) {
-          lines.push(item);
-        }
-        lines.push("");
+    const RULE_KEY_HIGHLIGHT_REGEX = new RegExp(
+      "(" +
+        [
+          "Rs\\.\\d+\\/-",
+          "500 cash prize",
+          "325 rs\\.?",
+          "75 rs\\.?",
+          "10 overs per 45 minutes",
+          "10 overs",
+          "2 overs per each bowler",
+          "20 minutes",
+          "10 Mnts grace time",
+          "5 penalty runs",
+          "penalty runs",
+          "5 additional runs",
+          "5 runs",
+          "5 minutes",
+          "5 Mnts",
+          "45 minutes",
+          "30-yard circle",
+          "30 yd circle",
+          "30 yards circle",
+          "Power Play",
+          "Power Surge",
+          "Super [Oo]ver",
+          "Free hit",
+          "No-BALL",
+          "NO-Ball",
+          "No-Ball",
+          "No-ball",
+          "No [Bb]all",
+          "Dead [Bb]all",
+          "NOT OUT",
+          "Fair play award",
+          "Emerging player award",
+          "final warning",
+          "suspend the player",
+          "suspend the bowler",
+          "cancel the bowler",
+          "38 inches",
+          "15 members",
+          "05\\.01\\.2026",
+          "similar dress code",
+          "Umpires decisions are final",
+          "Umpire's decision is final"
+        ].join("|") +
+      ")",
+      "g"
+    );
+
+    function formatRuleWordText(rawText) {
+      const escaped = escapeNotepadHtml(rawText);
+      const leadMatch = escaped.match(/^([A-Za-z][A-Za-z0-9\s\/\-']{1,38}:)(\s*)(.*)$/);
+      const highlightBody = (str) =>
+        str.replace(
+          RULE_KEY_HIGHLIGHT_REGEX,
+          '<mark class="rounded bg-amber-100/95 px-1 py-0.5 font-semibold text-slate-950">$1</mark>'
+        );
+
+      if (leadMatch) {
+        const [, leadLabel, space, rest] = leadMatch;
+        return `<strong class="font-bold text-[#18488c]">${leadLabel}</strong>${space}${highlightBody(rest)}`;
       }
-      return lines.join("\n");
+      return highlightBody(escaped);
     }
 
-    function highlightRulesSearchHtml(rawText, query, matchCounter) {
-      if (!query) return escapeNotepadHtml(rawText);
-      const regex = new RegExp(escapeRegExp(query), "gi");
-      let lastIndex = 0;
-      let result = "";
-      let match;
-      while ((match = regex.exec(rawText)) !== null) {
-        result += escapeNotepadHtml(rawText.slice(lastIndex, match.index));
-        const currentIdx = matchCounter.count++;
-        const isCurrent = currentIdx === rulesActiveMatchIdx;
-        const markClass = isCurrent
-          ? "rules-search-mark bg-amber-400 text-slate-950 font-extrabold rounded px-0.5 ring-2 ring-amber-500"
-          : "rules-search-mark bg-yellow-300/80 text-slate-950 font-bold rounded px-0.5";
-        result += `<mark data-match-idx="${currentIdx}" class="${markClass}">${escapeNotepadHtml(match[0])}</mark>`;
-        lastIndex = match.index + match[0].length;
-        if (match[0].length === 0) break;
-      }
-      result += escapeNotepadHtml(rawText.slice(lastIndex));
-      return result;
+    function getRuleTabClasses(isActive) {
+      return isActive
+        ? "inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#18488c] bg-[#18488c] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c]"
+        : "inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-[#18488c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c]";
     }
 
     function renderRulesSectionChips(activeSectionId = RULES_NOTEPAD_SECTIONS[0].id) {
@@ -2239,152 +2160,99 @@
       if (!nav) return;
       nav.innerHTML = RULES_NOTEPAD_SECTIONS.map((sec) => {
         const isActive = sec.id === activeSectionId;
-        const cls = isActive
-          ? "shrink-0 rounded-md border border-amber-400/70 bg-amber-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 transition"
-          : "shrink-0 rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300";
-        return `<button type="button" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${cls}">${escapeNotepadHtml(sec.chip)}</button>`;
+        const bulletCls = isActive ? "text-amber-300" : "text-blue-500";
+        return `<button type="button" role="tab" aria-selected="${isActive}" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${getRuleTabClasses(isActive)}"><span class="${bulletCls}" aria-hidden="true">•</span><span>${escapeNotepadHtml(sec.chip)}</span></button>`;
       }).join("");
     }
 
     function renderRulesNotepadDocument() {
       const sheet = document.getElementById("rules-notepad-sheet");
-      const scrollWrap = document.getElementById("rules-notepad-scroll");
-      if (!sheet || !scrollWrap) return;
+      if (!sheet) return;
 
-      if (rulesNotepadDark) {
-        scrollWrap.classList.remove("notepad-paper-lines", "text-slate-900");
-        scrollWrap.classList.add("notepad-dark-lines", "text-slate-200");
-      } else {
-        scrollWrap.classList.add("notepad-paper-lines", "text-slate-900");
-        scrollWrap.classList.remove("notepad-dark-lines", "text-slate-200");
-      }
+      let totalPoints = 0;
 
-      sheet.className = `mx-auto max-w-4xl font-mono leading-7 ${RULES_FONT_CLASSES[rulesFontSizeIdx]}`;
+      const sectionsHtml = RULES_NOTEPAD_SECTIONS.map((sec, secIdx) => {
+        const listItemsHtml = sec.items.map((rawItem) => {
+          const isSubItem = rawItem.startsWith("   ");
+          const trimmed = rawItem.trim();
 
-      const query = rulesSearchQuery.trim();
-      const matchCounter = { count: 0 };
-      let lineNumber = 1;
-      const rows = [];
+          if (isSubItem) {
+            const subLetterMatch = trimmed.match(/^([a-z][\)\.])\s+(.*)$/);
+            if (subLetterMatch) {
+              const [, subLabel, subBody] = subLetterMatch;
+              return `
+                <li class="ml-6 flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14.5px]">
+                  <span class="mt-0.5 min-w-[20px] shrink-0 font-bold text-[#18488c]">${escapeNotepadHtml(subLabel)}</span>
+                  <span class="min-w-0 flex-1">${formatRuleWordText(subBody)}</span>
+                </li>
+              `;
+            }
 
-      const pushNotepadLine = (htmlContent, extraClasses = "", sectionAttr = "") => {
-        const ln = String(lineNumber++).padStart(3, "0");
-        const gutterColor = rulesNotepadDark ? "text-slate-500 border-slate-800" : "text-slate-400 border-amber-200/80";
-        const gutterHtml = rulesShowLineNumbers
-          ? `<span class="w-10 shrink-0 select-none border-r pr-2 text-right text-[10px] leading-7 ${gutterColor}">${ln}</span>`
-          : "";
-        rows.push(
-          `<div ${sectionAttr} class="flex items-start gap-3 px-1.5 sm:px-2 ${extraClasses}">${gutterHtml}<div class="min-w-0 flex-1 whitespace-pre-wrap break-words">${htmlContent || "&nbsp;"}</div></div>`
-        );
-      };
+            const isExample = /^Example:/i.test(trimmed);
+            if (isExample) {
+              return `
+                <li class="ml-6 mt-1 rounded-lg border border-blue-100 bg-blue-50/60 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14px]">
+                  ${formatRuleWordText(trimmed)}
+                </li>
+              `;
+            }
 
-      const borderText = "====================================================================";
-      const headerCls = rulesNotepadDark ? "font-extrabold text-amber-300" : "font-extrabold text-amber-800";
-      const subBorderCls = rulesNotepadDark ? "text-slate-500" : "text-slate-400";
-      pushNotepadLine(`<span class="${subBorderCls}">${borderText}</span>`);
-      pushNotepadLine(`<span class="${headerCls}">SHRI CHENNAKESAVASWAMY ASSOCIATION | CKS CRICKET FEVER</span>`);
-      pushNotepadLine(`<span class="${headerCls}">OFFICIAL TOURNAMENT RULES &amp; REGULATIONS (NOTEPAD EDITION)</span>`);
-      pushNotepadLine(`<span class="${subBorderCls}">${borderText}</span>`);
-      pushNotepadLine("");
+            return `
+              <li class="ml-6 flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14.5px]">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-[#18488c] bg-white" aria-hidden="true"></span>
+                <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
+              </li>
+            `;
+          }
 
-      for (const sec of RULES_NOTEPAD_SECTIONS) {
-        const secHeadingCls = rulesNotepadDark
-          ? "font-extrabold text-emerald-300 underline decoration-emerald-500/40 underline-offset-4"
-          : "font-extrabold text-emerald-900 underline decoration-emerald-700/35 underline-offset-4";
-        pushNotepadLine(
-          `<span class="${secHeadingCls}">${highlightRulesSearchHtml(sec.heading, query, matchCounter)}</span>`,
-          "pt-1",
-          `id="${sec.id}" data-rule-section="${sec.id}"`
-        );
-        for (const item of sec.items) {
-          const isSubItem = item.startsWith("   ");
-          const itemCls = isSubItem
-            ? rulesNotepadDark
-              ? "text-slate-300"
-              : "text-slate-700"
-            : "";
-          pushNotepadLine(
-            `<span class="${itemCls}">${highlightRulesSearchHtml(item, query, matchCounter)}</span>`,
-            "py-0.5"
-          );
-        }
-        pushNotepadLine("");
-      }
+          totalPoints++;
+          const numMatch = trimmed.match(/^(\d+\.)\s+(.*)$/);
+          if (numMatch) {
+            const [, numLabel, bodyText] = numMatch;
+            return `
+              <li class="flex items-start gap-3 pt-1 text-[14px] leading-relaxed text-slate-800 sm:text-[15px]">
+                <span class="mt-0.5 inline-flex min-w-[26px] shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-extrabold tabular-nums text-[#18488c] ring-1 ring-blue-200/80">${escapeNotepadHtml(numLabel)}</span>
+                <span class="min-w-0 flex-1">${formatRuleWordText(bodyText)}</span>
+              </li>
+            `;
+          }
 
-      sheet.innerHTML = rows.join("");
-      rulesTotalMatches = matchCounter.count;
+          return `
+            <li class="flex items-start gap-3 pt-0.5 text-[14px] leading-relaxed text-slate-700 sm:text-[15px]">
+              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
+              <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
+            </li>
+          `;
+        }).join("");
 
-      const countEl = document.getElementById("rules-search-count");
-      const clearBtn = document.getElementById("rules-search-clear-btn");
-      if (countEl) {
-        if (!query) {
-          countEl.textContent = "";
-        } else if (rulesTotalMatches === 0) {
-          countEl.textContent = "0 found";
-        } else {
-          const shownIdx = rulesActiveMatchIdx >= 0 ? rulesActiveMatchIdx + 1 : 1;
-          countEl.textContent = `${shownIdx}/${rulesTotalMatches}`;
-        }
-      }
-      if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !query);
-      }
+        return `
+          <section id="${sec.id}" data-rule-section="${sec.id}" class="${secIdx > 0 ? "mt-8 border-t border-slate-100 pt-7" : "mt-6"}">
+            <div class="mb-4 flex items-center gap-2.5 rounded-lg border border-blue-200/80 bg-blue-50/90 px-4 py-2.5">
+              <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
+              <h4 class="text-base font-extrabold tracking-tight text-[#12376b] sm:text-[17px]">${escapeNotepadHtml(sec.heading)}</h4>
+            </div>
+            <ul class="space-y-2.5">
+              ${listItemsHtml}
+            </ul>
+          </section>
+        `;
+      }).join("");
+
+      sheet.innerHTML = `
+        <header class="border-b-2 border-[#18488c]/85 pb-5">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#18488c]">Shri ChennaKesavaSwamy Association · CKS Cricket Fever</p>
+          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Official Tournament Rules &amp; Regulations</h2>
+          <p class="mt-1.5 text-xs font-medium text-slate-500 sm:text-sm">Playing Conditions, Match Conduction, Umpiring Directives &amp; Special Awards</p>
+        </header>
+        ${sectionsHtml}
+      `;
 
       const statsEl = document.getElementById("rules-notepad-stats");
       if (statsEl) {
-        statsEl.textContent = `${lineNumber - 1} Lines • ${RULES_NOTEPAD_SECTIONS.length} Sections • UTF-8`;
-      }
-
-      const themeBtn = document.getElementById("rules-theme-btn");
-      if (themeBtn) {
-        themeBtn.textContent = rulesNotepadDark ? "☀️ Paper" : "🌙 Dark";
-      }
-
-      const linesBtn = document.getElementById("rules-lines-btn");
-      if (linesBtn) {
-        linesBtn.classList.toggle("border-amber-500/50", rulesShowLineNumbers);
-        linesBtn.classList.toggle("bg-amber-500/15", rulesShowLineNumbers);
-        linesBtn.classList.toggle("text-amber-300", rulesShowLineNumbers);
-        linesBtn.classList.toggle("border-slate-700", !rulesShowLineNumbers);
-        linesBtn.classList.toggle("bg-slate-800", !rulesShowLineNumbers);
-        linesBtn.classList.toggle("text-slate-400", !rulesShowLineNumbers);
+        statsEl.textContent = `${RULES_NOTEPAD_SECTIONS.length} Sections · ${totalPoints} Key Points · Official Rulebook`;
       }
 
       updateRulesScrollProgress();
-    }
-
-    function scrollActiveRulesMatchIntoView() {
-      const sheet = document.getElementById("rules-notepad-sheet");
-      if (!sheet || rulesActiveMatchIdx < 0) return;
-      const target = sheet.querySelector(`mark[data-match-idx="${rulesActiveMatchIdx}"]`);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-
-    function handleRulesSearchInput(value) {
-      rulesSearchQuery = value || "";
-      rulesActiveMatchIdx = rulesSearchQuery.trim() ? 0 : -1;
-      renderRulesNotepadDocument();
-      scrollActiveRulesMatchIntoView();
-    }
-
-    function stepRulesSearchMatch(delta) {
-      if (!rulesSearchQuery.trim() || rulesTotalMatches === 0) return;
-      if (rulesActiveMatchIdx < 0) {
-        rulesActiveMatchIdx = 0;
-      } else {
-        rulesActiveMatchIdx = (rulesActiveMatchIdx + delta + rulesTotalMatches) % rulesTotalMatches;
-      }
-      renderRulesNotepadDocument();
-      scrollActiveRulesMatchIntoView();
-    }
-
-    function clearRulesSearch() {
-      const input = document.getElementById("rules-search-input");
-      if (input) input.value = "";
-      rulesSearchQuery = "";
-      rulesActiveMatchIdx = -1;
-      renderRulesNotepadDocument();
     }
 
     function updateActiveRuleChip(activeSectionId) {
@@ -2392,9 +2260,12 @@
       if (!nav) return;
       nav.querySelectorAll("button[data-rule-jump]").forEach((btn) => {
         const isActive = btn.getAttribute("data-rule-jump") === activeSectionId;
-        btn.className = isActive
-          ? "shrink-0 rounded-md border border-amber-400/70 bg-amber-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 transition"
-          : "shrink-0 rounded-md border border-slate-700 bg-slate-800/90 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300";
+        btn.className = getRuleTabClasses(isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+        const dot = btn.querySelector("span[aria-hidden='true']");
+        if (dot) {
+          dot.className = isActive ? "text-amber-300" : "text-blue-500";
+        }
       });
     }
 
@@ -2402,8 +2273,10 @@
       const scrollWrap = document.getElementById("rules-notepad-scroll");
       const target = document.getElementById(sectionId);
       if (scrollWrap && target) {
-        const offsetTop = Math.max(0, target.offsetTop - scrollWrap.offsetTop - 8);
-        scrollWrap.scrollTo({ top: offsetTop, behavior: "smooth" });
+        const wrapRect = scrollWrap.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+        const nextTop = Math.max(0, scrollWrap.scrollTop + (targetRect.top - wrapRect.top) - 16);
+        scrollWrap.scrollTo({ top: nextTop, behavior: "smooth" });
       }
       updateActiveRuleChip(sectionId);
     }
@@ -2417,87 +2290,18 @@
         ? 100
         : Math.min(100, Math.round((scrollWrap.scrollTop / maxScroll) * 100));
       if (progressEl) {
-        progressEl.textContent = `Scroll: ${pct}% • Esc to close`;
+        progressEl.textContent = `Reading: ${pct}% · Esc to close`;
       }
 
-      const probeTop = scrollWrap.scrollTop + scrollWrap.offsetTop + 48;
+      const wrapRect = scrollWrap.getBoundingClientRect();
       let currentSecId = RULES_NOTEPAD_SECTIONS[0].id;
       for (const sec of RULES_NOTEPAD_SECTIONS) {
         const el = document.getElementById(sec.id);
-        if (el && el.offsetTop <= probeTop) {
+        if (el && el.getBoundingClientRect().top - wrapRect.top <= 72) {
           currentSecId = sec.id;
         }
       }
       updateActiveRuleChip(currentSecId);
-    }
-
-    function toggleRulesNotepadTheme() {
-      rulesNotepadDark = !rulesNotepadDark;
-      renderRulesNotepadDocument();
-    }
-
-    function toggleRulesLineNumbers() {
-      rulesShowLineNumbers = !rulesShowLineNumbers;
-      renderRulesNotepadDocument();
-    }
-
-    function adjustRulesFontSize(delta) {
-      const next = Math.max(0, Math.min(RULES_FONT_CLASSES.length - 1, rulesFontSizeIdx + delta));
-      if (next === rulesFontSizeIdx) return;
-      rulesFontSizeIdx = next;
-      renderRulesNotepadDocument();
-    }
-
-    async function copyAllRulesText() {
-      const text = buildPlainTextRulesDocument();
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(text);
-          if (typeof window.showToast === "function") {
-            window.showToast("All Rules & Regulations copied to clipboard!", "success");
-          }
-          return;
-        }
-      } catch {
-        // fallback below
-      }
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.className = "fixed -left-[9999px] opacity-0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        if (typeof window.showToast === "function") {
-          window.showToast("All Rules & Regulations copied to clipboard!", "success");
-        }
-      } catch {
-        // ignore copy error
-      }
-      ta.remove();
-    }
-
-    function downloadRulesTxt() {
-      const text = buildPlainTextRulesDocument();
-      const link = document.createElement("a");
-      link.href = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
-      link.download = "CKS_Rules_and_Regulations.txt";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    }
-
-    function printRulesNotepad() {
-      const printArea = document.getElementById("rules-print-area");
-      if (!printArea) return;
-      const lines = buildPlainTextRulesDocument();
-      printArea.innerHTML = `<pre class="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-900">${escapeNotepadHtml(lines)}</pre>`;
-      document.body.classList.add("printing-rules");
-      const cleanup = () => document.body.classList.remove("printing-rules");
-      window.addEventListener("afterprint", cleanup, { once: true });
-      window.print();
-      setTimeout(cleanup, 1200);
     }
 
     function openRulesNotepadModal() {
@@ -2509,10 +2313,6 @@
       modal.classList.add("flex");
       const scrollWrap = document.getElementById("rules-notepad-scroll");
       if (scrollWrap) scrollWrap.scrollTop = 0;
-      const searchInput = document.getElementById("rules-search-input");
-      if (searchInput) {
-        setTimeout(() => searchInput.focus(), 60);
-      }
     }
 
     function closeRulesNotepadModal() {
@@ -2629,11 +2429,11 @@
       "Mahesh",
       "Hardik",
       "Yuvaraj",
-      "N/A",
+      "Hardik",
       "Uday",
       "Prakash",
       "Purushotham",
-      "N/A",
+      "Muniraja",
       "Yashwanth",
       "Somashekar",
       "Venkatesh",
