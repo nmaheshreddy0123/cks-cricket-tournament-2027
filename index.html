@@ -2558,6 +2558,7 @@
       onSnapshot,
       query,
       orderBy,
+      limit,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
@@ -2664,6 +2665,7 @@
     let coAdminEmails = [];
     let activePaymentFilter = "all";
     let firestoreDocsBySlot = new Map();
+    let hasInitialTeamsSnapshot = false;
     let updatingSlots = new Set();
     let activeUpiSlot = null;
     let activeWhatsAppSlot = null;
@@ -2824,7 +2826,7 @@
 
       const seedBtn = document.getElementById("seed-teams-btn");
       if (seedBtn) {
-        if (isAdminUser && syncedCount < total) {
+        if (isAdminUser && hasInitialTeamsSnapshot && syncedCount < total) {
           seedBtn.classList.remove("hidden");
         } else {
           seedBtn.classList.add("hidden");
@@ -3114,6 +3116,10 @@
     async function seedConfirmedTeamsToFirebase(silent = false) {
       if (!isAdminUser || !auth.currentUser) {
         openAdminPrompt();
+        return;
+      }
+      if (!hasInitialTeamsSnapshot) {
+        if (!silent) showToast("Waiting for live Firebase sync before seeding teams.", "info");
         return;
       }
 
@@ -3818,7 +3824,7 @@
         return;
       }
       try {
-        const snap = await getDocs(collection(db, "adminEmails"));
+        const snap = await getDocs(query(collection(db, "adminEmails"), limit(50)));
         coAdminEmails = snap.docs
           .map((d) => (d.data()?.email || d.id || "").trim().toLowerCase())
           .filter(Boolean)
@@ -4642,12 +4648,9 @@
           } else {
             coAdminEmails = [];
           }
-          if (isAdminUser && firestoreDocsBySlot.size < DEFAULT_TEAMS.length) {
-            seedConfirmedTeamsToFirebase(true).catch(() => {});
-          }
         });
 
-        const teamsQuery = query(collection(db, "cksTeams"), orderBy("slot", "asc"));
+        const teamsQuery = query(collection(db, "cksTeams"), orderBy("slot", "asc"), limit(24));
         onSnapshot(
           teamsQuery,
           (snapshot) => {
@@ -4659,6 +4662,7 @@
               }
             });
             firestoreDocsBySlot = nextMap;
+            hasInitialTeamsSnapshot = true;
             renderTeams();
           },
           (error) => {
