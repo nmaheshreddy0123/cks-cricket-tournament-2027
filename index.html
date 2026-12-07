@@ -688,7 +688,7 @@
   <section id="dates" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
     <div class="mb-10 text-center">
       <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Mark Your Calendar</span>
-      <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">IMPORTANT DATES</h2>
+      <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">IMPORTANT DATES</h2>
     </div>
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -747,7 +747,7 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 text-center">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Glory &amp; Rewards</span>
-        <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">PRIZE MONEY &amp; SPECIAL AWARDS</h2>
+        <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">PRIZE MONEY &amp; SPECIAL AWARDS</h2>
       </div>
 
       <!-- Moved Tournament Overview & Prize Summary (Directly Below Section Title) -->
@@ -826,7 +826,7 @@
     <div class="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Official 2027 Lineup</span>
-        <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">REGISTERED TEAMS (24/24)</h2>
+        <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">REGISTERED TEAMS (24/24)</h2>
         <p class="mt-1 text-xs text-slate-400">Format: League Stage → Top 2 teams qualify to knockouts • Entry Fee: ₹12,000 via PhonePe / UPI</p>
       </div>
 
@@ -853,13 +853,13 @@
     <!-- Live Payment Status Filters & Admin Sync -->
     <div class="mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5 sm:flex-row sm:items-center">
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setPaymentFilter('all', this)" class="payment-filter-btn rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition">
+        <button type="button" data-payment-filter="all" onclick="setPaymentFilter('all', this)" class="payment-filter-btn rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-500">
           All Registered (<span id="count-all">24</span>)
         </button>
-        <button onclick="setPaymentFilter('pending', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-red-400 transition hover:bg-slate-700">
+        <button type="button" data-payment-filter="pending" onclick="setPaymentFilter('pending', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-red-400 transition hover:bg-slate-700">
           ⏳ Payment Pending (<span id="count-pending">24</span>)
         </button>
-        <button onclick="setPaymentFilter('paid', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-emerald-400 transition hover:bg-slate-700">
+        <button type="button" data-payment-filter="paid" onclick="setPaymentFilter('paid', this)" class="payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold text-emerald-400 transition hover:bg-slate-700">
           ✅ Payment Done (<span id="count-paid">0</span>)
         </button>
       </div>
@@ -880,7 +880,7 @@
       <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-amber-400">10th – 16th Jan 2027 • Official Rulebook</span>
-          <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">MATCH SCHEDULE &amp; RULES</h2>
+          <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">MATCH SCHEDULE &amp; RULES</h2>
           <p class="mt-1 text-xs text-emerald-400">📢 Official full fixtures will be released on Sunday, 13th Dec 2026.</p>
         </div>
 
@@ -961,16 +961,16 @@
 
   <!-- ==================== 8. GALLERY (IMAGES + VIDEOS) & GOOGLE MAPS ==================== -->
   <section id="venue" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-    <div class="mb-10 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:items-end sm:text-left">
-      <div>
+    <div class="mb-10 flex flex-col items-center gap-4 text-center">
+      <div class="w-full">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Photos, Videos &amp; Google Maps</span>
-        <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">TOURNAMENT GALLERY &amp; GROUND LOCATION</h2>
+        <h2 class="font-display mt-1 whitespace-nowrap text-[clamp(18px,5.2vw,26px)] text-white sm:text-[44px]">TOURNAMENT GALLERY &amp; GROUND LOCATION</h2>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-2">
-        <button onclick="filterMedia('all', this)" class="media-filter-btn rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition">All Media</button>
-        <button onclick="filterMedia('image', this)" class="media-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">📸 Photos</button>
-        <button onclick="filterMedia('video', this)" class="media-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">🎬 Videos</button>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="filterMedia('all', this)" class="media-filter-btn rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-500">All Media</button>
+        <button type="button" onclick="filterMedia('image', this)" class="media-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">📸 Photos</button>
+        <button type="button" onclick="filterMedia('video', this)" class="media-filter-btn rounded-lg bg-slate-800 px-4 py-2 text-xs font-bold text-slate-300 transition hover:bg-slate-700">🎬 Videos</button>
       </div>
     </div>
 
@@ -1153,7 +1153,7 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 text-center">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Club Legacy</span>
-        <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">TOURNAMENT HISTORY</h2>
+        <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">TOURNAMENT HISTORY</h2>
         <p class="mt-2 text-sm text-slate-400">Sri ChennaKesavaSwamy Association Roll of Honour</p>
       </div>
 
@@ -1292,8 +1292,8 @@
   <!-- ==================== 10. ORGANIZER CONTACTS ==================== -->
   <section id="register" class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
     <div class="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 p-6 shadow-2xl sm:p-10 lg:p-12">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Founders &amp; Organisers</span>
-      <h2 class="font-display mt-2 text-3xl text-white sm:text-5xl">FOUNDERS &amp; ORGANISERS</h2>
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Pillars of Sri ChennaKesavaSwamy Association</span>
+      <h2 class="font-display mt-2 text-[26px] text-white sm:text-[44px]">FOUNDERS &amp; ORGANISERS</h2>
       <p class="mx-auto mt-3 mb-8 max-w-2xl text-sm italic text-slate-300 sm:text-base">
         With heartfelt gratitude for your vision, dedication, and support.
       </p>
@@ -1364,13 +1364,13 @@
   <footer id="sponsors" class="border-t border-slate-800 bg-slate-950 py-14 text-center sm:py-16">
     <div class="mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-6 lg:px-8">
       <span class="text-xs font-bold uppercase tracking-widest text-amber-400">With Deep Gratitude</span>
-      <h2 class="font-display mt-1 text-3xl text-white sm:text-5xl">
+      <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">
         SPECIAL THANKS TO OUR <span class="gold-text">SPONSORS &amp; SUPPORTERS</span>
       </h2>
       <p class="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-base">
         We extend our sincere and heartfelt gratitude to all our esteemed sponsors, generous contributors,
         and dedicated supporters. Your invaluable backing, encouragement, and commitment to grassroots cricket
-        make <strong class="text-white">CKS Cricket Fever – 2027</strong> possible and strengthen the proud spirit of
+        make <strong class="text-white">CKS Cricket Fever – 2027</strong> the proud spirit of
         <strong class="text-emerald-400">Sri ChennaKesavaSwamy Association</strong>.
       </p>
 
@@ -1669,7 +1669,7 @@
       </div>
 
       <!-- Highlighted Section Bullet Tabs Toolbar -->
-      <div class="border-b border-slate-200 bg-slate-50 px-2 py-2 sm:px-5 sm:py-2.5">
+      <div class="border-b border-slate-200 bg-slate-50 px-1.5 py-1.5 sm:px-5 sm:py-2">
         <div id="rules-section-nav"
              role="tablist"
              aria-label="Rules sections"
@@ -2148,8 +2148,8 @@
 
     function getRuleTabClasses(isActive) {
       return isActive
-        ? "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-orange-600 bg-gradient-to-r from-orange-500 to-amber-500 px-1.5 py-1.5 text-center text-[9.5px] font-bold leading-tight text-white shadow-sm shadow-orange-500/30 ring-2 ring-orange-400/40 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
-        : "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-200/90 bg-white px-1.5 py-1.5 text-center text-[9.5px] font-semibold leading-tight text-slate-600 transition-all duration-150 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 active:border-orange-600 active:bg-orange-500 active:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs";
+        ? "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-0.5 rounded-lg border border-[#12376b] bg-gradient-to-r from-[#18488c] to-[#2563eb] px-0.5 py-1 text-center text-[7px] font-bold leading-[1.15] tracking-[-0.01em] text-white shadow-sm shadow-[#18488c]/30 ring-2 ring-blue-400/40 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c] sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px] sm:tracking-normal"
+        : "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-0.5 rounded-lg border border-slate-200/90 bg-white px-0.5 py-1 text-center text-[7px] font-semibold leading-[1.15] tracking-[-0.01em] text-slate-600 transition-all duration-150 hover:border-blue-300 hover:bg-blue-50 hover:text-[#18488c] active:border-[#12376b] active:bg-[#18488c] active:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c] sm:gap-1 sm:px-2 sm:py-1 sm:text-[10px] sm:tracking-normal";
     }
 
     function renderRulesSectionChips(activeSectionId = RULES_NOTEPAD_SECTIONS[0].id) {
@@ -2158,9 +2158,9 @@
       nav.innerHTML = RULES_NOTEPAD_SECTIONS.map((sec, idx) => {
         const isActive = sec.id === activeSectionId;
         const numCls = isActive
-          ? "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white text-[8px] font-black text-orange-600 sm:h-4 sm:w-4 sm:text-[9px]"
-          : "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[8px] font-bold text-slate-500 sm:h-4 sm:w-4 sm:text-[9px]";
-        return `<button type="button" role="tab" aria-selected="${isActive}" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${getRuleTabClasses(isActive)}"><span data-rule-badge="true" class="${numCls}" aria-hidden="true">${idx + 1}</span><span class="truncate">${escapeNotepadHtml(sec.chip)}</span></button>`;
+          ? "inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-white text-[6.5px] font-black text-[#18488c] sm:h-3.5 sm:w-3.5 sm:text-[8px]"
+          : "inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[6.5px] font-bold text-slate-500 sm:h-3.5 sm:w-3.5 sm:text-[8px]";
+        return `<button type="button" role="tab" aria-selected="${isActive}" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${getRuleTabClasses(isActive)}"><span data-rule-badge="true" class="${numCls}" aria-hidden="true">${idx + 1}</span><span class="min-w-0 break-words sm:truncate">${escapeNotepadHtml(sec.chip)}</span></button>`;
       }).join("");
     }
 
@@ -2236,7 +2236,7 @@
 
       sheet.innerHTML = `
         <header class="border-b-2 border-[#18488c]/85 pb-4">
-          <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#18488c]">Shri ChennaKesavaSwamy Association · CKS Cricket Fever</p>
+          <p class="text-[12px] font-extrabold uppercase leading-snug tracking-[0.12em] text-[#18488c] sm:text-[14px]">Shri ChennaKesavaSwamy Association · CKS Cricket Fever</p>
           <h2 class="mt-1 text-[22px] font-extrabold tracking-tight text-slate-950 sm:text-[28px]">Official Tournament Rules &amp; Regulations</h2>
           <p class="mt-1 text-[10px] font-medium text-slate-500 sm:text-[12px]">Playing Conditions, Match Conduction, Umpiring Directives &amp; Special Awards</p>
         </header>
@@ -2254,8 +2254,8 @@
         const badge = btn.querySelector("span[data-rule-badge='true']");
         if (badge) {
           badge.className = isActive
-            ? "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white text-[8px] font-black text-orange-600 sm:h-4 sm:w-4 sm:text-[9px]"
-            : "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[8px] font-bold text-slate-500 sm:h-4 sm:w-4 sm:text-[9px]";
+            ? "inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-white text-[6.5px] font-black text-[#18488c] sm:h-3.5 sm:w-3.5 sm:text-[8px]"
+            : "inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[6.5px] font-bold text-slate-500 sm:h-3.5 sm:w-3.5 sm:text-[8px]";
         }
       });
     }
@@ -3770,16 +3770,21 @@
     function setPaymentFilter(filter, activeBtn) {
       activePaymentFilter = filter;
       document.querySelectorAll(".payment-filter-btn").forEach((btn) => {
-        btn.classList.remove("bg-amber-500", "text-slate-950");
-        btn.classList.add("bg-slate-800");
-        if (btn.textContent.includes("Pending")) btn.classList.add("text-red-400");
-        else if (btn.textContent.includes("Done")) btn.classList.add("text-emerald-400");
-        else btn.classList.add("text-slate-200");
+        const btnFilter = btn.getAttribute("data-payment-filter");
+        const isActive = activeBtn ? btn === activeBtn : btnFilter === filter;
+        if (isActive) {
+          btn.className = "payment-filter-btn rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-500";
+          btn.setAttribute("aria-pressed", "true");
+        } else {
+          const inactiveTextColor = btnFilter === "pending"
+            ? "text-red-400"
+            : btnFilter === "paid"
+              ? "text-emerald-400"
+              : "text-slate-200";
+          btn.className = `payment-filter-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-bold ${inactiveTextColor} transition hover:bg-slate-700`;
+          btn.setAttribute("aria-pressed", "false");
+        }
       });
-      if (activeBtn) {
-        activeBtn.classList.remove("bg-slate-800", "text-red-400", "text-emerald-400", "text-slate-200");
-        activeBtn.classList.add("bg-amber-500", "text-slate-950");
-      }
       renderTeams();
     }
 
