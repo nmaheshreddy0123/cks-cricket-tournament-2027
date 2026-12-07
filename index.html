@@ -9,22 +9,22 @@
   <link rel="icon" type="image/png" href="images/cks_logo.png" id="site-favicon" />
 
   <meta name="description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
-  <link rel="canonical" href="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/" id="canonical-link" />
+  <link rel="canonical" href="https://ais-pre-vbmwew5ep23gk4wlgc43yz-919971865523.asia-northeast1.run.app/" id="canonical-link" />
 
   <!-- OpenGraph Social Card -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
   <meta property="og:title" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
   <meta property="og:description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
-  <meta property="og:url" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/" id="og-url-meta" />
-  <meta property="og:image" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="og-image-meta" />
+  <meta property="og:url" content="https://ais-pre-vbmwew5ep23gk4wlgc43yz-919971865523.asia-northeast1.run.app/" id="og-url-meta" />
+  <meta property="og:image" content="https://ais-pre-vbmwew5ep23gk4wlgc43yz-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="og-image-meta" />
   <meta property="og:image:alt" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
 
   <!-- Twitter / X Social Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shri ChennaKesavaSwamy Association | CKS-2027" />
   <meta name="twitter:description" content="Official tournament hub for Shri ChennaKesavaSwamy Association | CKS-2027 Cricket Fever. View 24 teams, schedule, prizes, and live payment status." />
-  <meta name="twitter:image" content="https://ais-pre-v554ngcaxvs5os6pxzdooa-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="twitter-image-meta" />
+  <meta name="twitter:image" content="https://ais-pre-vbmwew5ep23gk4wlgc43yz-919971865523.asia-northeast1.run.app/images/cks_logo.png" id="twitter-image-meta" />
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -865,16 +865,11 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <button id="migrate-legacy-btn" onclick="migrateFromLegacyRclDatabase()" class="hidden rounded-lg border border-sky-400/60 bg-sky-500/15 px-3.5 py-1.5 text-xs font-extrabold text-sky-300 transition hover:bg-sky-500 hover:text-slate-950">
-          🔄 Migrate cksTeams &amp; Admin Emails
-        </button>
         <button id="seed-teams-btn" onclick="seedConfirmedTeamsToFirebase()" class="hidden rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:bg-emerald-400">
           ☁️ Sync 24 Teams to Firebase
         </button>
       </div>
     </div>
-
-    <div id="legacy-migration-notice" class="mb-5 hidden rounded-xl border border-amber-500/40 bg-amber-950/30 p-3.5 text-xs text-amber-100"></div>
 
     <div id="teams-grid" class="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"></div>
   </section>
@@ -2637,15 +2632,6 @@
           seedBtn.classList.add("hidden");
         }
       }
-
-      const migrateBtn = document.getElementById("migrate-legacy-btn");
-      if (migrateBtn) {
-        if (isPrimaryAdminUser && hasInitialTeamsSnapshot) {
-          migrateBtn.classList.remove("hidden");
-        } else {
-          migrateBtn.classList.add("hidden");
-        }
-      }
     }
 
     function getPhonePeSvgIcon() {
@@ -2845,6 +2831,8 @@
       const menuContainer = document.getElementById("menu-admin-auth-controls");
       if (!menuContainer) return;
 
+      const needsTeamSync = isAdminUser && hasInitialTeamsSnapshot && firestoreDocsBySlot.size < DEFAULT_TEAMS.length;
+
       if (currentUser && isPrimaryAdminUser) {
         const label = currentUser.email || PRIMARY_ADMIN_EMAIL;
         const coAdminCount = coAdminEmails.length > 0 ? ` (${coAdminEmails.length})` : "";
@@ -2855,6 +2843,15 @@
                 🛡️ User ID: ${escapeHtml(label)}
               </span>
             </div>
+            ${
+              needsTeamSync
+                ? `<button type="button"
+                           onclick="closeSiteMenu(); seedConfirmedTeamsToFirebase();"
+                           class="w-full rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:bg-emerald-400">
+                     ☁️ Sync 24 Teams to Firebase (${firestoreDocsBySlot.size}/24)
+                   </button>`
+                : ""
+            }
             <div class="flex items-center gap-1.5">
               <button type="button"
                       onclick="closeSiteMenu(); openCoAdminModal();"
@@ -2872,15 +2869,26 @@
       } else if (currentUser) {
         const label = currentUser.email || currentUser.uid || "Signed In";
         menuContainer.innerHTML = `
-          <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-2.5 py-2">
-            <span class="min-w-0 truncate text-[11px] font-semibold text-slate-200" title="${escapeHtml(label)}">
-              User ID: <span class="font-bold text-amber-300">${escapeHtml(label)}</span>
-            </span>
-            <button type="button"
-                    onclick="closeSiteMenu(); adminSignOut();"
-                    class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
-              Logout
-            </button>
+          <div class="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="min-w-0 truncate text-[11px] font-semibold text-slate-200" title="${escapeHtml(label)}">
+                User ID: <span class="font-bold text-amber-300">${escapeHtml(label)}</span>
+              </span>
+              <button type="button"
+                      onclick="closeSiteMenu(); adminSignOut();"
+                      class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
+                Logout
+              </button>
+            </div>
+            ${
+              needsTeamSync
+                ? `<button type="button"
+                           onclick="closeSiteMenu(); seedConfirmedTeamsToFirebase();"
+                           class="w-full rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-950 transition hover:bg-emerald-400">
+                     ☁️ Sync 24 Teams to Firebase (${firestoreDocsBySlot.size}/24)
+                   </button>`
+                : ""
+            }
           </div>
         `;
       } else {
@@ -2927,208 +2935,6 @@
       }
     }
 
-    const LEGACY_RCL_DATABASE_ID = "ai-studio-rclcrickettourna-f04f059f-f7fc-4027-bc3f-4ef32614741c";
-
-    function showMigrationNotice(message, tone = "info") {
-      const box = document.getElementById("legacy-migration-notice");
-      if (!box) return;
-      if (!message) {
-        box.textContent = "";
-        box.classList.add("hidden");
-        return;
-      }
-      const cls =
-        tone === "success"
-          ? "mb-5 rounded-xl border border-emerald-500/50 bg-emerald-950/35 p-3.5 text-xs text-emerald-100"
-          : tone === "error"
-          ? "mb-5 rounded-xl border border-red-500/50 bg-red-950/35 p-3.5 text-xs text-red-100"
-          : "mb-5 rounded-xl border border-amber-500/50 bg-amber-950/35 p-3.5 text-xs text-amber-100";
-      box.className = cls;
-      box.textContent = message;
-      box.classList.remove("hidden");
-    }
-
-    async function readLegacyRclCollectionsReadOnly() {
-      const result = {
-        teamsBySlot: new Map(),
-        adminEmails: [],
-        teamsError: null,
-        adminsError: null
-      };
-      if (!app || !isPrimaryAdminUser) return result;
-      try {
-        const legacyDb = getFirestore(app, LEGACY_RCL_DATABASE_ID);
-        try {
-          const legacyTeamsSnap = await getDocs(query(collection(legacyDb, "cksTeams"), limit(24)));
-          legacyTeamsSnap.forEach((docSnap) => {
-            const data = docSnap.data();
-            if (typeof data?.slot === "number" && data.slot >= 1 && data.slot <= 24) {
-              result.teamsBySlot.set(data.slot, data);
-            }
-          });
-        } catch (listErr) {
-          // If list is denied on legacy RCL DB, attempt read-only individual slot gets before reporting permission denial.
-          let anyAllowed = false;
-          try {
-            const probe = await getDoc(doc(legacyDb, "cksTeams", "slot-1"));
-            anyAllowed = true;
-            if (probe.exists()) {
-              const d = probe.data();
-              if (typeof d?.slot === "number") result.teamsBySlot.set(d.slot, d);
-            }
-            const restSnaps = await Promise.all(
-              Array.from({ length: 23 }, (_, i) => getDoc(doc(legacyDb, "cksTeams", `slot-${i + 2}`)).catch(() => null))
-            );
-            restSnaps.forEach((snap) => {
-              if (snap && snap.exists()) {
-                const d = snap.data();
-                if (typeof d?.slot === "number" && d.slot >= 1 && d.slot <= 24) {
-                  result.teamsBySlot.set(d.slot, d);
-                }
-              }
-            });
-          } catch {
-            if (!anyAllowed) {
-              result.teamsError = listErr instanceof Error ? listErr.message : String(listErr);
-            }
-          }
-        }
-        try {
-          const legacyAdminsSnap = await getDocs(query(collection(legacyDb, "adminEmails"), limit(50)));
-          legacyAdminsSnap.forEach((docSnap) => {
-            const rawEmail = String(docSnap.data()?.email || docSnap.id || "").trim().toLowerCase();
-            if (rawEmail && rawEmail.length >= 5 && rawEmail.length <= 128 && EMAIL_REGEX.test(rawEmail) && rawEmail !== PRIMARY_ADMIN_EMAIL) {
-              result.adminEmails.push(rawEmail);
-            }
-          });
-        } catch (adminErr) {
-          result.adminsError = adminErr instanceof Error ? adminErr.message : String(adminErr);
-        }
-      } catch (err) {
-        result.teamsError = err instanceof Error ? err.message : String(err);
-      }
-      return result;
-    }
-
-    async function migrateFromLegacyRclDatabase() {
-      if (!isPrimaryAdminUser || !auth.currentUser) {
-        openAdminPrompt("Sign in as Primary Admin to migrate data into the new CKS database.");
-        return;
-      }
-      if (!hasInitialTeamsSnapshot) {
-        showToast("Waiting for live Firebase sync...", "info");
-        return;
-      }
-
-      const btn = document.getElementById("migrate-legacy-btn");
-      const originalLabel = btn ? btn.textContent : "";
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Migrating...";
-      }
-      showMigrationNotice("Reading cksTeams and adminEmails (read-only) from legacy database...", "info");
-
-      try {
-        const legacyData = await readLegacyRclCollectionsReadOnly();
-
-        let importedAdminsCount = 0;
-        const existingAdmins = new Set(coAdminEmails);
-        for (const email of legacyData.adminEmails) {
-          if (existingAdmins.has(email)) continue;
-          try {
-            await setDoc(doc(db, "adminEmails", email), {
-              email,
-              addedByUid: auth.currentUser.uid,
-              addedAt: serverTimestamp()
-            });
-            importedAdminsCount += 1;
-          } catch {
-            // Skip if already present
-          }
-        }
-        if (importedAdminsCount > 0) {
-          await loadCoAdminEmails().catch(() => {});
-        }
-
-        let createdTeams = 0;
-        let updatedTeams = 0;
-        if (legacyData.teamsBySlot.size > 0) {
-          const batch = writeBatch(db);
-          for (let slot = 1; slot <= 24; slot++) {
-            const legacyTeam = legacyData.teamsBySlot.get(slot);
-            if (!legacyTeam) continue;
-            const defaultName = DEFAULT_TEAMS[slot - 1] || `Team ${slot}`;
-            const resolvedName = String(legacyTeam.teamName || defaultName).trim().slice(0, 60) || defaultName;
-            const resolvedPayment = legacyTeam.paymentStatus === "paid" ? "paid" : "pending";
-            const rawUpi = String(legacyTeam.upiMethod || "");
-            const resolvedUpi = resolvedPayment === "paid" ? (rawUpi === "upi" ? "upi" : "phonepe") : "";
-            const teamRef = doc(db, "cksTeams", `slot-${slot}`);
-
-            if (!firestoreDocsBySlot.has(slot)) {
-              batch.set(teamRef, {
-                slot,
-                teamName: resolvedName,
-                registrationStatus: "registered",
-                paymentStatus: resolvedPayment,
-                entryFee: 12000,
-                upiMethod: resolvedUpi,
-                registeredAt: serverTimestamp(),
-                updatedAt: serverTimestamp(),
-                updatedByUid: auth.currentUser.uid
-              });
-              createdTeams += 1;
-            } else {
-              batch.update(teamRef, {
-                teamName: resolvedName,
-                paymentStatus: resolvedPayment,
-                upiMethod: resolvedUpi,
-                updatedAt: serverTimestamp(),
-                updatedByUid: auth.currentUser.uid
-              });
-              updatedTeams += 1;
-            }
-          }
-          await batch.commit();
-        }
-
-        const totalMigratedTeams = createdTeams + updatedTeams;
-        if (legacyData.teamsError) {
-          const adminMsg =
-            legacyData.adminEmails.length > 0
-              ? `Imported ${importedAdminsCount} of ${legacyData.adminEmails.length} Co-Admin email(s). `
-              : legacyData.adminsError
-              ? "Legacy adminEmails read was also blocked by RCL rules. "
-              : "No extra Co-Admin emails found in legacy DB. ";
-          showMigrationNotice(
-            `${adminMsg}RCL database rules currently block reading cksTeams from ${LEGACY_RCL_DATABASE_ID} (this is normal if RCL's rules only cover RCL collections). You can click "Sync 24 Teams to Firebase" to initialize all 24 teams in the new CKS database immediately, OR temporarily add read-only access for ${PRIMARY_ADMIN_EMAIL} on /cksTeams/{teamId} in the RCL Firestore Rules console and click Migrate again.`,
-            "info"
-          );
-          showToast("RCL rules blocked reading cksTeams — see notice above.", "info");
-        } else if (totalMigratedTeams > 0 || importedAdminsCount > 0) {
-          showMigrationNotice(
-            `Migration complete! Copied ${totalMigratedTeams} CKS team(s) (${createdTeams} created, ${updatedTeams} updated) and ${importedAdminsCount} Co-Admin email(s) into the dedicated CKS database without modifying RCL.`,
-            "success"
-          );
-          showToast(`Migrated ${totalMigratedTeams} teams & ${importedAdminsCount} Co-Admins!`, "success");
-        } else {
-          showMigrationNotice(
-            "No new cksTeams or adminEmails documents were found in the legacy database. Click 'Sync 24 Teams to Firebase' if you want to initialize all 24 teams.",
-            "info"
-          );
-          showToast("No legacy records found to import.", "info");
-        }
-      } catch (error) {
-        showMigrationNotice("Migration failed while writing to the new CKS database.", "error");
-        showToast("Migration failed.", "error");
-        handleFirestoreError(error, OperationType.WRITE, "cksTeams");
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalLabel || "🔄 Migrate cksTeams & Admin Emails";
-        }
-      }
-    }
-
     async function seedConfirmedTeamsToFirebase(silent = false) {
       if (!isAdminUser || !auth.currentUser) {
         openAdminPrompt();
@@ -3144,79 +2950,47 @@
         teamName: name
       })).filter((item) => !firestoreDocsBySlot.has(item.slot));
 
-      const legacyData = isPrimaryAdminUser
-        ? await readLegacyRclCollectionsReadOnly()
-        : { teamsBySlot: new Map(), adminEmails: [], teamsError: null, adminsError: null };
-
-      let importedAdminsCount = 0;
-      if (isPrimaryAdminUser && legacyData.adminEmails.length > 0) {
-        const existingAdmins = new Set(coAdminEmails);
-        for (const email of legacyData.adminEmails) {
-          if (existingAdmins.has(email)) continue;
-          try {
-            await setDoc(doc(db, "adminEmails", email), {
-              email,
-              addedByUid: auth.currentUser.uid,
-              addedAt: serverTimestamp()
-            });
-            importedAdminsCount += 1;
-          } catch {
-            // Skip any email grant that already exists or fails validation
-          }
-        }
-        if (importedAdminsCount > 0) {
-          await loadCoAdminEmails().catch(() => {});
-        }
-      }
-
       if (missingSlots.length === 0) {
         if (!silent) {
-          showToast(
-            importedAdminsCount > 0
-              ? `All 24 teams synced and imported ${importedAdminsCount} Co-Admin email(s).`
-              : "All 24 teams are already synced with Firebase.",
-            "success"
-          );
+          showToast("All 24 teams are already synced with Firebase.", "success");
         }
         return;
+      }
+
+      const seedBtn = document.getElementById("seed-teams-btn");
+      const originalLabel = seedBtn ? seedBtn.textContent : "";
+      if (seedBtn) {
+        seedBtn.disabled = true;
+        seedBtn.textContent = "Syncing...";
       }
 
       const path = "cksTeams";
       try {
         const batch = writeBatch(db);
-        let importedTeamsCount = 0;
         for (const item of missingSlots) {
-          const legacyTeam = legacyData.teamsBySlot.get(item.slot);
-          const resolvedName = String(legacyTeam?.teamName || item.teamName).trim().slice(0, 60) || item.teamName;
-          const resolvedPayment = legacyTeam?.paymentStatus === "paid" ? "paid" : "pending";
-          const rawUpi = String(legacyTeam?.upiMethod || "");
-          const resolvedUpi = resolvedPayment === "paid" ? (rawUpi === "upi" ? "upi" : "phonepe") : "";
-          if (legacyTeam) importedTeamsCount += 1;
-
           const teamRef = doc(db, path, `slot-${item.slot}`);
           batch.set(teamRef, {
             slot: item.slot,
-            teamName: resolvedName,
+            teamName: String(item.teamName).trim().slice(0, 60),
             registrationStatus: "registered",
-            paymentStatus: resolvedPayment,
+            paymentStatus: "pending",
             entryFee: 12000,
-            upiMethod: resolvedUpi,
+            upiMethod: "",
             registeredAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
             updatedByUid: auth.currentUser.uid
           });
         }
         await batch.commit();
-        const adminNote = importedAdminsCount > 0 ? ` + ${importedAdminsCount} Co-Admin(s)` : "";
-        showToast(
-          importedTeamsCount > 0
-            ? `Imported ${importedTeamsCount} team(s) from legacy DB and synced ${missingSlots.length} teams${adminNote}.`
-            : `Synced ${missingSlots.length} confirmed teams to new CKS database${adminNote}.`,
-          "success"
-        );
+        showToast(`Synced ${missingSlots.length} teams to cksTeams in Firebase!`, "success");
       } catch (error) {
         showToast("Failed to sync teams to Firebase.", "error");
         handleFirestoreError(error, OperationType.WRITE, path);
+      } finally {
+        if (seedBtn) {
+          seedBtn.disabled = false;
+          seedBtn.textContent = originalLabel || "☁️ Sync 24 Teams to Firebase";
+        }
       }
     }
 
@@ -4560,7 +4334,6 @@
     window.addCoAdminEmail = addCoAdminEmail;
     window.removeCoAdminEmail = removeCoAdminEmail;
     window.adminSignOut = adminSignOut;
-    window.migrateFromLegacyRclDatabase = migrateFromLegacyRclDatabase;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
     window.showToast = showToast;
     function getWebsiteSharePayload() {
@@ -4727,6 +4500,7 @@
             firestoreDocsBySlot = nextMap;
             hasInitialTeamsSnapshot = true;
             renderTeams();
+            updateAdminAuthUI();
           },
           (error) => {
             handleFirestoreError(error, OperationType.LIST, "cksTeams");
