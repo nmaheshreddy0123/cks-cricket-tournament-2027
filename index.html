@@ -1656,8 +1656,8 @@
             </svg>
           </span>
           <div class="min-w-0">
-            <h3 class="truncate text-sm font-bold tracking-tight text-white sm:text-base">CKS Rules &amp; Regulations — WordPad</h3>
-            <p class="truncate text-[11px] text-blue-100/90 sm:text-xs">Shri ChennaKesavaSwamy Association · Official Rulebook</p>
+            <h3 class="truncate text-sm font-bold tracking-tight text-white sm:text-base">CKS Rules &amp; Regulations — Official Rulebook</h3>
+            <p class="truncate text-[11px] text-blue-100/90 sm:text-xs">Shri ChennaKesavaSwamy Association</p>
           </div>
         </div>
         <button type="button"
@@ -1669,11 +1669,11 @@
       </div>
 
       <!-- Highlighted Section Bullet Tabs Toolbar -->
-      <div class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 sm:px-5">
+      <div class="border-b border-slate-200 bg-slate-50 px-2 py-2 sm:px-5 sm:py-2.5">
         <div id="rules-section-nav"
              role="tablist"
              aria-label="Rules sections"
-             class="history-track flex items-center gap-1.5 overflow-x-auto py-0.5"></div>
+             class="grid grid-cols-4 gap-1 sm:gap-1.5"></div>
       </div>
 
       <!-- Clean MS Word / WordPad Paper Viewport -->
@@ -1682,12 +1682,6 @@
            class="flex-1 overflow-y-auto bg-slate-200/80 px-2.5 py-4 sm:px-6 sm:py-6">
         <article id="rules-notepad-sheet"
                  class="mx-auto max-w-4xl rounded-md border border-slate-300/80 bg-white px-5 py-6 text-slate-800 shadow-sm sm:px-11 sm:py-10"></article>
-      </div>
-
-      <!-- Quiet Document Status Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] font-medium text-slate-600 sm:px-6">
-        <span id="rules-notepad-stats">8 Sections · Official Rulebook</span>
-        <span id="rules-notepad-progress" class="tabular-nums">Reading: 0% · Esc to close</span>
       </div>
     </div>
   </div>
@@ -2149,27 +2143,30 @@
       return highlightBody(escaped);
     }
 
+    let activeRuleNavLockId = null;
+    let activeRuleNavLockTimer = null;
+
     function getRuleTabClasses(isActive) {
       return isActive
-        ? "inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#18488c] bg-[#18488c] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c]"
-        : "inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-[#18488c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18488c]";
+        ? "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-orange-600 bg-gradient-to-r from-orange-500 to-amber-500 px-1.5 py-1.5 text-center text-[9.5px] font-bold leading-tight text-white shadow-sm shadow-orange-500/30 ring-2 ring-orange-400/40 transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
+        : "inline-flex w-full min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-slate-200/90 bg-white px-1.5 py-1.5 text-center text-[9.5px] font-semibold leading-tight text-slate-600 transition-all duration-150 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 active:border-orange-600 active:bg-orange-500 active:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs";
     }
 
     function renderRulesSectionChips(activeSectionId = RULES_NOTEPAD_SECTIONS[0].id) {
       const nav = document.getElementById("rules-section-nav");
       if (!nav) return;
-      nav.innerHTML = RULES_NOTEPAD_SECTIONS.map((sec) => {
+      nav.innerHTML = RULES_NOTEPAD_SECTIONS.map((sec, idx) => {
         const isActive = sec.id === activeSectionId;
-        const bulletCls = isActive ? "text-amber-300" : "text-blue-500";
-        return `<button type="button" role="tab" aria-selected="${isActive}" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${getRuleTabClasses(isActive)}"><span class="${bulletCls}" aria-hidden="true">•</span><span>${escapeNotepadHtml(sec.chip)}</span></button>`;
+        const numCls = isActive
+          ? "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white text-[8px] font-black text-orange-600 sm:h-4 sm:w-4 sm:text-[9px]"
+          : "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[8px] font-bold text-slate-500 sm:h-4 sm:w-4 sm:text-[9px]";
+        return `<button type="button" role="tab" aria-selected="${isActive}" data-rule-jump="${sec.id}" onclick="jumpToRulesSection('${sec.id}')" class="${getRuleTabClasses(isActive)}"><span data-rule-badge="true" class="${numCls}" aria-hidden="true">${idx + 1}</span><span class="truncate">${escapeNotepadHtml(sec.chip)}</span></button>`;
       }).join("");
     }
 
     function renderRulesNotepadDocument() {
       const sheet = document.getElementById("rules-notepad-sheet");
       if (!sheet) return;
-
-      let totalPoints = 0;
 
       const sectionsHtml = RULES_NOTEPAD_SECTIONS.map((sec, secIdx) => {
         const listItemsHtml = sec.items.map((rawItem) => {
@@ -2181,8 +2178,8 @@
             if (subLetterMatch) {
               const [, subLabel, subBody] = subLetterMatch;
               return `
-                <li class="ml-6 flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14.5px]">
-                  <span class="mt-0.5 min-w-[20px] shrink-0 font-bold text-[#18488c]">${escapeNotepadHtml(subLabel)}</span>
+                <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px]">
+                  <span class="mt-0.5 min-w-[18px] shrink-0 font-bold text-[#18488c]">${escapeNotepadHtml(subLabel)}</span>
                   <span class="min-w-0 flex-1">${formatRuleWordText(subBody)}</span>
                 </li>
               `;
@@ -2191,47 +2188,46 @@
             const isExample = /^Example:/i.test(trimmed);
             if (isExample) {
               return `
-                <li class="ml-6 mt-1 rounded-lg border border-blue-100 bg-blue-50/60 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14px]">
+                <li class="ml-5 mt-1 rounded-lg border border-blue-100 bg-blue-50/60 px-3 py-2 text-[11px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12px]">
                   ${formatRuleWordText(trimmed)}
                 </li>
               `;
             }
 
             return `
-              <li class="ml-6 flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700 sm:ml-9 sm:text-[14.5px]">
+              <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px]">
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-[#18488c] bg-white" aria-hidden="true"></span>
                 <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
               </li>
             `;
           }
 
-          totalPoints++;
           const numMatch = trimmed.match(/^(\d+\.)\s+(.*)$/);
           if (numMatch) {
             const [, numLabel, bodyText] = numMatch;
             return `
-              <li class="flex items-start gap-3 pt-1 text-[14px] leading-relaxed text-slate-800 sm:text-[15px]">
-                <span class="mt-0.5 inline-flex min-w-[26px] shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-extrabold tabular-nums text-[#18488c] ring-1 ring-blue-200/80">${escapeNotepadHtml(numLabel)}</span>
+              <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-800 sm:text-[13px]">
+                <span class="mt-0.5 inline-flex min-w-[22px] shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#18488c] ring-1 ring-blue-200/80">${escapeNotepadHtml(numLabel)}</span>
                 <span class="min-w-0 flex-1">${formatRuleWordText(bodyText)}</span>
               </li>
             `;
           }
 
           return `
-            <li class="flex items-start gap-3 pt-0.5 text-[14px] leading-relaxed text-slate-700 sm:text-[15px]">
-              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
+            <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-700 sm:text-[13px]">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
               <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
             </li>
           `;
         }).join("");
 
         return `
-          <section id="${sec.id}" data-rule-section="${sec.id}" class="${secIdx > 0 ? "mt-8 border-t border-slate-100 pt-7" : "mt-6"}">
-            <div class="mb-4 flex items-center gap-2.5 rounded-lg border border-blue-200/80 bg-blue-50/90 px-4 py-2.5">
-              <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
-              <h4 class="text-base font-extrabold tracking-tight text-[#12376b] sm:text-[17px]">${escapeNotepadHtml(sec.heading)}</h4>
+          <section id="${sec.id}" data-rule-section="${sec.id}" class="${secIdx > 0 ? "mt-7 border-t border-slate-100 pt-6" : "mt-5"}">
+            <div class="mb-3.5 flex items-center gap-2 rounded-lg border border-blue-200/80 bg-blue-50/90 px-3.5 py-2">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
+              <h4 class="text-[14px] font-extrabold tracking-tight text-[#12376b] sm:text-[15px]">${escapeNotepadHtml(sec.heading)}</h4>
             </div>
-            <ul class="space-y-2.5">
+            <ul class="space-y-2">
               ${listItemsHtml}
             </ul>
           </section>
@@ -2239,20 +2235,13 @@
       }).join("");
 
       sheet.innerHTML = `
-        <header class="border-b-2 border-[#18488c]/85 pb-5">
-          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#18488c]">Shri ChennaKesavaSwamy Association · CKS Cricket Fever</p>
-          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Official Tournament Rules &amp; Regulations</h2>
-          <p class="mt-1.5 text-xs font-medium text-slate-500 sm:text-sm">Playing Conditions, Match Conduction, Umpiring Directives &amp; Special Awards</p>
+        <header class="border-b-2 border-[#18488c]/85 pb-4">
+          <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#18488c]">Shri ChennaKesavaSwamy Association · CKS Cricket Fever</p>
+          <h2 class="mt-1 text-[22px] font-extrabold tracking-tight text-slate-950 sm:text-[28px]">Official Tournament Rules &amp; Regulations</h2>
+          <p class="mt-1 text-[10px] font-medium text-slate-500 sm:text-[12px]">Playing Conditions, Match Conduction, Umpiring Directives &amp; Special Awards</p>
         </header>
         ${sectionsHtml}
       `;
-
-      const statsEl = document.getElementById("rules-notepad-stats");
-      if (statsEl) {
-        statsEl.textContent = `${RULES_NOTEPAD_SECTIONS.length} Sections · ${totalPoints} Key Points · Official Rulebook`;
-      }
-
-      updateRulesScrollProgress();
     }
 
     function updateActiveRuleChip(activeSectionId) {
@@ -2262,9 +2251,11 @@
         const isActive = btn.getAttribute("data-rule-jump") === activeSectionId;
         btn.className = getRuleTabClasses(isActive);
         btn.setAttribute("aria-selected", String(isActive));
-        const dot = btn.querySelector("span[aria-hidden='true']");
-        if (dot) {
-          dot.className = isActive ? "text-amber-300" : "text-blue-500";
+        const badge = btn.querySelector("span[data-rule-badge='true']");
+        if (badge) {
+          badge.className = isActive
+            ? "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-white text-[8px] font-black text-orange-600 sm:h-4 sm:w-4 sm:text-[9px]"
+            : "inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[8px] font-bold text-slate-500 sm:h-4 sm:w-4 sm:text-[9px]";
         }
       });
     }
@@ -2272,25 +2263,44 @@
     function jumpToRulesSection(sectionId) {
       const scrollWrap = document.getElementById("rules-notepad-scroll");
       const target = document.getElementById(sectionId);
-      if (scrollWrap && target) {
-        const wrapRect = scrollWrap.getBoundingClientRect();
-        const targetRect = target.getBoundingClientRect();
-        const nextTop = Math.max(0, scrollWrap.scrollTop + (targetRect.top - wrapRect.top) - 16);
-        scrollWrap.scrollTo({ top: nextTop, behavior: "smooth" });
-      }
+      activeRuleNavLockId = sectionId;
+      clearTimeout(activeRuleNavLockTimer);
+      activeRuleNavLockTimer = setTimeout(() => {
+        activeRuleNavLockId = null;
+      }, 650);
+
       updateActiveRuleChip(sectionId);
+
+      if (scrollWrap && target) {
+        if (sectionId === RULES_NOTEPAD_SECTIONS[0].id) {
+          scrollWrap.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const wrapRect = scrollWrap.getBoundingClientRect();
+          const targetRect = target.getBoundingClientRect();
+          const nextTop = Math.max(0, scrollWrap.scrollTop + (targetRect.top - wrapRect.top) - 12);
+          scrollWrap.scrollTo({ top: nextTop, behavior: "smooth" });
+        }
+      }
     }
 
     function updateRulesScrollProgress() {
+      const modal = document.getElementById("rules-notepad-modal");
       const scrollWrap = document.getElementById("rules-notepad-scroll");
-      const progressEl = document.getElementById("rules-notepad-progress");
-      if (!scrollWrap) return;
-      const maxScroll = Math.max(1, scrollWrap.scrollHeight - scrollWrap.clientHeight);
-      const pct = scrollWrap.scrollHeight <= scrollWrap.clientHeight
-        ? 100
-        : Math.min(100, Math.round((scrollWrap.scrollTop / maxScroll) * 100));
-      if (progressEl) {
-        progressEl.textContent = `Reading: ${pct}% · Esc to close`;
+      if (!scrollWrap || !modal || modal.classList.contains("hidden")) return;
+
+      if (activeRuleNavLockId) {
+        updateActiveRuleChip(activeRuleNavLockId);
+        return;
+      }
+
+      if (scrollWrap.scrollTop <= 12) {
+        updateActiveRuleChip(RULES_NOTEPAD_SECTIONS[0].id);
+        return;
+      }
+
+      if (scrollWrap.scrollTop + scrollWrap.clientHeight >= scrollWrap.scrollHeight - 8) {
+        updateActiveRuleChip(RULES_NOTEPAD_SECTIONS[RULES_NOTEPAD_SECTIONS.length - 1].id);
+        return;
       }
 
       const wrapRect = scrollWrap.getBoundingClientRect();
@@ -2307,12 +2317,15 @@
     function openRulesNotepadModal() {
       const modal = document.getElementById("rules-notepad-modal");
       if (!modal) return;
+      activeRuleNavLockId = null;
+      clearTimeout(activeRuleNavLockTimer);
       renderRulesSectionChips(RULES_NOTEPAD_SECTIONS[0].id);
       renderRulesNotepadDocument();
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       const scrollWrap = document.getElementById("rules-notepad-scroll");
       if (scrollWrap) scrollWrap.scrollTop = 0;
+      updateActiveRuleChip(RULES_NOTEPAD_SECTIONS[0].id);
     }
 
     function closeRulesNotepadModal() {
