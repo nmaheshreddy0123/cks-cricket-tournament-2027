@@ -130,6 +130,45 @@ service cloud.firestore {
         && data.addedAt == request.time;
     }
 
+    function isValidOrganiserPhoto(photoUrl) {
+      return photoUrl is string
+        && photoUrl.size() <= 40000
+        && (
+          photoUrl == ''
+          || photoUrl.matches('^https://.+')
+          || photoUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        );
+    }
+
+    function isValidCksOrganiser(data) {
+      return data.keys().hasAll([
+          'name', 'phone', 'photoUrl', 'displayOrder', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'name', 'phone', 'photoUrl', 'displayOrder', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.phone is string
+        && data.phone.size() >= 10
+        && data.phone.size() <= 16
+        && data.phone.matches('^[+]?[0-9\\-\\s]{10,16}$')
+        && isValidOrganiserPhoto(data.photoUrl)
+        && data.displayOrder is int
+        && data.displayOrder >= 1
+        && data.displayOrder <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.createdByUid is string
+        && data.createdByUid.size() >= 1
+        && data.createdByUid.size() <= 128
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -175,6 +214,31 @@ service cloud.firestore {
         )
         && isAdmin();
       allow delete: if false;
+    }
+
+    match /organisers/{organiserId} {
+      allow get: if isValidId(organiserId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(organiserId)
+        && isValidCksOrganiser(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(organiserId)
+        && isValidCksOrganiser(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'phone', 'photoUrl', 'displayOrder', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidId(organiserId)
+        && isAdmin();
     }
   }
 }

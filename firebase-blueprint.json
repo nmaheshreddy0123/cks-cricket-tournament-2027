@@ -64,7 +64,7 @@
     },
     "AdminEmailGrant": {
       "title": "AdminEmailGrant",
-      "description": "Additional verified Google email address authorized by the primary admin for CKS tournament payment management.",
+      "description": "Additional verified Google email address authorized by the primary admin for CKS tournament management.",
       "type": "object",
       "properties": {
         "email": {
@@ -87,6 +87,67 @@
         }
       },
       "required": ["email", "addedByUid", "addedAt"]
+    },
+    "CksOrganiser": {
+      "title": "CksOrganiser",
+      "description": "Founder or organiser profile card displayed in the CKS Cricket Fever 2027 Founders & Organisers slideshow, managed by verified primary admin and co-admins.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Full name of the founder or organiser."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^[+]?[0-9\\-\\s]{10,16}$",
+          "description": "Public contact phone number for calls and WhatsApp."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 40000,
+          "description": "Optional compressed square profile avatar data URL (jpeg/png/webp) or https image URL, or empty string for monogram fallback."
+        },
+        "displayOrder": {
+          "type": "integer",
+          "description": "Display sequence number (1 to 1000) controlling slideshow order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the organiser card was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest organiser card update."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin or co-admin who added this organiser."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the admin or co-admin who last updated this organiser."
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "photoUrl",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "createdByUid",
+        "updatedByUid"
+      ]
     }
   },
   "firestore": {
@@ -97,6 +158,10 @@
     "/adminEmails/{emailId}": {
       "schema": { "$ref": "#/entities/AdminEmailGrant" },
       "description": "Co-admin verified Google email allowlist managed exclusively by the primary admin."
+    },
+    "/organisers/{organiserId}": {
+      "schema": { "$ref": "#/entities/CksOrganiser" },
+      "description": "Public Founders & Organisers directory cards (profile pic, name, contact number) managed dynamically by verified primary admin and co-admins."
     }
   }
 }

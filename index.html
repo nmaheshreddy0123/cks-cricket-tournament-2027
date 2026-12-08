@@ -244,6 +244,58 @@
     .paid-ready-text {
       animation: paid-text-shimmer 2.2s ease-in-out infinite;
     }
+    @keyframes organizers-marquee-mobile {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(calc(var(--organiser-count, 4) * -50%), 0, 0);
+      }
+    }
+    @keyframes organizers-marquee-desktop {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(calc(var(--organiser-count, 4) * -25%), 0, 0);
+      }
+    }
+    .organizers-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+    .organizers-track {
+      display: flex;
+      width: 100%;
+      will-change: transform;
+      animation: organizers-marquee-mobile calc(var(--organiser-count, 4) * 5.5s) linear infinite;
+    }
+    .organizers-track.organizers-track-static {
+      animation: none;
+      justify-content: center;
+    }
+    .organizer-slide {
+      flex: 0 0 50%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding-inline: 0.375rem;
+    }
+    @media (min-width: 1024px) {
+      .organizers-track {
+        animation: organizers-marquee-desktop calc(var(--organiser-count, 4) * 5.5s) linear infinite;
+      }
+      .organizers-track.organizers-track-static {
+        animation: none;
+      }
+      .organizer-slide {
+        flex: 0 0 25%;
+        padding-inline: 0.5rem;
+      }
+    }
+    .organizers-viewport:hover .organizers-track,
+    .organizers-viewport:focus-within .organizers-track {
+      animation-play-state: paused;
+    }
     @media (prefers-reduced-motion: reduce) {
       .scroll-top-button,
       .history-track,
@@ -251,10 +303,18 @@
       .paid-ready-banner::after,
       .paid-ready-ball,
       .paid-ready-spark,
-      .paid-ready-text {
+      .paid-ready-text,
+      .organizers-track {
         transition: none;
         scroll-behavior: auto;
         animation: none;
+      }
+      .organizers-track {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+      }
+      .organizer-slide-clone {
+        display: none;
       }
     }
   </style>
@@ -1154,46 +1214,150 @@
       <div class="mb-10 text-center">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Club Legacy</span>
         <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">TOURNAMENT HISTORY</h2>
-        <p class="mt-2 text-sm text-slate-400">Sri ChennaKesavaSwamy Association Roll of Honour</p>
+        <p class="mt-2 text-sm text-slate-400">Sri ChennaKesavaSwamy Association Roll of Honour (2020–2027)</p>
       </div>
 
       <div class="mx-auto max-w-3xl">
         <div id="history-carousel" class="relative" role="region" aria-roledescription="carousel" aria-label="CKS tournament history">
           <div id="history-track" class="history-track flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" aria-live="polite">
-        <!-- 2027 Edition -->
-        <article class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="1 of 2: 2027 upcoming edition">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase text-amber-400">2027 • Upcoming Edition</span>
-            <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">10–16 Jan '27</span>
-          </div>
-          <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2027</h3>
-          <div class="mt-4 space-y-2 text-sm">
-            <p class="font-semibold text-amber-300">🏆 Winners: <span class="text-white">TBD</span></p>
-            <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">TBD</span></p>
-          </div>
-          <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
-            24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy
-          </p>
-        </article>
+            <!-- 2027 Edition -->
+            <article data-year="2027" class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="1 of 8: 2027 upcoming edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-amber-400">2027 • Upcoming Edition</span>
+                <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">10–16 Jan '27</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2027</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">TBD</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">TBD</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy
+              </p>
+            </article>
 
-        <!-- 2026 Edition -->
-        <article class="w-full shrink-0 snap-center rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="2 of 2: 2026 completed edition">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase text-emerald-400">2026 • Completed</span>
-            <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Champions</span>
+            <!-- 2026 Edition -->
+            <article data-year="2026" class="w-full shrink-0 snap-center rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="2 of 8: 2026 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-emerald-400">2026 • Completed</span>
+                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Defending Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2026</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-emerald-400">🏆 Champions: <span class="text-white">Avalakandiga</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">Venugopalapuram</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                Defending Champions: Avalakandiga • Runners-Up: Venugopalapuram
+              </p>
+            </article>
+
+            <!-- 2025 Edition -->
+            <article data-year="2025" class="w-full shrink-0 snap-center rounded-2xl border border-sky-500/35 bg-gradient-to-b from-sky-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="3 of 8: 2025 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-sky-400">2025 • Completed</span>
+                <span class="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-300">Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2025</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Medhavada</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">VV Puram</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2025 Title Winners: Medhavada • Runners-Up: VV Puram
+              </p>
+            </article>
+
+            <!-- 2024 Edition -->
+            <article data-year="2024" class="w-full shrink-0 snap-center rounded-2xl border border-indigo-500/35 bg-gradient-to-b from-indigo-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="4 of 8: 2024 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-indigo-400">2024 • Completed</span>
+                <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-300">Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2024</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Tippinaidupalli</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">Venugopalapuram</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2024 Title Winners: Tippinaidupalli • Runners-Up: Venugopalapuram
+              </p>
+            </article>
+
+            <!-- 2023 Edition -->
+            <article data-year="2023" class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/35 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="5 of 8: 2023 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-amber-400">2023 • Completed</span>
+                <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">2× Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2023</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">SS Konda</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2023 Title Winners: Raghavarajapuram (2nd Title) • Runners-Up: SS Konda
+              </p>
+            </article>
+
+            <!-- 2022 Edition -->
+            <article data-year="2022" class="w-full shrink-0 snap-center rounded-2xl border border-teal-500/35 bg-gradient-to-b from-teal-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="6 of 8: 2022 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-teal-400">2022 • Completed</span>
+                <span class="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-teal-300">Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2022</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">SS Konda</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">VV Puram</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2022 Title Winners: SS Konda • Runners-Up: VV Puram
+              </p>
+            </article>
+
+            <!-- 2021 Edition -->
+            <article data-year="2021" class="w-full shrink-0 snap-center rounded-2xl border border-violet-500/35 bg-gradient-to-b from-violet-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="7 of 8: 2021 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-violet-400">2021 • Completed</span>
+                <span class="rounded-full bg-violet-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-violet-300">Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2021</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">NR Puram</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2021 Title Winners: Raghavarajapuram • Runners-Up: NR Puram
+              </p>
+            </article>
+
+            <!-- 2020 Edition -->
+            <article data-year="2020" class="w-full shrink-0 snap-center rounded-2xl border border-rose-500/35 bg-gradient-to-b from-rose-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="8 of 8: 2020 completed edition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-rose-400">2020 • Completed</span>
+                <span class="rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">Champions</span>
+              </div>
+              <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2020</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">NR Puram</span></p>
+                <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">SS Konda</span></p>
+              </div>
+              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                2020 Title Winners: NR Puram • Runners-Up: SS Konda
+              </p>
+            </article>
           </div>
-          <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2026</h3>
-          <div class="mt-4 space-y-2 text-sm">
-            <p class="font-semibold text-emerald-400">🏆 Winners: <span class="text-white">Avalakandiga</span></p>
-            <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">VGP Run Machines</span></p>
-          </div>
-          <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
-            Defending Champions: Avalakandiga
-          </p>
-        </article>
-          </div>
-          <div class="mt-5 flex justify-center">
-            <div id="history-dots" class="flex items-center gap-2.5" role="group" aria-label="Choose tournament"></div>
+
+          <div class="mt-5 flex items-center justify-center gap-4">
+            <button id="history-prev" type="button" aria-label="Previous tournament edition"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-md transition hover:border-amber-400/70 hover:bg-amber-400/10 hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
+              <svg viewBox="0 0 20 20" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.78 4.22a.75.75 0 0 1 0 1.06L8.06 10l4.72 4.72a.75.75 0 1 1-1.06 1.06l-5.25-5.25a.75.75 0 0 1 0-1.06l5.25-5.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd"/></svg>
+            </button>
+            <button id="history-next" type="button" aria-label="Next tournament edition"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-md transition hover:border-amber-400/70 hover:bg-amber-400/10 hover:text-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
+              <svg viewBox="0 0 20 20" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.22 15.78a.75.75 0 0 1 0-1.06L11.94 10 7.22 5.28a.75.75 0 0 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 0 1-1.06 0Z" clip-rule="evenodd"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -1205,23 +1369,16 @@
       const carousel = document.getElementById("history-carousel");
       const track = document.getElementById("history-track");
       const slides = Array.from(track.querySelectorAll('[role="group"][aria-roledescription="slide"]'));
-      const dots = document.getElementById("history-dots");
+      const prevBtn = document.getElementById("history-prev");
+      const nextBtn = document.getElementById("history-next");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let activeIndex = 0;
+      const defaultIndex = Math.max(0, slides.findIndex((s) => s.dataset.year === "2027"));
+      let activeIndex = defaultIndex;
       let scrollFrame = null;
       let autoplayTimer = null;
       let carouselIsVisible = false;
-
-      slides.forEach((slide, index) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "h-2.5 w-2.5 rounded-full bg-slate-700 transition-all hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300";
-        dot.setAttribute("aria-label", `Show ${slide.getAttribute("aria-label")}`);
-        dot.addEventListener("click", () => goToSlide(index));
-        dots.append(dot);
-      });
-
-      const dotButtons = Array.from(dots.querySelectorAll("button"));
+      let isInteracting = false;
+      let lastResetScrollY = window.scrollY;
 
       function syncControls() {
         slides.forEach((slide, index) => {
@@ -1229,25 +1386,25 @@
           slide.setAttribute("aria-hidden", String(!isActive));
           slide.inert = !isActive;
         });
-        dotButtons.forEach((dot, index) => {
-          const isActive = index === activeIndex;
-          dot.classList.toggle("w-7", isActive);
-          dot.classList.toggle("bg-amber-400", isActive);
-          dot.classList.toggle("bg-slate-700", !isActive);
-          dot.setAttribute("aria-current", isActive ? "true" : "false");
-        });
       }
 
-      function goToSlide(index) {
+      function goToSlide(index, instant = false) {
         activeIndex = (index + slides.length) % slides.length;
         const trackRect = track.getBoundingClientRect();
         const slideRect = slides[activeIndex].getBoundingClientRect();
         const left = track.scrollLeft + slideRect.left - trackRect.left - (track.clientWidth - slideRect.width) / 2;
         track.scrollTo({
           left,
-          behavior: reducedMotion.matches ? "auto" : "smooth",
+          behavior: instant || reducedMotion.matches ? "auto" : "smooth",
         });
         syncControls();
+      }
+
+      function resetToCurrentYearCard(instant = false) {
+        if (activeIndex !== defaultIndex) {
+          goToSlide(defaultIndex, instant);
+          updateAutoplay();
+        }
       }
 
       function updateActiveSlideFromScroll() {
@@ -1272,15 +1429,62 @@
           window.clearInterval(autoplayTimer);
           autoplayTimer = null;
         }
-        if (carouselIsVisible && !document.hidden && slides.length > 1) {
-          autoplayTimer = window.setInterval(() => goToSlide(activeIndex + 1), 3000);
+        if (carouselIsVisible && !document.hidden && !isInteracting && slides.length > 1) {
+          autoplayTimer = window.setInterval(() => goToSlide(activeIndex + 1), 4000);
         }
       }
 
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          lastResetScrollY = window.scrollY;
+          goToSlide(activeIndex - 1);
+          updateAutoplay();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          lastResetScrollY = window.scrollY;
+          goToSlide(activeIndex + 1);
+          updateAutoplay();
+        });
+      }
+
+      carousel.addEventListener("mouseenter", () => {
+        isInteracting = true;
+        updateAutoplay();
+      });
+      carousel.addEventListener("mouseleave", () => {
+        isInteracting = false;
+        updateAutoplay();
+      });
+      carousel.addEventListener("focusin", () => {
+        isInteracting = true;
+        updateAutoplay();
+      });
+      carousel.addEventListener("focusout", () => {
+        isInteracting = false;
+        updateAutoplay();
+      });
+
       const visibilityObserver = new IntersectionObserver(([entry]) => {
+        const wasVisible = carouselIsVisible;
         carouselIsVisible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        if (!entry.isIntersecting) {
+          resetToCurrentYearCard(true);
+        } else if (!wasVisible && carouselIsVisible) {
+          lastResetScrollY = window.scrollY;
+          resetToCurrentYearCard(false);
+        }
         updateAutoplay();
       }, { threshold: [0, 0.35] });
+
+      window.addEventListener("scroll", () => {
+        const currentY = window.scrollY;
+        if (Math.abs(currentY - lastResetScrollY) >= 40) {
+          lastResetScrollY = currentY;
+          resetToCurrentYearCard(false);
+        }
+      }, { passive: true });
 
       visibilityObserver.observe(carousel);
       track.addEventListener("scroll", updateActiveSlideFromScroll, { passive: true });
@@ -1291,72 +1495,25 @@
 
   <!-- ==================== 10. ORGANIZER CONTACTS ==================== -->
   <section id="register" class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-    <div class="rounded-3xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 p-6 shadow-2xl sm:p-10 lg:p-12">
+    <div class="relative rounded-3xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 p-4 pt-12 shadow-2xl sm:p-10 lg:p-12">
+      <button id="add-organiser-btn"
+              type="button"
+              onclick="openOrganiserModal()"
+              aria-label="Add organiser details"
+              class="gold-gradient hidden absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/30 ring-1 ring-amber-200/60 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-6 sm:right-6 sm:px-4 sm:py-2">
+        <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
+        <span>Add</span>
+      </button>
+
       <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Pillars of Sri ChennaKesavaSwamy Association</span>
       <h2 class="font-display mt-2 text-[26px] text-white sm:text-[44px]">FOUNDERS &amp; ORGANISERS</h2>
       <p class="mx-auto mt-3 mb-8 max-w-2xl text-sm italic text-slate-300 sm:text-base">
         With heartfelt gratitude for your vision, dedication, and support.
       </p>
 
-      <div class="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
-          <span class="block text-xs text-slate-400">📞 Organizer 1</span>
-          <a href="tel:+918019996896" class="mt-1 block text-sm font-bold text-white">+91-8019996896</a>
-          <div class="mt-3 flex justify-center gap-2">
-            <a href="tel:+918019996896" aria-label="Call Organizer 1" title="Call"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
-            </a>
-            <a href="https://wa.me/918019996896" target="_blank" rel="noopener noreferrer" aria-label="Message Organizer 1 on WhatsApp" title="WhatsApp"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:scale-105 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.54 4.1 1.57 5.89L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.35h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.15-1.23-6.12-3.43-8.37zM12.14 21.65a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.8 9.8 0 0 1-1.51-5.15c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.92 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
-          <span class="block text-xs text-slate-400">📞 Organizer 2</span>
-          <a href="tel:+919494368741" class="mt-1 block text-sm font-bold text-white">+91-9494368741</a>
-          <div class="mt-3 flex justify-center gap-2">
-            <a href="tel:+919494368741" aria-label="Call Organizer 2" title="Call"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
-            </a>
-            <a href="https://wa.me/919494368741" target="_blank" rel="noopener noreferrer" aria-label="Message Organizer 2 on WhatsApp" title="WhatsApp"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:scale-105 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.54 4.1 1.57 5.89L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.35h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.15-1.23-6.12-3.43-8.37zM12.14 21.65a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.8 9.8 0 0 1-1.51-5.15c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.92 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
-          <span class="block text-xs text-slate-400">📞 Organizer 3</span>
-          <a href="tel:+918123541235" class="mt-1 block text-sm font-bold text-white">+91-8123541235</a>
-          <div class="mt-3 flex justify-center gap-2">
-            <a href="tel:+918123541235" aria-label="Call Organizer 3" title="Call"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
-            </a>
-            <a href="https://wa.me/918123541235" target="_blank" rel="noopener noreferrer" aria-label="Message Organizer 3 on WhatsApp" title="WhatsApp"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:scale-105 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.54 4.1 1.57 5.89L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.35h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.15-1.23-6.12-3.43-8.37zM12.14 21.65a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.8 9.8 0 0 1-1.51-5.15c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.92 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4 transition hover:border-emerald-500">
-          <span class="block text-xs text-slate-400">📞 Organizer 4</span>
-          <a href="tel:+918328169704" class="mt-1 block text-sm font-bold text-white">+91-8328169704</a>
-          <div class="mt-3 flex justify-center gap-2">
-            <a href="tel:+918328169704" aria-label="Call Organizer 4" title="Call"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
-            </a>
-            <a href="https://wa.me/918328169704" target="_blank" rel="noopener noreferrer" aria-label="Message Organizer 4 on WhatsApp" title="WhatsApp"
-               class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:scale-105 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.54 4.1 1.57 5.89L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.35h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.15-1.23-6.12-3.43-8.37zM12.14 21.65a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.8 9.8 0 0 1-1.51-5.15c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.92 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
-            </a>
-          </div>
-        </div>
+      <div id="organizers-carousel" class="organizers-viewport mb-4" role="region" aria-label="Founders and Organisers slideshow">
+        <div id="organizers-track" class="organizers-track organizers-track-static" style="--organiser-count: 1;"></div>
       </div>
-
     </div>
   </section>
 
@@ -1383,7 +1540,7 @@
            class="mb-3 h-16 w-16 rounded-full border-2 border-emerald-500 bg-white p-0.5" />
       <p class="font-display text-xl tracking-wider text-white sm:text-2xl">CKS ASSOCIATION • SRI CHENNAKESAVASWAMY</p>
       <p class="mt-1 text-xs italic text-emerald-400">"United we play!! United we win!!"</p>
-      <p class="mt-4 text-xs text-slate-500">CKS Cricket Fever - 2027 • Live Scoring Powered by CricHeroes</p>
+      <p class="mt-4 text-xs text-slate-500">CKS Cricket Fever - 2027 • Website developed by N Makesh Reddy</p>
     </div>
   </footer>
 
@@ -1829,6 +1986,105 @@
       </div>
 
       <p id="co-admin-feedback" class="mt-3 hidden rounded-xl border border-red-500/40 bg-red-950/30 p-2.5 text-[11px] leading-relaxed text-red-200"></p>
+    </div>
+  </div>
+
+  <!-- ==================== FOUNDERS & ORGANISERS ADMIN MODAL (ADMIN & CO-ADMIN) ==================== -->
+  <div id="organiser-modal" onclick="closeOrganiserModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-4">
+    <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl border border-amber-500/40 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-500/40 bg-amber-500/15 text-lg">👤</div>
+          <h3 id="organiser-modal-title" class="text-base font-extrabold text-white">Add Organiser</h3>
+        </div>
+        <button type="button" onclick="closeOrganiserModal()" aria-label="Close organiser modal" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <form id="organiser-form" onsubmit="saveOrganiserForm(event)" class="space-y-4">
+        <!-- Profile Picture Upload & Interactive Face Adjuster -->
+        <div class="flex flex-col items-center gap-3 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+          <div id="organiser-photo-preview-wrap" class="relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-2 border-amber-400/80 bg-gradient-to-br from-amber-500/20 via-slate-900 to-emerald-500/20 shadow-lg shadow-amber-500/20 select-none">
+            <canvas id="organiser-crop-canvas" width="220" height="220"
+                    class="hidden h-full w-full cursor-grab touch-none active:cursor-grabbing"
+                    aria-label="Drag to adjust profile picture position"></canvas>
+            <img id="organiser-photo-preview" src="" alt="Profile preview" class="hidden h-full w-full object-cover" />
+            <span id="organiser-photo-placeholder" class="font-display text-3xl tracking-wider text-amber-300">CKS</span>
+          </div>
+
+          <div id="organiser-crop-controls" class="hidden w-full max-w-[270px] space-y-2 rounded-xl border border-amber-500/25 bg-slate-900/90 px-3 py-2.5">
+            <div class="flex items-center justify-between text-[10px] font-bold text-amber-300">
+              <span>✋ Drag circle to frame face</span>
+              <span id="organiser-zoom-value" class="tabular-nums text-slate-300">1.0×</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="nudgeOrganiserZoom(-0.15)" aria-label="Zoom out"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-extrabold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">−</button>
+              <input id="organiser-zoom-slider" type="range" min="1" max="3" step="0.05" value="1"
+                     oninput="setOrganiserZoom(this.value)"
+                     aria-label="Zoom profile picture"
+                     class="h-1.5 w-full cursor-pointer accent-amber-400" />
+              <button type="button" onclick="nudgeOrganiserZoom(0.15)" aria-label="Zoom in"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-extrabold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">+</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="text-[10px] text-slate-400">Move &amp; zoom until face is centered</span>
+              <button type="button" onclick="resetOrganiserCropPosition()"
+                      class="shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <label for="organiser-photo-input"
+                   class="cursor-pointer rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+              📷 Choose Profile Pic
+            </label>
+            <input id="organiser-photo-input" type="file" accept="image/*" onchange="handleOrganiserPhotoChange(event)" class="hidden" />
+            <button id="organiser-photo-clear-btn" type="button" onclick="clearOrganiserPhoto()"
+                    class="hidden rounded-xl border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-red-600 hover:text-white">
+              Remove
+            </button>
+          </div>
+          <p id="organiser-photo-hint" class="text-[10px] text-slate-400">Optional • Upload any photo, then drag &amp; zoom to fit face</p>
+        </div>
+
+        <!-- Name -->
+        <div>
+          <label for="organiser-name-input" class="mb-1 block text-xs font-bold text-slate-300">Name <span class="text-amber-400">*</span></label>
+          <input id="organiser-name-input" type="text" required maxlength="60"
+                 oninput="updateOrganiserPreviewInitials()"
+                 placeholder="e.g. Mahesh Reddy"
+                 class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none sm:text-sm" />
+        </div>
+
+        <!-- Contact Number -->
+        <div>
+          <label for="organiser-phone-input" class="mb-1 block text-xs font-bold text-slate-300">Contact No <span class="text-amber-400">*</span></label>
+          <div class="flex items-stretch overflow-hidden rounded-xl border border-slate-700 bg-slate-950 focus-within:border-amber-400">
+            <span class="flex shrink-0 items-center border-r border-slate-700 bg-slate-900/90 px-3.5 text-xs font-extrabold text-amber-300 select-none sm:text-sm" aria-hidden="true">+91</span>
+            <input id="organiser-phone-input" type="tel" inputmode="numeric" required minlength="10" maxlength="10"
+                   pattern="^[0-9]{10}$"
+                   oninput="sanitizeOrganiserPhoneInput(this)"
+                   placeholder="10-digit mobile number"
+                   class="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-xs tabular-nums text-white placeholder-slate-500 focus:outline-none sm:text-sm" />
+          </div>
+          <p class="mt-1 text-[10px] text-slate-400">Enter 10-digit mobile number • Used for Call and WhatsApp buttons</p>
+        </div>
+
+        <p id="organiser-form-feedback" class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-2.5 text-[11px] leading-relaxed text-red-200"></p>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button id="organiser-save-btn" type="submit"
+                  class="gold-gradient flex-1 rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-60">
+            + Save Organiser
+          </button>
+          <button id="organiser-delete-btn" type="button" onclick="confirmDeleteActiveOrganiser()"
+                  class="hidden rounded-xl border border-red-500/40 bg-red-500/15 px-3.5 py-2.5 text-xs font-bold text-red-300 transition hover:bg-red-600 hover:text-white">
+            Delete
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2337,9 +2593,15 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        const modal = document.getElementById("rules-notepad-modal");
-        if (modal && !modal.classList.contains("hidden")) {
+        const rulesModal = document.getElementById("rules-notepad-modal");
+        if (rulesModal && !rulesModal.classList.contains("hidden")) {
           closeRulesNotepadModal();
+        }
+        if (typeof window.closeOrganiserModal === "function") {
+          const orgModal = document.getElementById("organiser-modal");
+          if (orgModal && !orgModal.classList.contains("hidden")) {
+            window.closeOrganiserModal();
+          }
         }
       }
     });
@@ -2459,6 +2721,8 @@
     const PRIMARY_ADMIN_EMAIL = "nmaheshreddy0123@gmail.com";
     const EXTRA_ADMIN_EMAILS = [];
     const EMAIL_REGEX = /^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+    const ORGANISER_PHONE_REGEX = /^[+]?[0-9\-\s]{10,16}$/;
+    const ORGANISER_PHOTO_MAX_CHARS = 40000;
 
     const OperationType = {
       CREATE: "create",
@@ -2476,9 +2740,26 @@
     let isAdminUser = false;
     let isPrimaryAdminUser = false;
     let coAdminEmails = [];
+    let unsubscribeCoAdminStatus = null;
     let activePaymentFilter = "all";
     let firestoreDocsBySlot = new Map();
     let hasInitialTeamsSnapshot = false;
+    let firestoreOrganisers = [];
+    let activeOrganiserEditId = null;
+    let activeOrganiserPhotoData = "";
+    let organiserCropImage = null;
+    let organiserCropObjectUrl = null;
+    let organiserCropState = {
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      isDragging: false,
+      pointerId: null,
+      lastClientX: 0,
+      lastClientY: 0
+    };
+    let pendingOrganiserDeleteConfirm = false;
+    let isSavingOrganiser = false;
     let updatingSlots = new Set();
     let activeUpiSlot = null;
     let activeWhatsAppSlot = null;
@@ -2841,6 +3122,11 @@
     }
 
     function updateAdminAuthUI() {
+      const addOrganiserBtn = document.getElementById("add-organiser-btn");
+      if (addOrganiserBtn) {
+        addOrganiserBtn.classList.toggle("hidden", !isAdminUser);
+      }
+
       const menuContainer = document.getElementById("menu-admin-auth-controls");
       if (!menuContainer) return;
 
@@ -2879,13 +3165,13 @@
             </div>
           </div>
         `;
-      } else if (currentUser) {
-        const label = currentUser.email || currentUser.uid || "Signed In";
+      } else if (currentUser && isAdminUser) {
+        const label = currentUser.email || currentUser.uid || "Co-Admin";
         menuContainer.innerHTML = `
-          <div class="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+          <div class="space-y-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="min-w-0 truncate text-[11px] font-semibold text-slate-200" title="${escapeHtml(label)}">
-                User ID: <span class="font-bold text-amber-300">${escapeHtml(label)}</span>
+              <span class="min-w-0 truncate text-[11px] font-bold text-emerald-300" title="${escapeHtml(label)}">
+                🛡️ Co-Admin: ${escapeHtml(label)}
               </span>
               <button type="button"
                       onclick="closeSiteMenu(); adminSignOut();"
@@ -2902,6 +3188,22 @@
                    </button>`
                 : ""
             }
+          </div>
+        `;
+      } else if (currentUser) {
+        const label = currentUser.email || currentUser.uid || "Signed In";
+        menuContainer.innerHTML = `
+          <div class="space-y-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="min-w-0 truncate text-[11px] font-semibold text-slate-200" title="${escapeHtml(label)}">
+                User ID: <span class="font-bold text-amber-300">${escapeHtml(label)}</span>
+              </span>
+              <button type="button"
+                      onclick="closeSiteMenu(); adminSignOut();"
+                      class="shrink-0 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition hover:bg-red-600 hover:text-white whitespace-nowrap">
+                Logout
+              </button>
+            </div>
           </div>
         `;
       } else {
@@ -2934,7 +3236,14 @@
         }
         if (EMAIL_REGEX.test(email)) {
           try {
-            const grantSnap = await getDoc(doc(db, "adminEmails", email));
+            await user.getIdToken();
+            const grantRef = doc(db, "adminEmails", email);
+            let grantSnap;
+            try {
+              grantSnap = await getDocFromServer(grantRef);
+            } catch {
+              grantSnap = await getDoc(grantRef);
+            }
             if (grantSnap.exists()) return true;
           } catch {}
         }
@@ -2946,6 +3255,41 @@
       } catch {
         return false;
       }
+    }
+
+    function syncCoAdminLiveListener(user) {
+      if (typeof unsubscribeCoAdminStatus === "function") {
+        unsubscribeCoAdminStatus();
+        unsubscribeCoAdminStatus = null;
+      }
+      if (!user || !db || isPrimaryAdminUser) return;
+
+      const email = (user.email || "").trim().toLowerCase();
+      if (!email || !user.emailVerified || !EMAIL_REGEX.test(email)) return;
+
+      const grantRef = doc(db, "adminEmails", email);
+      unsubscribeCoAdminStatus = onSnapshot(
+        grantRef,
+        async (grantSnap) => {
+          if (!currentUser || currentUser.uid !== user.uid) return;
+          let nextIsAdmin = grantSnap.exists() || EXTRA_ADMIN_EMAILS.includes(email);
+          if (!nextIsAdmin) {
+            try {
+              const adminSnap = await getDoc(doc(db, "admins", user.uid));
+              nextIsAdmin = adminSnap.exists();
+            } catch {}
+          }
+          if (nextIsAdmin !== isAdminUser) {
+            isAdminUser = nextIsAdmin;
+            updateAdminAuthUI();
+            renderTeams();
+            renderOrganisers();
+          }
+        },
+        () => {
+          // Ignore transient listener errors for non-admin sessions
+        }
+      );
     }
 
     async function seedConfirmedTeamsToFirebase(silent = false) {
@@ -3572,6 +3916,8 @@
         isAdminUser = adminOk;
         updateAdminAuthUI();
         renderTeams();
+        renderOrganisers();
+        syncCoAdminLiveListener(result.user);
 
         if (adminOk) {
           const slotToEdit = pendingPaymentEditSlot;
@@ -3763,8 +4109,709 @@
     async function adminSignOut() {
       if (!auth) return;
       closeCoAdminModal();
+      closeOrganiserModal();
       await signOut(auth);
       showToast("Signed out.", "info");
+    }
+
+    function getOrganiserInitials(name) {
+      const words = String(name || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (words.length === 0) return "CKS";
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+    }
+
+    function getOrganiserContactLinks(phone) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (digits.length === 10) {
+        return {
+          telHref: `tel:+91${digits}`,
+          waHref: `https://wa.me/91${digits}`
+        };
+      }
+      if (digits.length > 0) {
+        return {
+          telHref: `tel:+${digits}`,
+          waHref: `https://wa.me/${digits}`
+        };
+      }
+      return { telHref: "#", waHref: "#" };
+    }
+
+    function isSafeOrganiserPhoto(url) {
+      if (typeof url !== "string" || !url || url.length > ORGANISER_PHOTO_MAX_CHARS) return false;
+      return /^https:\/\/.+/.test(url) || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
+    }
+
+    function getDisplayedOrganisers() {
+      return firestoreOrganisers;
+    }
+
+    function buildOrganiserSlideHtml(org, isClone = false) {
+      const safeName = escapeHtml(org.name || "Organiser");
+      const safePhone = escapeHtml(org.phone || "");
+      const { telHref, waHref } = getOrganiserContactLinks(org.phone);
+      const hasPhoto = isSafeOrganiserPhoto(org.photoUrl);
+      const initials = escapeHtml(getOrganiserInitials(org.name));
+      const cloneAttr = isClone ? ' aria-hidden="true"' : "";
+      const tabAttr = isClone ? ' tabindex="-1"' : "";
+      const cloneClass = isClone ? " organizer-slide-clone" : "";
+      const safeIdArg = escapeHtml(org.id || "");
+
+      const avatarHtml = hasPhoto
+        ? `<img src="${escapeHtml(org.photoUrl)}"
+                alt="${safeName}"
+                loading="lazy"
+                class="h-12 w-12 rounded-full border-2 border-amber-400/75 object-cover shadow-md shadow-amber-500/20 sm:h-14 sm:w-14" />`
+        : `<div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/25 via-slate-900 to-emerald-500/25 shadow-md shadow-amber-500/15 sm:h-14 sm:w-14">
+             <span class="font-display text-base tracking-wider text-amber-300 sm:text-lg">${initials}</span>
+           </div>`;
+
+      const editBtnHtml = isAdminUser
+        ? `<button type="button"${tabAttr}
+                   onclick="openOrganiserModal('${safeIdArg}')"
+                   title="Edit ${safeName}"
+                   aria-label="Edit ${safeName}"
+                   class="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-slate-700/80 bg-slate-900/90 text-amber-300 transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
+             ${getEditPencilSvgIcon()}
+           </button>`
+        : "";
+
+      return `
+        <div class="organizer-slide${cloneClass}"${cloneAttr}>
+          <div class="relative mx-auto flex h-full w-full max-w-[175px] flex-col items-center rounded-xl border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950/95 px-2.5 py-3 text-center shadow-lg transition hover:border-amber-400/50 hover:shadow-amber-500/10 sm:max-w-[205px] sm:px-3.5 sm:py-3.5">
+            ${editBtnHtml}
+            ${avatarHtml}
+            <h3 class="mt-2 w-full truncate text-[11px] font-extrabold tracking-wide text-white sm:text-xs" title="${safeName}">
+              ${safeName}
+            </h3>
+            <a href="${telHref}"${tabAttr} class="mt-0.5 block whitespace-nowrap text-[10px] font-semibold tabular-nums text-amber-300/95 hover:text-amber-200 sm:text-[11px]">
+              ${safePhone}
+            </a>
+            <div class="mt-2 flex justify-center gap-2">
+              <a href="${telHref}"${tabAttr} aria-label="Call ${safeName}" title="Call"
+                 class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-8 sm:w-8">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
+              </a>
+              <a href="${waHref}"${tabAttr} target="_blank" rel="noopener noreferrer" aria-label="Message ${safeName} on WhatsApp" title="WhatsApp"
+                 class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:scale-105 hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-8 sm:w-8">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.54 4.1 1.57 5.89L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.35h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.15-1.23-6.12-3.43-8.37zM12.14 21.65a9.82 9.82 0 0 1-5.01-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.8 9.8 0 0 1-1.51-5.15c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.92 9.93zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrganisers() {
+      const track = document.getElementById("organizers-track");
+      if (!track) return;
+
+      const list = getDisplayedOrganisers();
+      const count = list.length;
+      track.style.setProperty("--organiser-count", String(Math.max(count, 1)));
+
+      if (count === 0) {
+        track.classList.add("organizers-track-static");
+        track.innerHTML = isAdminUser
+          ? `<div class="mx-auto w-full max-w-md rounded-2xl border border-dashed border-amber-500/35 bg-slate-950/60 px-5 py-7 text-center">
+               <p class="text-sm font-bold text-white">No founders or organisers added yet</p>
+               <p class="mt-1 text-xs text-slate-400">Click the + Add button to add organiser profile photo, name, and contact number.</p>
+               <button type="button"
+                       onclick="openOrganiserModal()"
+                       class="gold-gradient mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/25 transition hover:brightness-110">
+                 + Add First Organiser
+               </button>
+             </div>`
+          : `<div class="mx-auto w-full max-w-md rounded-2xl border border-slate-800/80 bg-slate-950/50 px-5 py-6 text-center">
+               <p class="text-xs font-semibold text-slate-400 sm:text-sm">Founders &amp; organisers details will be updated soon.</p>
+             </div>`;
+      } else if (count === 1) {
+        track.classList.add("organizers-track-static");
+        track.innerHTML = list.map((org) => buildOrganiserSlideHtml(org, false)).join("");
+      } else {
+        track.classList.remove("organizers-track-static");
+        const cloneCycles = count < 4 ? 3 : 1;
+        let html = list.map((org) => buildOrganiserSlideHtml(org, false)).join("");
+        for (let i = 0; i < cloneCycles; i++) {
+          html += list.map((org) => buildOrganiserSlideHtml(org, true)).join("");
+        }
+        track.innerHTML = html;
+      }
+    }
+
+    function showOrganiserFeedback(msg) {
+      const fb = document.getElementById("organiser-form-feedback");
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.classList.remove("hidden");
+    }
+
+    function clearOrganiserFeedback() {
+      const fb = document.getElementById("organiser-form-feedback");
+      if (!fb) return;
+      fb.textContent = "";
+      fb.classList.add("hidden");
+    }
+
+    function releaseOrganiserCropObjectUrl() {
+      if (organiserCropObjectUrl) {
+        try {
+          URL.revokeObjectURL(organiserCropObjectUrl);
+        } catch {}
+        organiserCropObjectUrl = null;
+      }
+    }
+
+    function getOrganiserCropMetrics(canvasSize) {
+      if (!organiserCropImage) return null;
+      const nw = organiserCropImage.naturalWidth || organiserCropImage.width;
+      const nh = organiserCropImage.naturalHeight || organiserCropImage.height;
+      if (!nw || !nh) return null;
+      const baseScale = Math.max(canvasSize / nw, canvasSize / nh);
+      const drawScale = baseScale * organiserCropState.zoom;
+      const drawW = nw * drawScale;
+      const drawH = nh * drawScale;
+      const maxOffsetX = Math.max(0, (drawW - canvasSize) / 2);
+      const maxOffsetY = Math.max(0, (drawH - canvasSize) / 2);
+      return { nw, nh, drawW, drawH, maxOffsetX, maxOffsetY };
+    }
+
+    function clampOrganiserCropOffsets(canvasSize = 220) {
+      const m = getOrganiserCropMetrics(canvasSize);
+      if (!m) return null;
+      organiserCropState.offsetX = Math.max(-m.maxOffsetX, Math.min(m.maxOffsetX, organiserCropState.offsetX));
+      organiserCropState.offsetY = Math.max(-m.maxOffsetY, Math.min(m.maxOffsetY, organiserCropState.offsetY));
+      return m;
+    }
+
+    function drawOrganiserCropCanvas() {
+      const canvas = document.getElementById("organiser-crop-canvas");
+      if (!canvas || !organiserCropImage) return;
+      const size = canvas.width;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const m = clampOrganiserCropOffsets(size);
+      if (!m) return;
+
+      const dx = (size - m.drawW) / 2 + organiserCropState.offsetX;
+      const dy = (size - m.drawH) / 2 + organiserCropState.offsetY;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(organiserCropImage, dx, dy, m.drawW, m.drawH);
+
+      const slider = document.getElementById("organiser-zoom-slider");
+      const zoomLabel = document.getElementById("organiser-zoom-value");
+      if (slider) slider.value = String(organiserCropState.zoom);
+      if (zoomLabel) zoomLabel.textContent = `${organiserCropState.zoom.toFixed(1)}×`;
+    }
+
+    function exportOrganiserCroppedDataUrl() {
+      if (!organiserCropImage) {
+        return isSafeOrganiserPhoto(activeOrganiserPhotoData) ? activeOrganiserPhotoData : "";
+      }
+      const previewCanvas = document.getElementById("organiser-crop-canvas");
+      if (!previewCanvas) return "";
+
+      drawOrganiserCropCanvas();
+
+      const primaryQualities = [0.82, 0.72, 0.62, 0.5];
+      for (const q of primaryQualities) {
+        const dataUrl = previewCanvas.toDataURL("image/jpeg", q);
+        if (dataUrl.length <= ORGANISER_PHOTO_MAX_CHARS - 500) {
+          return dataUrl;
+        }
+      }
+
+      const fallbackSizes = [180, 144, 120];
+      const fallbackQualities = [0.7, 0.56, 0.44];
+      for (const targetSize of fallbackSizes) {
+        const tmp = document.createElement("canvas");
+        tmp.width = targetSize;
+        tmp.height = targetSize;
+        const tctx = tmp.getContext("2d");
+        if (!tctx) continue;
+        tctx.fillStyle = "#0f172a";
+        tctx.fillRect(0, 0, targetSize, targetSize);
+        tctx.imageSmoothingEnabled = true;
+        tctx.imageSmoothingQuality = "high";
+        tctx.drawImage(previewCanvas, 0, 0, targetSize, targetSize);
+        for (const q of fallbackQualities) {
+          const dataUrl = tmp.toDataURL("image/jpeg", q);
+          if (dataUrl.length <= ORGANISER_PHOTO_MAX_CHARS - 500) {
+            return dataUrl;
+          }
+        }
+      }
+
+      return "";
+    }
+
+    function resetOrganiserCropPosition() {
+      organiserCropState.zoom = 1;
+      organiserCropState.offsetX = 0;
+      const m = getOrganiserCropMetrics(220);
+      if (m && m.nh > m.nw) {
+        // Smart portrait framing: favor upper third so faces aren't cut off
+        organiserCropState.offsetY = m.maxOffsetY * 0.55;
+      } else {
+        organiserCropState.offsetY = 0;
+      }
+      drawOrganiserCropCanvas();
+    }
+
+    function setOrganiserZoom(val) {
+      if (!organiserCropImage) return;
+      const nextZoom = Math.max(1, Math.min(3, Number(val) || 1));
+      const prevZoom = organiserCropState.zoom || 1;
+      const scaleRatio = nextZoom / prevZoom;
+      organiserCropState.zoom = nextZoom;
+      organiserCropState.offsetX *= scaleRatio;
+      organiserCropState.offsetY *= scaleRatio;
+      drawOrganiserCropCanvas();
+    }
+
+    function nudgeOrganiserZoom(delta) {
+      setOrganiserZoom((organiserCropState.zoom || 1) + delta);
+    }
+
+    function bindOrganiserCropPointerEvents() {
+      const canvas = document.getElementById("organiser-crop-canvas");
+      if (!canvas || canvas.dataset.cropBound === "true") return;
+      canvas.dataset.cropBound = "true";
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!organiserCropImage) return;
+        e.preventDefault();
+        organiserCropState.isDragging = true;
+        organiserCropState.pointerId = e.pointerId;
+        organiserCropState.lastClientX = e.clientX;
+        organiserCropState.lastClientY = e.clientY;
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch {}
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!organiserCropState.isDragging || !organiserCropImage) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = canvas.width / rect.width;
+        const dx = (e.clientX - organiserCropState.lastClientX) * ratio;
+        const dy = (e.clientY - organiserCropState.lastClientY) * ratio;
+        organiserCropState.lastClientX = e.clientX;
+        organiserCropState.lastClientY = e.clientY;
+        organiserCropState.offsetX += dx;
+        organiserCropState.offsetY += dy;
+        drawOrganiserCropCanvas();
+      });
+
+      const endDrag = (e) => {
+        if (!organiserCropState.isDragging) return;
+        organiserCropState.isDragging = false;
+        if (organiserCropState.pointerId !== null) {
+          try {
+            canvas.releasePointerCapture(organiserCropState.pointerId);
+          } catch {}
+        }
+        organiserCropState.pointerId = null;
+      };
+
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          if (!organiserCropImage) return;
+          e.preventDefault();
+          const step = e.deltaY < 0 ? 0.12 : -0.12;
+          nudgeOrganiserZoom(step);
+        },
+        { passive: false }
+      );
+    }
+
+    function syncOrganiserPhotoPreview() {
+      const canvasEl = document.getElementById("organiser-crop-canvas");
+      const cropControls = document.getElementById("organiser-crop-controls");
+      const imgEl = document.getElementById("organiser-photo-preview");
+      const placeholderEl = document.getElementById("organiser-photo-placeholder");
+      const clearBtn = document.getElementById("organiser-photo-clear-btn");
+      const hintEl = document.getElementById("organiser-photo-hint");
+      const nameInput = document.getElementById("organiser-name-input");
+      if (!imgEl || !placeholderEl || !clearBtn) return;
+
+      if (organiserCropImage && canvasEl) {
+        canvasEl.classList.remove("hidden");
+        if (cropControls) cropControls.classList.remove("hidden");
+        imgEl.classList.add("hidden");
+        placeholderEl.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+        if (hintEl) hintEl.textContent = "Photo ready • Adjust position & zoom before saving";
+        drawOrganiserCropCanvas();
+      } else if (isSafeOrganiserPhoto(activeOrganiserPhotoData)) {
+        if (canvasEl) canvasEl.classList.add("hidden");
+        if (cropControls) cropControls.classList.add("hidden");
+        imgEl.src = activeOrganiserPhotoData;
+        imgEl.classList.remove("hidden");
+        placeholderEl.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+        if (hintEl) hintEl.textContent = "Saved photo • Choose a new photo anytime to re-crop";
+      } else {
+        if (canvasEl) canvasEl.classList.add("hidden");
+        if (cropControls) cropControls.classList.add("hidden");
+        imgEl.removeAttribute("src");
+        imgEl.classList.add("hidden");
+        placeholderEl.textContent = getOrganiserInitials(nameInput?.value || "");
+        placeholderEl.classList.remove("hidden");
+        clearBtn.classList.add("hidden");
+        if (hintEl) hintEl.textContent = "Optional • Upload any photo, then drag & zoom to fit face";
+      }
+    }
+
+    function updateOrganiserPreviewInitials() {
+      if (!organiserCropImage && !activeOrganiserPhotoData) {
+        syncOrganiserPhotoPreview();
+      }
+    }
+
+    function clearOrganiserPhoto() {
+      releaseOrganiserCropObjectUrl();
+      organiserCropImage = null;
+      activeOrganiserPhotoData = "";
+      organiserCropState.zoom = 1;
+      organiserCropState.offsetX = 0;
+      organiserCropState.offsetY = 0;
+      const fileInput = document.getElementById("organiser-photo-input");
+      if (fileInput) fileInput.value = "";
+      syncOrganiserPhotoPreview();
+    }
+
+    function loadImageElementFromSrc(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = async () => {
+          try {
+            if (typeof img.decode === "function") {
+              await img.decode();
+            }
+          } catch {}
+          if ((img.naturalWidth || img.width) > 0 && (img.naturalHeight || img.height) > 0) {
+            resolve(img);
+          } else {
+            reject(new Error("Image has invalid dimensions."));
+          }
+        };
+        img.onerror = () => reject(new Error("Could not load this image format. Try JPG or PNG."));
+        img.src = src;
+      });
+    }
+
+    function loadImageElementFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
+        loadImageElementFromSrc(objectUrl)
+          .then((img) => {
+            resolve({ img, objectUrl });
+          })
+          .catch(() => {
+            try {
+              URL.revokeObjectURL(objectUrl);
+            } catch {}
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error("Could not read selected image file."));
+            reader.onload = () => {
+              loadImageElementFromSrc(String(reader.result || ""))
+                .then((img) => resolve({ img, objectUrl: null }))
+                .catch(reject);
+            };
+            reader.readAsDataURL(file);
+          });
+      });
+    }
+
+    async function handleOrganiserPhotoChange(event) {
+      clearOrganiserFeedback();
+      const inputEl = event?.target;
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+
+      if (file.type && !file.type.startsWith("image/")) {
+        showOrganiserFeedback("Please select an image file (JPG, PNG, or WebP).");
+        inputEl.value = "";
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        showOrganiserFeedback("Please select an image smaller than 20 MB.");
+        inputEl.value = "";
+        return;
+      }
+
+      try {
+        bindOrganiserCropPointerEvents();
+        const { img, objectUrl } = await loadImageElementFromFile(file);
+        releaseOrganiserCropObjectUrl();
+        organiserCropObjectUrl = objectUrl;
+        organiserCropImage = img;
+        resetOrganiserCropPosition();
+        syncOrganiserPhotoPreview();
+      } catch (err) {
+        showOrganiserFeedback(err?.message || "Failed to load profile picture. Please try a JPG or PNG photo.");
+      } finally {
+        if (inputEl) inputEl.value = "";
+      }
+    }
+
+    function resetOrganiserForm() {
+      releaseOrganiserCropObjectUrl();
+      organiserCropImage = null;
+      activeOrganiserEditId = null;
+      activeOrganiserPhotoData = "";
+      organiserCropState.zoom = 1;
+      organiserCropState.offsetX = 0;
+      organiserCropState.offsetY = 0;
+      pendingOrganiserDeleteConfirm = false;
+      clearOrganiserFeedback();
+
+      const titleEl = document.getElementById("organiser-modal-title");
+      const nameInput = document.getElementById("organiser-name-input");
+      const phoneInput = document.getElementById("organiser-phone-input");
+      const fileInput = document.getElementById("organiser-photo-input");
+      const saveBtn = document.getElementById("organiser-save-btn");
+      const deleteBtn = document.getElementById("organiser-delete-btn");
+
+      if (titleEl) titleEl.textContent = "Add Organiser";
+      if (nameInput) nameInput.value = "";
+      if (phoneInput) phoneInput.value = "";
+      if (fileInput) fileInput.value = "";
+      if (saveBtn) saveBtn.textContent = "+ Save Organiser";
+      if (deleteBtn) {
+        deleteBtn.classList.add("hidden");
+        deleteBtn.textContent = "Delete";
+      }
+
+      syncOrganiserPhotoPreview();
+    }
+
+    function openOrganiserModal(organiserId = null) {
+      if (!isAdminUser || !auth?.currentUser) {
+        openAdminPrompt("Sign in as Admin or Co-Admin to manage Founders & Organisers");
+        return;
+      }
+
+      bindOrganiserCropPointerEvents();
+      resetOrganiserForm();
+
+      if (organiserId) {
+        const liveOrg = firestoreOrganisers.find((item) => item.id === organiserId);
+        if (liveOrg) {
+          const titleEl = document.getElementById("organiser-modal-title");
+          const nameInput = document.getElementById("organiser-name-input");
+          const phoneInput = document.getElementById("organiser-phone-input");
+          const saveBtn = document.getElementById("organiser-save-btn");
+          const deleteBtn = document.getElementById("organiser-delete-btn");
+
+          activeOrganiserEditId = liveOrg.id;
+          if (titleEl) titleEl.textContent = "Edit Organiser";
+          if (saveBtn) saveBtn.textContent = "Save Changes";
+          if (deleteBtn) deleteBtn.classList.remove("hidden");
+
+          if (nameInput) nameInput.value = liveOrg.name || "";
+          if (phoneInput) phoneInput.value = extractOrganiserTenDigits(liveOrg.phone || "");
+          activeOrganiserPhotoData = isSafeOrganiserPhoto(liveOrg.photoUrl) ? liveOrg.photoUrl : "";
+          syncOrganiserPhotoPreview();
+          if (activeOrganiserPhotoData.startsWith("data:image/")) {
+            loadImageElementFromSrc(activeOrganiserPhotoData)
+              .then((img) => {
+                if (activeOrganiserEditId === liveOrg.id && !organiserCropImage) {
+                  organiserCropImage = img;
+                  organiserCropState.zoom = 1;
+                  organiserCropState.offsetX = 0;
+                  organiserCropState.offsetY = 0;
+                  syncOrganiserPhotoPreview();
+                }
+              })
+              .catch(() => {});
+          }
+        }
+      }
+
+      const modal = document.getElementById("organiser-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      const nameInput = document.getElementById("organiser-name-input");
+      if (nameInput) nameInput.focus();
+    }
+
+    function closeOrganiserModal() {
+      pendingOrganiserDeleteConfirm = false;
+      releaseOrganiserCropObjectUrl();
+      const modal = document.getElementById("organiser-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function extractOrganiserTenDigits(rawPhone) {
+      let digits = String(rawPhone || "").replace(/\D/g, "");
+      if (digits.length > 10 && digits.startsWith("91")) {
+        digits = digits.slice(2);
+      } else if (digits.length > 10 && digits.startsWith("0")) {
+        digits = digits.slice(1);
+      }
+      return digits.slice(0, 10);
+    }
+
+    function sanitizeOrganiserPhoneInput(inputEl) {
+      if (!inputEl) return;
+      const cleaned = extractOrganiserTenDigits(inputEl.value);
+      if (inputEl.value !== cleaned) {
+        inputEl.value = cleaned;
+      }
+    }
+
+    async function saveOrganiserForm(event) {
+      event.preventDefault();
+      if (isSavingOrganiser) return;
+      if (!isAdminUser || !auth?.currentUser) {
+        openAdminPrompt("Sign in as Admin or Co-Admin to save organiser details");
+        return;
+      }
+
+      clearOrganiserFeedback();
+      const nameInput = document.getElementById("organiser-name-input");
+      const phoneInput = document.getElementById("organiser-phone-input");
+      const saveBtn = document.getElementById("organiser-save-btn");
+
+      const name = (nameInput?.value || "").trim().replace(/\s+/g, " ");
+      const phoneDigits = extractOrganiserTenDigits(phoneInput?.value || "");
+      if (phoneInput) phoneInput.value = phoneDigits;
+      const phone = `+91-${phoneDigits}`;
+      let photoUrl = "";
+
+      if (organiserCropImage) {
+        photoUrl = exportOrganiserCroppedDataUrl();
+        if (!isSafeOrganiserPhoto(photoUrl)) {
+          showOrganiserFeedback("Could not optimize the cropped photo. Please choose another image.");
+          return;
+        }
+      } else {
+        photoUrl = isSafeOrganiserPhoto(activeOrganiserPhotoData) ? activeOrganiserPhotoData : "";
+      }
+
+      if (name.length < 1 || name.length > 60) {
+        showOrganiserFeedback("Name must be between 1 and 60 characters.");
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phoneDigits) || !ORGANISER_PHONE_REGEX.test(phone)) {
+        showOrganiserFeedback("Enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      const isEdit = Boolean(activeOrganiserEditId);
+      const docId = isEdit
+        ? activeOrganiserEditId
+        : `org-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const path = `organisers/${docId}`;
+
+      isSavingOrganiser = true;
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = isEdit ? "Updating..." : "Saving...";
+      }
+
+      try {
+        const ref = doc(db, "organisers", docId);
+        if (isEdit) {
+          const existingOrg = firestoreOrganisers.find((item) => item.id === docId);
+          const displayOrder = typeof existingOrg?.displayOrder === "number"
+            ? Math.min(Math.max(Math.trunc(existingOrg.displayOrder), 1), 1000)
+            : 1;
+          await updateDoc(ref, {
+            name,
+            phone,
+            photoUrl,
+            displayOrder,
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+          showToast(`Updated ${name}!`, "success");
+        } else {
+          const maxOrder = firestoreOrganisers.reduce(
+            (max, item) => Math.max(max, typeof item.displayOrder === "number" ? item.displayOrder : 0),
+            0
+          );
+          const nextOrder = Math.min(maxOrder + 1, 1000);
+          await setDoc(ref, {
+            name,
+            phone,
+            photoUrl,
+            displayOrder: nextOrder,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            createdByUid: auth.currentUser.uid,
+            updatedByUid: auth.currentUser.uid
+          });
+          showToast(`Added ${name} to Founders & Organisers!`, "success");
+        }
+        resetOrganiserForm();
+        closeOrganiserModal();
+      } catch (error) {
+        showOrganiserFeedback("Could not save organiser. Make sure you are signed in as Admin or Co-Admin.");
+        handleFirestoreError(error, isEdit ? OperationType.UPDATE : OperationType.CREATE, path);
+      } finally {
+        isSavingOrganiser = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = activeOrganiserEditId ? "Save Changes" : "+ Save Organiser";
+        }
+      }
+    }
+
+    async function confirmDeleteActiveOrganiser() {
+      if (!activeOrganiserEditId || !isAdminUser || !auth?.currentUser) return;
+      const deleteBtn = document.getElementById("organiser-delete-btn");
+
+      if (!pendingOrganiserDeleteConfirm) {
+        pendingOrganiserDeleteConfirm = true;
+        if (deleteBtn) deleteBtn.textContent = "Confirm Delete?";
+        return;
+      }
+
+      const targetId = activeOrganiserEditId;
+      const targetOrg = firestoreOrganisers.find((item) => item.id === targetId);
+      const path = `organisers/${targetId}`;
+      if (deleteBtn) {
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "Deleting...";
+      }
+
+      try {
+        await deleteDoc(doc(db, "organisers", targetId));
+        showToast(`Removed ${targetOrg?.name || "organiser"}.`, "info");
+        resetOrganiserForm();
+        closeOrganiserModal();
+      } catch (error) {
+        showOrganiserFeedback("Could not delete organiser.");
+        handleFirestoreError(error, OperationType.DELETE, path);
+      } finally {
+        pendingOrganiserDeleteConfirm = false;
+        if (deleteBtn) {
+          deleteBtn.disabled = false;
+          deleteBtn.textContent = "Delete";
+        }
+      }
     }
 
     function setPaymentFilter(filter, activeBtn) {
@@ -4351,6 +5398,18 @@
     window.closeCoAdminModal = closeCoAdminModal;
     window.addCoAdminEmail = addCoAdminEmail;
     window.removeCoAdminEmail = removeCoAdminEmail;
+    window.openOrganiserModal = openOrganiserModal;
+    window.closeOrganiserModal = closeOrganiserModal;
+    window.handleOrganiserPhotoChange = handleOrganiserPhotoChange;
+    window.clearOrganiserPhoto = clearOrganiserPhoto;
+    window.setOrganiserZoom = setOrganiserZoom;
+    window.nudgeOrganiserZoom = nudgeOrganiserZoom;
+    window.resetOrganiserCropPosition = resetOrganiserCropPosition;
+    window.updateOrganiserPreviewInitials = updateOrganiserPreviewInitials;
+    window.sanitizeOrganiserPhoneInput = sanitizeOrganiserPhoneInput;
+    window.resetOrganiserForm = resetOrganiserForm;
+    window.saveOrganiserForm = saveOrganiserForm;
+    window.confirmDeleteActiveOrganiser = confirmDeleteActiveOrganiser;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
     window.showToast = showToast;
@@ -4451,6 +5510,7 @@
 
     // Initial instant render before Firebase completes handshake
     renderTeams();
+    renderOrganisers();
 
     async function testConnection() {
       try {
@@ -4478,6 +5538,12 @@
           .then(async (result) => {
             if (result?.user) {
               const adminOk = await checkAdminStatus(result.user);
+              currentUser = result.user;
+              isAdminUser = adminOk;
+              updateAdminAuthUI();
+              renderTeams();
+              renderOrganisers();
+              syncCoAdminLiveListener(result.user);
               showToast(
                 adminOk
                   ? isPrimaryAdminUser
@@ -4497,6 +5563,8 @@
           isAdminUser = await checkAdminStatus(user);
           updateAdminAuthUI();
           renderTeams();
+          renderOrganisers();
+          syncCoAdminLiveListener(user);
           if (isPrimaryAdminUser) {
             loadCoAdminEmails().catch(() => {});
           } else {
@@ -4524,6 +5592,41 @@
             handleFirestoreError(error, OperationType.LIST, "cksTeams");
           }
         );
+
+        const organisersQuery = query(collection(db, "organisers"), orderBy("displayOrder", "asc"), limit(50));
+        let organisersRetryCount = 0;
+        const subscribeOrganisers = () => {
+          onSnapshot(
+            organisersQuery,
+            (snapshot) => {
+              organisersRetryCount = 0;
+              const items = [];
+              snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                items.push({
+                  id: docSnap.id,
+                  name: data.name || "Organiser",
+                  phone: data.phone || "",
+                  photoUrl: data.photoUrl || "",
+                  displayOrder: typeof data.displayOrder === "number" ? data.displayOrder : 999,
+                  createdAtMs: data.createdAt?.toMillis ? data.createdAt.toMillis() : 0
+                });
+              });
+              items.sort((a, b) => a.displayOrder - b.displayOrder || a.createdAtMs - b.createdAtMs);
+              firestoreOrganisers = items;
+              renderOrganisers();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && organisersRetryCount < 1) {
+                organisersRetryCount += 1;
+                setTimeout(subscribeOrganisers, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "organisers");
+            }
+          );
+        };
+        subscribeOrganisers();
       } catch (error) {
         console.error("Firebase initialization failed:", error);
       }
