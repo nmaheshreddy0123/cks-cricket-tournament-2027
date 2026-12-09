@@ -328,6 +328,129 @@
       .organizer-slide-clone {
         display: none;
       }
+      .draw-card-inner,
+      .draw-slot-just-drawn,
+      .draw-stage-collapse,
+      .draw-stage-collapse-content,
+      .draw-stage-horizon,
+      .draw-stage-orb-bar,
+      .draw-stage-ring-progress {
+        transition: none;
+        animation: none;
+      }
+    }
+    .draw-card-scene {
+      perspective: 900px;
+    }
+    .draw-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .draw-card-scene.is-flipped .draw-card-inner {
+      transform: rotateY(180deg);
+    }
+    .draw-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .draw-card-front {
+      transform: rotateY(180deg);
+    }
+    .draw-card-back-pattern {
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(251, 191, 36, 0.14) 0, transparent 48%),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.16) 0, transparent 52%),
+        linear-gradient(145deg, #0b241c 0%, #091322 55%, #171310 100%);
+    }
+    .draw-deck-ready .draw-card-closed:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2);
+    }
+    @keyframes draw-slot-flash {
+      0% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75);
+        background-color: rgba(251, 191, 36, 0.24);
+      }
+      60% {
+        box-shadow: 0 0 0 8px rgba(251, 191, 36, 0);
+        background-color: rgba(16, 185, 129, 0.16);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+      }
+    }
+    .draw-slot-just-drawn {
+      animation: draw-slot-flash 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1;
+    }
+    .draw-stage-panel {
+      position: relative;
+      overflow: hidden;
+      transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease, box-shadow 220ms ease;
+    }
+    .draw-stage-horizon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      opacity: 0;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+      pointer-events: none;
+    }
+    .draw-stage-panel[data-open="true"] .draw-stage-horizon {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    .draw-stage-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+    }
+    .draw-stage-panel[data-open="true"] .draw-stage-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .draw-stage-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .draw-stage-collapse-content {
+      transform: translateY(-6px);
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .draw-stage-panel[data-open="true"] .draw-stage-collapse-content {
+      transform: translateY(0);
+    }
+    .draw-stage-ring-progress {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .draw-stage-orb-bar {
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+    }
+    .draw-stage-panel[data-open="true"] .draw-stage-orb-bar-v {
+      transform: rotate(90deg) scaleY(0);
+      opacity: 0;
+    }
+    .draw-stage-panel[data-open="true"] .draw-stage-orb-chevron {
+      transform: rotate(180deg);
+    }
+    .draw-stage-rail-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .draw-stage-rail-scroll::-webkit-scrollbar {
+      display: none;
     }
   </style>
 
@@ -999,13 +1122,13 @@
             <div class="min-w-0">
               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Opening Fixture • League Stage</span>
               <h4 class="text-base font-bold text-white sm:text-lg">Fixtures Draw on 13th Dec '26</h4>
-              <p class="text-xs text-slate-400">CKS Cricket Ground</p>
+              <p class="text-xs text-slate-400">Captains Meet • New Udupi Garden (Pure Veg Restaurant)</p>
             </div>
           </div>
-          <!-- REPLACE href WITH YOUR CRICHEROES LINK -->
-          <a href="https://cricheroes.com/tournament/2307569/cks-cricket-fever-2027/matches/live-matches" target="_blank" rel="noopener noreferrer"
-             class="w-full rounded-xl bg-slate-800 px-5 py-2.5 text-center text-xs font-bold text-emerald-400 transition hover:bg-emerald-500 hover:text-slate-950 md:w-auto">
-            Track on CricHeroes ↗
+          <a href="https://www.google.com/maps/place/New+Udupi+Garden+-+Pure+Veg+Restaurant/@13.0528014,77.7192017,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae113a5e7ff47b:0xcda465bbf45f5bca!8m2!3d13.0528014!4d77.7192017!16s%2Fg%2F11l2klf9wp?entry=ttu&amp;g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"
+             class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-800 px-5 py-2.5 text-center text-xs font-bold text-emerald-400 transition hover:bg-emerald-500 hover:text-slate-950 md:w-auto">
+            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>Captains Meet Location ↗</span>
           </a>
         </div>
 
@@ -1026,6 +1149,423 @@
              class="gold-gradient w-full rounded-xl px-5 py-2.5 text-center text-xs font-bold text-slate-950 transition md:w-auto">
             Live Final on CricHeroes ↗
           </a>
+        </div>
+      </div>
+
+      <!-- ==================== ADMIN-ONLY EXPANDABLE DIGITAL CAPTAINS DRAW STUDIO ==================== -->
+      <div id="captains-draw-admin-wrapper" class="hidden mt-6">
+        <div class="rounded-2xl border border-amber-400/45 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 shadow-2xl">
+          <!-- Expandable Header Bar -->
+          <button id="captains-draw-toggle-btn"
+                  type="button"
+                  onclick="toggleCaptainsDrawPanel()"
+                  aria-expanded="false"
+                  aria-controls="captains-draw-panel"
+                  class="flex w-full flex-col justify-between gap-4 p-4 text-left transition hover:bg-white/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:p-5 md:flex-row md:items-center">
+            <div class="flex items-center gap-3.5 sm:gap-4">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-400/50 bg-slate-950 text-amber-300 shadow-inner">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="13" height="17" rx="2.2"></rect>
+                  <path d="M8 2h11a2 2 0 0 1 2 2v13"></path>
+                  <path d="M9.5 10.5 11.5 12.5 9.5 14.5 7.5 12.5z" fill="currentColor"></path>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-amber-300">
+                  <span>Admin Only</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="text-emerald-300">Captains Meet Live Ceremony</span>
+                </div>
+                <h3 class="font-display mt-0.5 text-2xl tracking-wider text-white sm:text-3xl">DIGITAL CAPTAINS DRAW (A1 – H3)</h3>
+                <p class="text-xs text-slate-300">
+                  Replace paper chits: captains pick 24 shuffled sealed cards one by one to populate Groups A–H and auto-schedule all 24 league matches.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center justify-between gap-4 border-t border-slate-800/80 pt-3 md:justify-end md:border-t-0 md:pt-0">
+              <div class="text-left md:text-right">
+                <span id="draw-header-progress" class="block font-mono text-sm font-extrabold tabular-nums text-amber-300">0 / 24 Drawn</span>
+                <span id="draw-header-substatus" class="block text-[11px] text-slate-400">8 Groups · 3 Teams Each</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-xs font-extrabold text-amber-200">
+                <span id="captains-draw-toggle-label">Open Draw Studio</span>
+                <svg id="captains-draw-chevron" viewBox="0 0 20 20" class="h-4 w-4 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Collapsible Draw Studio Workspace -->
+          <div id="captains-draw-panel" class="hidden border-t border-slate-800/90 p-4 sm:p-6 lg:p-7">
+            <div class="space-y-7">
+              <!-- Toolbar -->
+              <div class="flex flex-col justify-between gap-3 border-b border-slate-800/80 pb-4 lg:flex-row lg:items-center">
+                <div id="draw-toolbar-stats" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-300 tabular-nums">
+                  <span>Drawn: <strong class="text-amber-300">0 / 24</strong></span>
+                  <span class="text-slate-600" aria-hidden="true">·</span>
+                  <span>Remaining: <strong class="text-white">24</strong></span>
+                  <span class="text-slate-600" aria-hidden="true">·</span>
+                  <span>Groups Complete: <strong class="text-emerald-300">0 / 8</strong></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="draw-random-captain-btn"
+                          type="button"
+                          onclick="pickRandomCaptainForDraw()"
+                          class="gold-gradient inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="16 3 21 3 21 8"></polyline>
+                      <line x1="4" y1="20" x2="21" y2="3"></line>
+                      <polyline points="21 16 21 21 16 21"></polyline>
+                      <line x1="15" y1="15" x2="21" y2="21"></line>
+                      <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                    <span>Pick Random Captain</span>
+                  </button>
+                  <button id="draw-reshuffle-btn"
+                          type="button"
+                          onclick="reshuffleClosedDrawCards()"
+                          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-200 disabled:cursor-not-allowed disabled:opacity-45">
+                    <span>Reshuffle Closed Cards</span>
+                  </button>
+                  <button id="draw-undo-btn"
+                          type="button"
+                          onclick="undoLastCaptainDraw()"
+                          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-sky-400/60 hover:text-sky-200 disabled:cursor-not-allowed disabled:opacity-45">
+                    <span>Undo Last</span>
+                  </button>
+                  <button id="draw-sound-btn"
+                          type="button"
+                          onclick="toggleDrawSound()"
+                          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-emerald-400/60 hover:text-emerald-200">
+                    <span id="draw-sound-label">Sound: On</span>
+                  </button>
+                  <button id="draw-reset-btn"
+                          type="button"
+                          onclick="resetFullCaptainsDraw()"
+                          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-500/40 bg-rose-950/35 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:border-rose-400 hover:bg-rose-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-45">
+                    <span>Reset Draw</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mobile-First Stage Navigator & Bulk Fold Controls -->
+              <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="draw-stage-rail-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5" role="toolbar" aria-label="Jump to draw stage">
+                  <button id="draw-stage-nav-captains"
+                          type="button"
+                          onclick="focusDrawStagePanel('captains')"
+                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/50 bg-amber-500/15 px-3 py-1.5 text-xs font-extrabold text-amber-200 transition hover:bg-amber-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+                    <span class="font-mono tabular-nums text-[11px] opacity-80">01</span>
+                    <span>Captains</span>
+                  </button>
+                  <button id="draw-stage-nav-deck"
+                          type="button"
+                          onclick="focusDrawStagePanel('deck')"
+                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+                    <span class="font-mono tabular-nums text-[11px] opacity-80">02</span>
+                    <span>Sealed Deck</span>
+                  </button>
+                  <button id="draw-stage-nav-groups"
+                          type="button"
+                          onclick="focusDrawStagePanel('groups')"
+                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/90 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-sky-400/60 hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+                    <span class="font-mono tabular-nums text-[11px] opacity-75">03</span>
+                    <span>Groups A–H</span>
+                  </button>
+                  <button id="draw-stage-nav-league"
+                          type="button"
+                          onclick="focusDrawStagePanel('league')"
+                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/90 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-violet-400/60 hover:text-violet-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
+                    <span class="font-mono tabular-nums text-[11px] opacity-75">04</span>
+                    <span>League (24)</span>
+                  </button>
+                  <button id="draw-stage-nav-knockouts"
+                          type="button"
+                          onclick="focusDrawStagePanel('knockouts')"
+                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/90 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-rose-400/60 hover:text-rose-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300">
+                    <span class="font-mono tabular-nums text-[11px] opacity-75">05</span>
+                    <span>Knockouts</span>
+                  </button>
+                </div>
+
+                <div class="flex shrink-0 items-center gap-1.5 self-end sm:self-auto">
+                  <button type="button"
+                          onclick="setAllDrawStagePanels(true)"
+                          class="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-slate-700/90 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-200">
+                    Expand All
+                  </button>
+                  <button type="button"
+                          onclick="setAllDrawStagePanels(false)"
+                          class="inline-flex min-h-[38px] items-center whitespace-nowrap rounded-lg border border-slate-700/90 bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-slate-300 transition hover:border-slate-500 hover:text-white">
+                    Collapse All
+                  </button>
+                </div>
+              </div>
+
+              <!-- ==================== COLLAPSIBLE STAGE STACK (01 – 05) ==================== -->
+              <div class="space-y-3.5 sm:space-y-4">
+
+                <!-- STAGE 01: SELECT CAPTAIN STEPPING UP TO DRAW -->
+                <section id="draw-stage-panel-captains"
+                         data-open="true"
+                         class="draw-stage-panel rounded-2xl border border-amber-400/35 bg-slate-950/75 shadow-lg">
+                  <div class="draw-stage-horizon bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400" aria-hidden="true"></div>
+                  <button id="draw-stage-btn-captains"
+                          type="button"
+                          onclick="toggleDrawStagePanel('captains')"
+                          aria-expanded="true"
+                          aria-controls="draw-stage-body-captains"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-amber-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                      <!-- Kinetic SVG Progress Dial -->
+                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                          <circle id="draw-stage-ring-captains" cx="22" cy="22" r="18" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
+                        </svg>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-amber-300">01</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">01. Select Captain Stepping Up to Draw</h4>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                          <span id="draw-stage-preview-captains" class="truncate font-semibold text-amber-200/90">No captain on stage yet</span>
+                          <span class="text-slate-600" aria-hidden="true">·</span>
+                          <span id="draw-remaining-count-text" class="font-mono font-semibold tabular-nums text-slate-300">24 teams awaiting draw</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/35 bg-amber-500/10 text-amber-200">
+                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div id="draw-stage-body-captains" class="draw-stage-collapse">
+                    <div class="draw-stage-collapse-inner">
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                        <p class="mb-3 text-xs text-slate-400">Tap any team captain below or click <strong class="text-amber-300">Pick Random Captain</strong> to invite them to the draw table.</p>
+                        <!-- On-Stage Spotlight -->
+                        <div id="draw-active-stage" class="mb-4 rounded-xl border border-slate-800 bg-slate-900/90 p-4"></div>
+                        <!-- Remaining Undrawn Teams Selector -->
+                        <div id="draw-remaining-teams" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- STAGE 02: 24 SHUFFLED SEALED CARDS -->
+                <section id="draw-stage-panel-deck"
+                         data-open="true"
+                         class="draw-stage-panel rounded-2xl border border-emerald-400/35 bg-slate-950/75 shadow-lg">
+                  <div class="draw-stage-horizon bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300" aria-hidden="true"></div>
+                  <button id="draw-stage-btn-deck"
+                          type="button"
+                          onclick="toggleDrawStagePanel('deck')"
+                          aria-expanded="true"
+                          aria-controls="draw-stage-body-deck"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-emerald-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                          <circle id="draw-stage-ring-deck" cx="22" cy="22" r="18" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
+                        </svg>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-emerald-300">02</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">02. Draw a Sealed Card (Shuffled A1 – H3)</h4>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                          <span id="draw-deck-status-text" class="font-mono font-semibold tabular-nums text-emerald-300">24 sealed cards ready</span>
+                          <span class="text-slate-600" aria-hidden="true">·</span>
+                          <span id="draw-stage-preview-deck" class="truncate text-slate-300">Tap any face-down card to flip</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/35 bg-emerald-500/10 text-emerald-200">
+                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div id="draw-stage-body-deck" class="draw-stage-collapse">
+                    <div class="draw-stage-collapse-inner">
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                        <p class="mb-3 text-xs text-slate-400">All 24 group positions are shuffled face-down. Once selected, the card flips open and populates the matching group automatically.</p>
+                        <!-- Live Reveal Announcement Bar -->
+                        <div id="draw-reveal-banner" class="hidden mb-4 rounded-xl border border-amber-400/50 bg-gradient-to-r from-amber-500/20 via-slate-900 to-emerald-500/20 px-4 py-3 text-center text-xs font-extrabold text-amber-100 sm:text-sm"></div>
+                        <!-- Stadium Felt Table -->
+                        <div class="rounded-xl border border-emerald-500/25 bg-gradient-to-b from-emerald-950/35 via-slate-950/90 to-slate-950 p-3 sm:p-4">
+                          <div id="draw-deck-grid" class="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 lg:grid-cols-8"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- STAGE 03: LIVE 8 GROUPS BOARD (A – H) -->
+                <section id="draw-stage-panel-groups"
+                         data-open="false"
+                         class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
+                  <div class="draw-stage-horizon bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400" aria-hidden="true"></div>
+                  <button id="draw-stage-btn-groups"
+                          type="button"
+                          onclick="toggleDrawStagePanel('groups')"
+                          aria-expanded="false"
+                          aria-controls="draw-stage-body-groups"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                          <circle id="draw-stage-ring-groups" cx="22" cy="22" r="18" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
+                        </svg>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-sky-300">03</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">03. Live League Groups (Group A – Group H)</h4>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                          <span id="draw-groups-summary-text" class="font-mono font-semibold tabular-nums text-sky-300">0 of 8 groups complete</span>
+                          <span class="text-slate-600" aria-hidden="true">·</span>
+                          <span id="draw-stage-preview-groups" class="truncate text-slate-300">8 groups × 3 teams</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-2.5">
+                      <!-- 8-Group Live Fill Micro-Meter (hidden on tiny screens, crisp on sm+) -->
+                      <div id="draw-groups-micro-meter" class="hidden items-center gap-1 sm:flex" aria-hidden="true"></div>
+                      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200">
+                        <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </button>
+
+                  <div id="draw-stage-body-groups" class="draw-stage-collapse">
+                    <div class="draw-stage-collapse-inner">
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                        <p class="mb-3 text-xs text-slate-400">Each group holds 3 teams (e.g., H1, H2, H3). Drawn teams appear in their exact slot instantly.</p>
+                        <div id="draw-groups-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- STAGE 04: AUTO-SCHEDULED LEAGUE MATCHES (24 FIXTURES) -->
+                <section id="draw-stage-panel-league"
+                         data-open="false"
+                         class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
+                  <div class="draw-stage-horizon bg-gradient-to-r from-violet-400 via-purple-300 to-sky-400" aria-hidden="true"></div>
+                  <button id="draw-stage-btn-league"
+                          type="button"
+                          onclick="toggleDrawStagePanel('league')"
+                          aria-expanded="false"
+                          aria-controls="draw-stage-body-league"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                          <circle id="draw-stage-ring-league" cx="22" cy="22" r="18" fill="none" stroke="#a78bfa" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
+                        </svg>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-violet-300">04</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">04. Auto-Scheduled League Matches (24 Fixtures)</h4>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                          <span id="draw-stage-preview-league" class="font-mono font-semibold tabular-nums text-violet-300">0 / 24 matches paired</span>
+                          <span class="text-slate-600" aria-hidden="true">·</span>
+                          <span class="truncate text-slate-300">3 round-robin games per group</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/35 bg-violet-500/10 text-violet-200">
+                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div id="draw-stage-body-league" class="draw-stage-collapse">
+                    <div class="draw-stage-collapse-inner">
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                        <div class="mb-3.5 flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
+                          <p class="text-xs text-slate-400">Every group automatically generates 3 league matches (1v2, 2v3, 3v1) as soon as captains draw their cards.</p>
+                          <button type="button"
+                                  onclick="copyCaptainsDrawSchedule()"
+                                  class="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-2 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500 hover:text-slate-950">
+                            <span>Copy Draw &amp; Schedule</span>
+                          </button>
+                        </div>
+
+                        <!-- League Group Filter Tabs -->
+                        <div id="draw-schedule-filters" class="draw-stage-rail-scroll mb-4 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap"></div>
+
+                        <!-- 24 League Stage Matches -->
+                        <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- STAGE 05: TENTATIVE KNOCKOUT PROGRESSION -->
+                <section id="draw-stage-panel-knockouts"
+                         data-open="false"
+                         class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
+                  <div class="draw-stage-horizon bg-gradient-to-r from-rose-400 via-amber-300 to-yellow-400" aria-hidden="true"></div>
+                  <button id="draw-stage-btn-knockouts"
+                          type="button"
+                          onclick="toggleDrawStagePanel('knockouts')"
+                          aria-expanded="false"
+                          aria-controls="draw-stage-body-knockouts"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                          <circle id="draw-stage-ring-knockouts" cx="22" cy="22" r="18" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
+                        </svg>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-rose-300">05</span>
+                      </div>
+                      <div class="min-w-0">
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">05. Knockout Stage Progression (Tentative)</h4>
+                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                          <span id="draw-stage-preview-knockouts" class="font-semibold text-rose-300">4 Quarter Finals · 2 Semi Finals · 1 Final</span>
+                          <span class="text-slate-600" aria-hidden="true">·</span>
+                          <span class="truncate text-slate-300">Finalized after league stage</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-400/35 bg-rose-500/10 text-rose-200">
+                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div id="draw-stage-body-knockouts" class="draw-stage-collapse">
+                    <div class="draw-stage-collapse-inner">
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                        <p class="mb-3 text-xs text-slate-400">Top team from each of the 8 groups advances to Quarter Finals. Exact knockout dates and pairings are tentative and will be confirmed after league matches.</p>
+                        <div id="draw-knockout-bracket" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2686,7 +3226,7 @@
       "Kuppanapalli",
       "Aravachenupalli",
       "Battujanganapalli",
-      "Menatampalli",
+      "Musalaiahgaripalli",
       "Balaganganapalli",
       "Gaddampalli",
       "Settivanatham"
@@ -2713,7 +3253,7 @@
       "9381733981",
       "9482102365",
       "8106923021",
-      "9972804839",
+      "",
       "8985660775",
       "8073209078",
       "9502926908"
@@ -2740,7 +3280,7 @@
       "Yashwanth",
       "Somashekar",
       "Venkatesh",
-      "Gangireddy",
+      "",
       "Guna",
       "Yogesh",
       "Charan"
@@ -2772,6 +3312,35 @@
     let activePaymentFilter = "all";
     let firestoreDocsBySlot = new Map();
     let hasInitialTeamsSnapshot = false;
+    let hasSyncedRenamedTeamSlot = false;
+    const DRAW_GROUPS = ["A", "B", "C", "D", "E", "F", "G", "H"];
+    const ALL_DRAW_CARD_CODES = DRAW_GROUPS.flatMap((g) => [`${g}1`, `${g}2`, `${g}3`]);
+    const DRAW_GROUP_THEMES = {
+      A: { border: "border-amber-400/50", bg: "from-amber-500/15 via-slate-900 to-slate-950", text: "text-amber-300", slotBg: "bg-amber-500/20 text-amber-200", divider: "border-amber-500/20" },
+      B: { border: "border-emerald-400/50", bg: "from-emerald-500/15 via-slate-900 to-slate-950", text: "text-emerald-300", slotBg: "bg-emerald-500/20 text-emerald-200", divider: "border-emerald-500/20" },
+      C: { border: "border-sky-400/50", bg: "from-sky-500/15 via-slate-900 to-slate-950", text: "text-sky-300", slotBg: "bg-sky-500/20 text-sky-200", divider: "border-sky-500/20" },
+      D: { border: "border-indigo-400/50", bg: "from-indigo-500/15 via-slate-900 to-slate-950", text: "text-indigo-300", slotBg: "bg-indigo-500/20 text-indigo-200", divider: "border-indigo-500/20" },
+      E: { border: "border-orange-400/50", bg: "from-orange-500/15 via-slate-900 to-slate-950", text: "text-orange-300", slotBg: "bg-orange-500/20 text-orange-200", divider: "border-orange-500/20" },
+      F: { border: "border-teal-400/50", bg: "from-teal-500/15 via-slate-900 to-slate-950", text: "text-teal-300", slotBg: "bg-teal-500/20 text-teal-200", divider: "border-teal-500/20" },
+      G: { border: "border-fuchsia-400/50", bg: "from-fuchsia-500/15 via-slate-900 to-slate-950", text: "text-fuchsia-300", slotBg: "bg-fuchsia-500/20 text-fuchsia-200", divider: "border-fuchsia-500/20" },
+      H: { border: "border-rose-400/50", bg: "from-rose-500/15 via-slate-900 to-slate-950", text: "text-rose-300", slotBg: "bg-rose-500/20 text-rose-200", divider: "border-rose-500/20" }
+    };
+    let isCaptainsDrawExpanded = false;
+    let drawDeckOrder = [];
+    let hasPersistedDrawDeck = false;
+    let captainsDrawByCode = new Map();
+    let selectedDrawTeamSlot = null;
+    let drawScheduleGroupFilter = "ALL";
+    let drawSoundEnabled = true;
+    let isSpinningCaptainRoulette = false;
+    let isSavingDrawAction = false;
+    let pendingDrawResetConfirm = false;
+    let pendingDrawResetTimer = null;
+    let lastHighlightedDrawCode = null;
+    let lastDrawRevealMessage = "";
+    let unsubscribeCaptainsDrawSlots = null;
+    let unsubscribeCaptainsDrawDeck = null;
+    let drawAudioCtx = null;
     let firestoreOrganisers = [];
     let organiserUiOrderIds = [];
     let hasInitialOrganisersShuffle = false;
@@ -2858,7 +3427,7 @@
 
     function formatCaptainMobile(rawMobile) {
       const value = String(rawMobile ?? "").trim();
-      if (!value || value.toUpperCase() === "N/A") return "N/A";
+      if (!value || value.toUpperCase() === "N/A") return "";
       const digits = value.replace(/\D/g, "");
       if (digits.length === 10) return `+91 ${digits}`;
       if (digits.length === 12 && digits.startsWith("91")) return `+91 ${digits.slice(2)}`;
@@ -2870,12 +3439,18 @@
         const slot = idx + 1;
         const slotId = `slot-${slot}`;
         const remote = firestoreDocsBySlot.get(slot);
+        const rawTeamName = remote?.teamName || defaultName;
+        const teamName = /^menatampalli$/i.test(String(rawTeamName).trim())
+          ? "Musalaiahgaripalli"
+          : rawTeamName;
+        const rawCaptainName = remote?.captainName ?? DEFAULT_CAPTAIN_NAMES[idx] ?? "";
+        const rawCaptainMobile = remote?.captainMobile ?? DEFAULT_CAPTAIN_MOBILES[idx] ?? "";
         return {
           slot,
           id: slotId,
-          teamName: remote?.teamName || defaultName,
-          captainName: remote?.captainName || DEFAULT_CAPTAIN_NAMES[idx] || "N/A",
-          captainMobile: formatCaptainMobile(remote?.captainMobile || DEFAULT_CAPTAIN_MOBILES[idx] || "N/A"),
+          teamName,
+          captainName: String(rawCaptainName).trim(),
+          captainMobile: formatCaptainMobile(rawCaptainMobile),
           registrationStatus: remote?.registrationStatus || "registered",
           paymentStatus: remote?.paymentStatus === "paid" ? "paid" : "pending",
           entryFee: 12000,
@@ -3061,7 +3636,7 @@
                  Contact No: <span class="select-text font-bold tabular-nums [word-spacing:0.18em] text-amber-300">${escapeHtml(team.captainMobile)}</span>
                </p>`
             : `<p class="mt-0.5 text-[9px] font-semibold leading-tight text-slate-400 sm:text-[11px]">
-                 Contact No: <span class="font-bold text-slate-400">N/A</span>
+                 Contact No: <span class="font-bold text-slate-400"></span>
                </p>`;
 
           const paymentAdminControlsHtml = isAdminUser
@@ -3138,7 +3713,7 @@
                 </div>
 
                 <p class="mt-1 truncate text-[9px] font-semibold text-slate-400 sm:text-[11px]" title="${escapeHtml(team.captainName)}">
-                  Captain Name: <span class="font-bold ${team.captainName && team.captainName !== "N/A" ? "text-slate-100" : "text-slate-400"}">${escapeHtml(team.captainName || "N/A")}</span>
+                  Captain Name: <span class="font-bold ${team.captainName && team.captainName !== "N/A" ? "text-slate-100" : "text-slate-400"}">${escapeHtml(team.captainName || "")}</span>
                 </p>
 
                 ${contactRowHtml}
@@ -3157,6 +3732,22 @@
       const addOrganiserBtn = document.getElementById("add-organiser-btn");
       if (addOrganiserBtn) {
         addOrganiserBtn.classList.toggle("hidden", !isAdminUser);
+      }
+
+      const drawWrapper = document.getElementById("captains-draw-admin-wrapper");
+      if (drawWrapper) {
+        drawWrapper.classList.toggle("hidden", !isAdminUser);
+        if (!isAdminUser) {
+          isCaptainsDrawExpanded = false;
+          const drawPanel = document.getElementById("captains-draw-panel");
+          const chevron = document.getElementById("captains-draw-chevron");
+          const label = document.getElementById("captains-draw-toggle-label");
+          const toggleBtn = document.getElementById("captains-draw-toggle-btn");
+          if (drawPanel) drawPanel.classList.add("hidden");
+          if (chevron) chevron.classList.remove("rotate-180");
+          if (label) label.textContent = "Open Draw Studio";
+          if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+        }
       }
 
       const menuContainer = document.getElementById("menu-admin-auth-controls");
@@ -3316,6 +3907,7 @@
             updateAdminAuthUI();
             renderTeams();
             renderOrganisers();
+            syncCaptainsDrawListeners(user);
           }
         },
         () => {
@@ -3380,6 +3972,29 @@
           seedBtn.disabled = false;
           seedBtn.textContent = originalLabel || "☁️ Sync 24 Teams to Firebase";
         }
+      }
+    }
+
+    async function syncRenamedTeamSlotToFirestore(user) {
+      if (hasSyncedRenamedTeamSlot || !isAdminUser || !user || !db) return;
+      hasSyncedRenamedTeamSlot = true;
+      const docPath = "cksTeams/slot-21";
+      try {
+        const ref = doc(db, "cksTeams", "slot-21");
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return;
+        const currentName = String(snap.data()?.teamName || "").trim();
+        if (/^menatampalli$/i.test(currentName)) {
+          await updateDoc(ref, {
+            teamName: "Musalaiahgaripalli",
+            updatedAt: serverTimestamp(),
+            updatedByUid: user.uid
+          });
+          showToast("Updated Slot #21 in Firebase to Musalaiahgaripalli.", "success");
+        }
+      } catch (error) {
+        hasSyncedRenamedTeamSlot = false;
+        handleFirestoreError(error, OperationType.UPDATE, docPath);
       }
     }
 
@@ -3472,8 +4087,8 @@
       const upiSelect = document.getElementById("admin-edit-upi-select");
 
       if (subtitleEl) subtitleEl.textContent = `Team #${num} • ${team.teamName}`;
-      if (captainEl) captainEl.textContent = team.captainName || "N/A";
-      if (contactEl) contactEl.textContent = team.captainMobile || "N/A";
+      if (captainEl) captainEl.textContent = team.captainName || "";
+      if (contactEl) contactEl.textContent = team.captainMobile || "";
       if (statusSelect) statusSelect.value = team.paymentStatus === "paid" ? "paid" : "pending";
       if (upiSelect) {
         upiSelect.value = team.paymentStatus === "paid" ? (team.upiMethod || "phonepe") : "";
@@ -3950,6 +4565,7 @@
         renderTeams();
         renderOrganisers();
         syncCoAdminLiveListener(result.user);
+        syncCaptainsDrawListeners(result.user);
 
         if (adminOk) {
           const slotToEdit = pendingPaymentEditSlot;
@@ -5400,14 +6016,14 @@
         ctx.fillText(String(team.teamName || "").toUpperCase(), iconX + iconSize + 18, midY);
 
         // Team Captain
-        const captainLabel = String(team.captainName || "N/A").toUpperCase();
-        ctx.fillStyle = captainLabel === "N/A" ? "#64748b" : "#94a3b8";
+        const captainLabel = String(team.captainName || "").toUpperCase();
+        ctx.fillStyle = "#94a3b8";
         ctx.font = "600 23px 'Plus Jakarta Sans', Arial, sans-serif";
         ctx.fillText(captainLabel, colX.captain, midY);
 
         // Mobile No
-        const mobileLabel = String(team.captainMobile || "N/A");
-        ctx.fillStyle = mobileLabel === "N/A" ? "#64748b" : "#f8fafc";
+        const mobileLabel = String(team.captainMobile || "");
+        ctx.fillStyle = "#f8fafc";
         ctx.font = "700 24px 'Plus Jakarta Sans', Arial, sans-serif";
         ctx.fillText(mobileLabel, colX.mobile, midY);
 
@@ -5626,6 +6242,1086 @@
       }
     }
 
+    // ==================== DIGITAL CAPTAINS DRAW ENGINE (ADMIN ONLY) ====================
+    function shuffleStringArray(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function ensureLocalDrawDeck() {
+      if (drawDeckOrder.length === 24) return;
+      drawDeckOrder = shuffleStringArray(ALL_DRAW_CARD_CODES);
+    }
+
+    function playDrawChime(kind = "flip") {
+      if (!drawSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!drawAudioCtx) drawAudioCtx = new AudioCtx();
+        if (drawAudioCtx.state === "suspended") {
+          drawAudioCtx.resume().catch(() => {});
+        }
+        const now = drawAudioCtx.currentTime;
+        const playTone = (freq, startOffset, duration, gainPeak = 0.08, type = "triangle") => {
+          const osc = drawAudioCtx.createOscillator();
+          const gain = drawAudioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(drawAudioCtx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (kind === "tick") {
+          playTone(540, 0, 0.045, 0.035, "sine");
+        } else if (kind === "lock") {
+          playTone(523.25, 0, 0.11, 0.07, "triangle");
+          playTone(659.25, 0.08, 0.16, 0.075, "triangle");
+        } else if (kind === "complete") {
+          playTone(523.25, 0, 0.14, 0.08, "triangle");
+          playTone(659.25, 0.1, 0.14, 0.08, "triangle");
+          playTone(783.99, 0.2, 0.16, 0.09, "triangle");
+          playTone(1046.5, 0.32, 0.34, 0.1, "triangle");
+        } else {
+          playTone(440, 0, 0.11, 0.07, "triangle");
+          playTone(659.25, 0.09, 0.22, 0.085, "triangle");
+        }
+      } catch {
+        // Ignore audio context autoplay restrictions
+      }
+    }
+
+    function detachCaptainsDrawListeners() {
+      if (typeof unsubscribeCaptainsDrawSlots === "function") {
+        unsubscribeCaptainsDrawSlots();
+        unsubscribeCaptainsDrawSlots = null;
+      }
+      if (typeof unsubscribeCaptainsDrawDeck === "function") {
+        unsubscribeCaptainsDrawDeck();
+        unsubscribeCaptainsDrawDeck = null;
+      }
+      captainsDrawByCode = new Map();
+      drawDeckOrder = [];
+      hasPersistedDrawDeck = false;
+      selectedDrawTeamSlot = null;
+      lastDrawRevealMessage = "";
+    }
+
+    function syncCaptainsDrawListeners(user) {
+      if (!isAdminUser || !user || !db) {
+        detachCaptainsDrawListeners();
+        return;
+      }
+      ensureLocalDrawDeck();
+      if (!unsubscribeCaptainsDrawDeck) {
+        unsubscribeCaptainsDrawDeck = onSnapshot(
+          doc(db, "captainsDrawDeck", "current"),
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (Array.isArray(data?.deckOrder) && data.deckOrder.length === 24) {
+                drawDeckOrder = [...data.deckOrder];
+                hasPersistedDrawDeck = true;
+              }
+            } else {
+              hasPersistedDrawDeck = false;
+              ensureLocalDrawDeck();
+            }
+            renderCaptainsDrawStudio();
+          },
+          (error) => {
+            if (error?.code !== "permission-denied") {
+              handleFirestoreError(error, OperationType.GET, "captainsDrawDeck/current");
+            }
+          }
+        );
+      }
+      if (!unsubscribeCaptainsDrawSlots) {
+        const slotsQuery = query(collection(db, "captainsDraw"), limit(24));
+        unsubscribeCaptainsDrawSlots = onSnapshot(
+          slotsQuery,
+          (snapshot) => {
+            const nextMap = new Map();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data?.cardCode && /^[A-H][1-3]$/.test(data.cardCode)) {
+                nextMap.set(data.cardCode, data);
+              }
+            });
+            captainsDrawByCode = nextMap;
+            if (selectedDrawTeamSlot !== null) {
+              const alreadyDrawn = Array.from(nextMap.values()).some((d) => d.teamSlot === selectedDrawTeamSlot);
+              if (alreadyDrawn) selectedDrawTeamSlot = null;
+            }
+            renderCaptainsDrawStudio();
+          },
+          (error) => {
+            if (error?.code !== "permission-denied") {
+              handleFirestoreError(error, OperationType.LIST, "captainsDraw");
+            }
+          }
+        );
+      }
+      renderCaptainsDrawStudio();
+    }
+
+    const DRAW_STAGE_KEYS = ["captains", "deck", "groups", "league", "knockouts"];
+    const DRAW_STAGE_ACTIVE_STYLES = {
+      captains: {
+        panelBorder: "border-amber-400/45",
+        navActive: "border-amber-400/60 bg-amber-500/20 text-amber-200 font-extrabold",
+        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-amber-400/50 hover:text-amber-200"
+      },
+      deck: {
+        panelBorder: "border-emerald-400/45",
+        navActive: "border-emerald-400/60 bg-emerald-500/20 text-emerald-200 font-extrabold",
+        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-emerald-400/50 hover:text-emerald-200"
+      },
+      groups: {
+        panelBorder: "border-sky-400/45",
+        navActive: "border-sky-400/60 bg-sky-500/20 text-sky-200 font-extrabold",
+        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-sky-400/50 hover:text-sky-200"
+      },
+      league: {
+        panelBorder: "border-violet-400/45",
+        navActive: "border-violet-400/60 bg-violet-500/20 text-violet-200 font-extrabold",
+        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-violet-400/50 hover:text-violet-200"
+      },
+      knockouts: {
+        panelBorder: "border-rose-400/45",
+        navActive: "border-rose-400/60 bg-rose-500/20 text-rose-200 font-extrabold",
+        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-rose-400/50 hover:text-rose-200"
+      }
+    };
+    let hasInitializedDrawStageDefaults = false;
+    const drawStageOpenState = {
+      captains: true,
+      deck: true,
+      groups: false,
+      league: false,
+      knockouts: false
+    };
+
+    function syncDrawStagePanelsUI() {
+      DRAW_STAGE_KEYS.forEach((key) => {
+        const isOpen = Boolean(drawStageOpenState[key]);
+        const panelEl = document.getElementById(`draw-stage-panel-${key}`);
+        const btnEl = document.getElementById(`draw-stage-btn-${key}`);
+        const navEl = document.getElementById(`draw-stage-nav-${key}`);
+        const styleCfg = DRAW_STAGE_ACTIVE_STYLES[key];
+
+        if (panelEl) {
+          panelEl.setAttribute("data-open", String(isOpen));
+          panelEl.classList.remove("border-slate-800", styleCfg.panelBorder);
+          panelEl.classList.add(isOpen ? styleCfg.panelBorder : "border-slate-800");
+        }
+        if (btnEl) {
+          btnEl.setAttribute("aria-expanded", String(isOpen));
+        }
+        if (navEl) {
+          navEl.className = `inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs transition focus-visible:outline focus-visible:outline-2 ${
+            isOpen ? styleCfg.navActive : styleCfg.navIdle
+          }`;
+        }
+      });
+    }
+
+    function updateDrawStageRing(stageKey, ratio) {
+      const ringEl = document.getElementById(`draw-stage-ring-${stageKey}`);
+      if (!ringEl) return;
+      const clamped = Math.max(0, Math.min(1, Number(ratio) || 0));
+      const circumference = 113.1;
+      ringEl.setAttribute("stroke-dashoffset", String((circumference * (1 - clamped)).toFixed(1)));
+    }
+
+    function toggleDrawStagePanel(stageKey) {
+      if (!DRAW_STAGE_KEYS.includes(stageKey)) return;
+      drawStageOpenState[stageKey] = !drawStageOpenState[stageKey];
+      playDrawChime("tick");
+      syncDrawStagePanelsUI();
+    }
+
+    function focusDrawStagePanel(stageKey) {
+      if (!DRAW_STAGE_KEYS.includes(stageKey)) return;
+      const wasOpen = drawStageOpenState[stageKey];
+      drawStageOpenState[stageKey] = true;
+      if (!wasOpen) playDrawChime("tick");
+      syncDrawStagePanelsUI();
+      const panelEl = document.getElementById(`draw-stage-panel-${stageKey}`);
+      if (panelEl) {
+        panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function setAllDrawStagePanels(isOpen) {
+      DRAW_STAGE_KEYS.forEach((key) => {
+        drawStageOpenState[key] = Boolean(isOpen);
+      });
+      playDrawChime("tick");
+      syncDrawStagePanelsUI();
+    }
+
+    function toggleCaptainsDrawPanel() {
+      if (!isAdminUser) {
+        openAdminPrompt("Digital Captains Draw is available only for Tournament Admins.");
+        return;
+      }
+      isCaptainsDrawExpanded = !isCaptainsDrawExpanded;
+      const panel = document.getElementById("captains-draw-panel");
+      const chevron = document.getElementById("captains-draw-chevron");
+      const label = document.getElementById("captains-draw-toggle-label");
+      const btn = document.getElementById("captains-draw-toggle-btn");
+      if (panel) panel.classList.toggle("hidden", !isCaptainsDrawExpanded);
+      if (chevron) chevron.classList.toggle("rotate-180", isCaptainsDrawExpanded);
+      if (label) label.textContent = isCaptainsDrawExpanded ? "Collapse Studio" : "Open Draw Studio";
+      if (btn) btn.setAttribute("aria-expanded", String(isCaptainsDrawExpanded));
+      if (isCaptainsDrawExpanded) {
+        if (!hasInitializedDrawStageDefaults) {
+          hasInitializedDrawStageDefaults = true;
+          const isDesktop = window.innerWidth >= 768;
+          drawStageOpenState.captains = true;
+          drawStageOpenState.deck = true;
+          drawStageOpenState.groups = isDesktop;
+          drawStageOpenState.league = false;
+          drawStageOpenState.knockouts = false;
+        }
+        ensureLocalDrawDeck();
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    function toggleDrawSound() {
+      drawSoundEnabled = !drawSoundEnabled;
+      const lbl = document.getElementById("draw-sound-label");
+      if (lbl) lbl.textContent = drawSoundEnabled ? "Sound: On" : "Sound: Off";
+      if (drawSoundEnabled) playDrawChime("tick");
+    }
+
+    function selectCaptainForDraw(teamSlot) {
+      if (!isAdminUser || isSpinningCaptainRoulette || isSavingDrawAction) return;
+      const alreadyDrawn = Array.from(captainsDrawByCode.values()).some((d) => d.teamSlot === teamSlot);
+      if (alreadyDrawn) return;
+      selectedDrawTeamSlot = teamSlot;
+      if (!drawStageOpenState.deck) {
+        drawStageOpenState.deck = true;
+      }
+      playDrawChime("lock");
+      renderCaptainsDrawStudio();
+    }
+
+    function clearSelectedCaptainForDraw() {
+      if (isSpinningCaptainRoulette || isSavingDrawAction) return;
+      selectedDrawTeamSlot = null;
+      renderCaptainsDrawStudio();
+    }
+
+    function getUndrawnTeams() {
+      const allTeams = buildMergedTeams();
+      const drawnSlots = new Set(Array.from(captainsDrawByCode.values()).map((d) => d.teamSlot));
+      return allTeams.filter((team) => !drawnSlots.has(team.slot));
+    }
+
+    function pickRandomCaptainForDraw() {
+      if (!isAdminUser || isSpinningCaptainRoulette || isSavingDrawAction) return;
+      const remaining = getUndrawnTeams();
+      if (remaining.length === 0) {
+        showToast("All 24 captains have already drawn their group cards!", "success");
+        return;
+      }
+      if (!drawStageOpenState.captains) {
+        drawStageOpenState.captains = true;
+        syncDrawStagePanelsUI();
+      }
+      if (remaining.length === 1) {
+        selectedDrawTeamSlot = remaining[0].slot;
+        drawStageOpenState.deck = true;
+        playDrawChime("lock");
+        renderCaptainsDrawStudio();
+        return;
+      }
+
+      isSpinningCaptainRoulette = true;
+      const btn = document.getElementById("draw-random-captain-btn");
+      if (btn) btn.disabled = true;
+
+      const totalSteps = Math.min(14, Math.max(8, remaining.length));
+      let step = 0;
+      const finalWinner = remaining[Math.floor(Math.random() * remaining.length)];
+
+      const runStep = () => {
+        step += 1;
+        if (step < totalSteps) {
+          const candidate = remaining[Math.floor(Math.random() * remaining.length)];
+          selectedDrawTeamSlot = candidate.slot;
+          playDrawChime("tick");
+          renderCaptainsDrawStudio();
+          setTimeout(runStep, 55 + step * 12);
+        } else {
+          selectedDrawTeamSlot = finalWinner.slot;
+          isSpinningCaptainRoulette = false;
+          if (btn) btn.disabled = false;
+          drawStageOpenState.deck = true;
+          playDrawChime("lock");
+          renderCaptainsDrawStudio();
+          showToast(
+            finalWinner.captainName
+              ? `${finalWinner.teamName} (${finalWinner.captainName}) is up to draw a card!`
+              : `${finalWinner.teamName} is up to draw a card!`,
+            "info"
+          );
+        }
+      };
+      runStep();
+    }
+
+    async function drawSealedCard(deckIndex) {
+      if (!isAdminUser || !auth?.currentUser || isSpinningCaptainRoulette || isSavingDrawAction) return;
+      ensureLocalDrawDeck();
+      const cardCode = drawDeckOrder[deckIndex];
+      if (!cardCode || captainsDrawByCode.has(cardCode)) return;
+
+      if (selectedDrawTeamSlot === null) {
+        showToast("Select a team captain or click Pick Random Captain first.", "info");
+        focusDrawStagePanel("captains");
+        return;
+      }
+
+      const allTeams = buildMergedTeams();
+      const team = allTeams.find((t) => t.slot === selectedDrawTeamSlot);
+      if (!team) {
+        selectedDrawTeamSlot = null;
+        renderCaptainsDrawStudio();
+        return;
+      }
+
+      const group = cardCode.charAt(0);
+      const position = Number(cardCode.charAt(1));
+      const nextDrawOrder = Math.min(captainsDrawByCode.size + 1, 24);
+      const isFinalDraw = nextDrawOrder === 24;
+      const safeTeamName = String(team.teamName || `Team ${team.slot}`).trim().slice(0, 60);
+      const safeCaptainName = String(team.captainName || "").trim().slice(0, 60);
+
+      isSavingDrawAction = true;
+      const slotPayload = {
+        cardCode,
+        group,
+        position,
+        deckIndex,
+        teamSlot: team.slot,
+        teamName: safeTeamName,
+        captainName: safeCaptainName,
+        drawOrder: nextDrawOrder,
+        drawnAt: serverTimestamp(),
+        drawnByUid: auth.currentUser.uid
+      };
+
+      try {
+        const batch = writeBatch(db);
+        if (!hasPersistedDrawDeck || isFinalDraw) {
+          batch.set(doc(db, "captainsDrawDeck", "current"), {
+            deckOrder: [...drawDeckOrder],
+            status: isFinalDraw ? "completed" : "open",
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        }
+        batch.set(doc(db, "captainsDraw", cardCode), slotPayload);
+        await batch.commit();
+
+        hasPersistedDrawDeck = true;
+        captainsDrawByCode.set(cardCode, { ...slotPayload });
+        lastHighlightedDrawCode = cardCode;
+        lastDrawRevealMessage = safeCaptainName
+          ? `${safeTeamName} (Captain: ${safeCaptainName}) drew ${cardCode} → Placed in Group ${group}, Slot ${cardCode}!`
+          : `${safeTeamName} drew ${cardCode} → Placed in Group ${group}, Slot ${cardCode}!`;
+        selectedDrawTeamSlot = null;
+
+        const groupCount = DRAW_GROUPS.includes(group)
+          ? [`${group}1`, `${group}2`, `${group}3`].filter((code) => captainsDrawByCode.has(code)).length
+          : 0;
+        if (isFinalDraw) {
+          drawStageOpenState.groups = true;
+          drawStageOpenState.league = true;
+        }
+        playDrawChime(isFinalDraw || groupCount === 3 ? "complete" : "flip");
+        showToast(`${safeTeamName} → Group ${group} (${cardCode})`, "success");
+        renderCaptainsDrawStudio();
+
+        setTimeout(() => {
+          if (lastHighlightedDrawCode === cardCode) {
+            lastHighlightedDrawCode = null;
+          }
+        }, 1600);
+      } catch (error) {
+        showToast("Could not save drawn card. Please verify Admin login.", "error");
+        handleFirestoreError(error, OperationType.WRITE, `captainsDraw/${cardCode}`);
+      } finally {
+        isSavingDrawAction = false;
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    async function reshuffleClosedDrawCards() {
+      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette) return;
+      ensureLocalDrawDeck();
+
+      const openIndices = [];
+      const openCodes = [];
+      drawDeckOrder.forEach((code, idx) => {
+        if (!captainsDrawByCode.has(code)) {
+          openIndices.push(idx);
+          openCodes.push(code);
+        }
+      });
+
+      if (openCodes.length < 2) {
+        showToast("Fewer than 2 sealed cards remain to reshuffle.", "info");
+        return;
+      }
+
+      const shuffledOpen = shuffleStringArray(openCodes);
+      const nextDeck = [...drawDeckOrder];
+      openIndices.forEach((deckIdx, i) => {
+        nextDeck[deckIdx] = shuffledOpen[i];
+      });
+
+      isSavingDrawAction = true;
+      try {
+        await setDoc(doc(db, "captainsDrawDeck", "current"), {
+          deckOrder: nextDeck,
+          status: captainsDrawByCode.size >= 24 ? "completed" : "open",
+          updatedAt: serverTimestamp(),
+          updatedByUid: auth.currentUser.uid
+        });
+        drawDeckOrder = nextDeck;
+        hasPersistedDrawDeck = true;
+        playDrawChime("tick");
+        showToast(`Reshuffled ${openCodes.length} remaining sealed cards!`, "success");
+      } catch (error) {
+        showToast("Could not reshuffle sealed cards.", "error");
+        handleFirestoreError(error, OperationType.WRITE, "captainsDrawDeck/current");
+      } finally {
+        isSavingDrawAction = false;
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    async function undoLastCaptainDraw() {
+      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette) return;
+      const drawnEntries = Array.from(captainsDrawByCode.values());
+      if (drawnEntries.length === 0) {
+        showToast("No drawn cards to undo.", "info");
+        return;
+      }
+      drawnEntries.sort((a, b) => (b.drawOrder || 0) - (a.drawOrder || 0));
+      const latest = drawnEntries[0];
+
+      isSavingDrawAction = true;
+      try {
+        const batch = writeBatch(db);
+        batch.delete(doc(db, "captainsDraw", latest.cardCode));
+        if (hasPersistedDrawDeck) {
+          batch.set(doc(db, "captainsDrawDeck", "current"), {
+            deckOrder: [...drawDeckOrder],
+            status: "open",
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        }
+        await batch.commit();
+        captainsDrawByCode.delete(latest.cardCode);
+        selectedDrawTeamSlot = latest.teamSlot;
+        lastDrawRevealMessage = `Re-sealed card ${latest.cardCode}. ${latest.teamName} is back on stage to draw again.`;
+        showToast(`Undid ${latest.teamName} (${latest.cardCode}).`, "info");
+      } catch (error) {
+        showToast("Could not undo last draw.", "error");
+        handleFirestoreError(error, OperationType.DELETE, `captainsDraw/${latest.cardCode}`);
+      } finally {
+        isSavingDrawAction = false;
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    async function resetFullCaptainsDraw() {
+      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette) return;
+      const resetBtn = document.getElementById("draw-reset-btn");
+
+      if (!pendingDrawResetConfirm) {
+        pendingDrawResetConfirm = true;
+        if (resetBtn) resetBtn.textContent = "Confirm Reset?";
+        clearTimeout(pendingDrawResetTimer);
+        pendingDrawResetTimer = setTimeout(() => {
+          pendingDrawResetConfirm = false;
+          if (resetBtn) resetBtn.textContent = "Reset Draw";
+        }, 4500);
+        return;
+      }
+
+      pendingDrawResetConfirm = false;
+      clearTimeout(pendingDrawResetTimer);
+      isSavingDrawAction = true;
+      if (resetBtn) {
+        resetBtn.disabled = true;
+        resetBtn.textContent = "Resetting...";
+      }
+
+      const freshDeck = shuffleStringArray(ALL_DRAW_CARD_CODES);
+      try {
+        const batch = writeBatch(db);
+        captainsDrawByCode.forEach((_, cardCode) => {
+          batch.delete(doc(db, "captainsDraw", cardCode));
+        });
+        batch.set(doc(db, "captainsDrawDeck", "current"), {
+          deckOrder: freshDeck,
+          status: "open",
+          updatedAt: serverTimestamp(),
+          updatedByUid: auth.currentUser.uid
+        });
+        await batch.commit();
+
+        captainsDrawByCode = new Map();
+        drawDeckOrder = freshDeck;
+        hasPersistedDrawDeck = true;
+        selectedDrawTeamSlot = null;
+        lastHighlightedDrawCode = null;
+        lastDrawRevealMessage = "";
+        showToast("Draw reset! Fresh shuffled 24-card deck is ready.", "success");
+      } catch (error) {
+        showToast("Could not reset draw. Please try again.", "error");
+        handleFirestoreError(error, OperationType.WRITE, "captainsDraw");
+      } finally {
+        isSavingDrawAction = false;
+        if (resetBtn) {
+          resetBtn.disabled = false;
+          resetBtn.textContent = "Reset Draw";
+        }
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    function setDrawScheduleGroupFilter(groupKey) {
+      drawScheduleGroupFilter = groupKey;
+      renderCaptainsDrawStudio();
+    }
+
+    function buildLeagueMatchesFromDraw() {
+      const rounds = [
+        { round: 1, label: "Round 1", pairs: [1, 2] },
+        { round: 2, label: "Round 2", pairs: [2, 3] },
+        { round: 3, label: "Round 3", pairs: [3, 1] }
+      ];
+      const matches = [];
+      let matchNo = 1;
+      for (const r of rounds) {
+        for (const group of DRAW_GROUPS) {
+          const codeA = `${group}${r.pairs[0]}`;
+          const codeB = `${group}${r.pairs[1]}`;
+          const slotA = captainsDrawByCode.get(codeA) || null;
+          const slotB = captainsDrawByCode.get(codeB) || null;
+          matches.push({
+            matchNo,
+            round: r.round,
+            roundLabel: r.label,
+            group,
+            codeA,
+            codeB,
+            teamA: slotA?.teamName || null,
+            teamB: slotB?.teamName || null,
+            ready: Boolean(slotA && slotB)
+          });
+          matchNo += 1;
+        }
+      }
+      return matches;
+    }
+
+    async function copyCaptainsDrawSchedule() {
+      const matches = buildLeagueMatchesFromDraw();
+      const lines = [
+        "CKS CRICKET FEVER 2027 — OFFICIAL CAPTAINS DRAW & LEAGUE SCHEDULE",
+        "================================================================",
+        ""
+      ];
+      for (const group of DRAW_GROUPS) {
+        lines.push(`GROUP ${group}`);
+        for (let pos = 1; pos <= 3; pos++) {
+          const code = `${group}${pos}`;
+          const slot = captainsDrawByCode.get(code);
+          lines.push(`  ${code}: ${slot ? (slot.captainName ? `${slot.teamName} (Capt: ${slot.captainName})` : slot.teamName) : "TBD"}`);
+        }
+        lines.push("");
+      }
+      lines.push("LEAGUE STAGE FIXTURES (24 MATCHES)");
+      lines.push("----------------------------------");
+      for (const m of matches) {
+        const num = String(m.matchNo).padStart(2, "0");
+        const nameA = m.teamA ? `${m.teamA} (${m.codeA})` : m.codeA;
+        const nameB = m.teamB ? `${m.teamB} (${m.codeB})` : m.codeB;
+        lines.push(`Match ${num} [Group ${m.group} · ${m.roundLabel}]: ${nameA} vs ${nameB}`);
+      }
+      lines.push("");
+      lines.push("KNOCKOUT STAGE (TENTATIVE)");
+      lines.push("--------------------------");
+      lines.push("QF 1: Winner Group A vs Winner Group B");
+      lines.push("QF 2: Winner Group C vs Winner Group D");
+      lines.push("QF 3: Winner Group E vs Winner Group F");
+      lines.push("QF 4: Winner Group G vs Winner Group H");
+      lines.push("SF 1: Winner QF 1 vs Winner QF 2");
+      lines.push("SF 2: Winner QF 3 vs Winner QF 4");
+      lines.push("GRAND FINALE (16 Jan 2027): Winner SF 1 vs Winner SF 2");
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        showToast("Copied Groups A–H & full schedule to clipboard!", "success");
+      } catch {
+        showToast("Could not copy automatically. Try again on a secure page.", "error");
+      }
+    }
+
+    function renderCaptainsDrawStudio() {
+      const wrapper = document.getElementById("captains-draw-admin-wrapper");
+      if (!wrapper || !isAdminUser) return;
+
+      ensureLocalDrawDeck();
+      const drawnCount = captainsDrawByCode.size;
+      const remainingTeams = getUndrawnTeams();
+      const completedGroupsCount = DRAW_GROUPS.filter((g) =>
+        captainsDrawByCode.has(`${g}1`) && captainsDrawByCode.has(`${g}2`) && captainsDrawByCode.has(`${g}3`)
+      ).length;
+
+      // Header progress
+      const headerProg = document.getElementById("draw-header-progress");
+      const headerSub = document.getElementById("draw-header-substatus");
+      if (headerProg) headerProg.textContent = `${drawnCount} / 24 Drawn`;
+      if (headerSub) {
+        headerSub.textContent = drawnCount === 24
+          ? "All 8 Groups & 24 League Fixtures Ready"
+          : `${completedGroupsCount} / 8 Groups Filled · ${24 - drawnCount} Remaining`;
+      }
+
+      if (!isCaptainsDrawExpanded) return;
+
+      // Toolbar stats & button disabled states
+      const statsEl = document.getElementById("draw-toolbar-stats");
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <span>Drawn: <strong class="text-amber-300">${drawnCount} / 24</strong></span>
+          <span class="text-slate-600" aria-hidden="true">·</span>
+          <span>Remaining: <strong class="text-white">${remainingTeams.length}</strong></span>
+          <span class="text-slate-600" aria-hidden="true">·</span>
+          <span>Groups Complete: <strong class="text-emerald-300">${completedGroupsCount} / 8</strong></span>
+        `;
+      }
+
+      const randBtn = document.getElementById("draw-random-captain-btn");
+      const reshuffleBtn = document.getElementById("draw-reshuffle-btn");
+      const undoBtn = document.getElementById("draw-undo-btn");
+      const resetBtn = document.getElementById("draw-reset-btn");
+      if (randBtn) randBtn.disabled = remainingTeams.length === 0 || isSpinningCaptainRoulette || isSavingDrawAction;
+      if (reshuffleBtn) reshuffleBtn.disabled = (24 - drawnCount) < 2 || isSavingDrawAction;
+      if (undoBtn) undoBtn.disabled = drawnCount === 0 || isSavingDrawAction;
+      if (resetBtn && !pendingDrawResetConfirm) resetBtn.disabled = isSavingDrawAction;
+
+      // Step 1: Active Captain Stage & Remaining Captains
+      const remainingCountEl = document.getElementById("draw-remaining-count-text");
+      if (remainingCountEl) {
+        remainingCountEl.textContent = remainingTeams.length === 0
+          ? "All 24 teams assigned"
+          : `${remainingTeams.length} team${remainingTeams.length === 1 ? "" : "s"} awaiting draw`;
+      }
+
+      const stageEl = document.getElementById("draw-active-stage");
+      const allTeams = buildMergedTeams();
+      const activeTeam = selectedDrawTeamSlot !== null
+        ? allTeams.find((t) => t.slot === selectedDrawTeamSlot)
+        : null;
+      const allLeagueMatches = buildLeagueMatchesFromDraw();
+      const readyMatchesCount = allLeagueMatches.filter((m) => m.ready).length;
+      const latestDrawnEntry = Array.from(captainsDrawByCode.values())
+        .sort((a, b) => (b.drawOrder || 0) - (a.drawOrder || 0))[0] || null;
+
+      // Sync collapsible stage panels, live SVG progress dials & collapsed previews
+      syncDrawStagePanelsUI();
+      updateDrawStageRing("captains", drawnCount / 24);
+      updateDrawStageRing("deck", drawnCount / 24);
+      updateDrawStageRing("groups", completedGroupsCount / 8);
+      updateDrawStageRing("league", readyMatchesCount / 24);
+      updateDrawStageRing("knockouts", completedGroupsCount / 8);
+
+      const previewCaptains = document.getElementById("draw-stage-preview-captains");
+      if (previewCaptains) {
+        previewCaptains.textContent = drawnCount === 24
+          ? "Ceremony complete"
+          : activeTeam
+            ? (activeTeam.captainName ? `On Stage: ${activeTeam.teamName} (${activeTeam.captainName})` : `On Stage: ${activeTeam.teamName}`)
+            : `Next up: Draw #${drawnCount + 1} of 24`;
+      }
+      const previewDeck = document.getElementById("draw-stage-preview-deck");
+      if (previewDeck) {
+        previewDeck.textContent = latestDrawnEntry
+          ? `Last: ${latestDrawnEntry.cardCode} → ${latestDrawnEntry.teamName}`
+          : "Tap any face-down card to flip";
+      }
+      const previewGroups = document.getElementById("draw-stage-preview-groups");
+      if (previewGroups) {
+        previewGroups.textContent = latestDrawnEntry
+          ? `Latest: Group ${latestDrawnEntry.group} (${latestDrawnEntry.cardCode}) · ${latestDrawnEntry.teamName}`
+          : "8 groups × 3 teams";
+      }
+      const groupsMicroMeter = document.getElementById("draw-groups-micro-meter");
+      if (groupsMicroMeter) {
+        groupsMicroMeter.innerHTML = DRAW_GROUPS.map((g) => {
+          const count = [1, 2, 3].filter((pos) => captainsDrawByCode.has(`${g}${pos}`)).length;
+          const barClass = count === 3
+            ? "border-emerald-400/70 bg-emerald-500/30 text-emerald-200"
+            : count > 0
+              ? "border-sky-400/60 bg-sky-500/20 text-sky-200"
+              : "border-slate-800 bg-slate-900/90 text-slate-500";
+          return `<span class="inline-flex h-6 w-5 items-center justify-center rounded border font-mono text-[10px] font-extrabold ${barClass}" title="Group ${g}: ${count}/3">${g}</span>`;
+        }).join("");
+      }
+      const previewLeague = document.getElementById("draw-stage-preview-league");
+      if (previewLeague) {
+        previewLeague.textContent = `${readyMatchesCount} / 24 matches paired`;
+      }
+      const previewKnockouts = document.getElementById("draw-stage-preview-knockouts");
+      if (previewKnockouts) {
+        previewKnockouts.textContent = completedGroupsCount === 8
+          ? "All 8 groups seeded · Knockouts tentative"
+          : "4 Quarter Finals · 2 Semi Finals · 1 Final";
+      }
+
+      if (stageEl) {
+        if (drawnCount === 24) {
+          stageEl.className = "mb-4 rounded-xl border border-emerald-400/50 bg-gradient-to-r from-emerald-950/70 via-slate-900 to-amber-950/40 p-4";
+          stageEl.innerHTML = `
+            <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Draw Ceremony Complete</p>
+                <p class="mt-0.5 text-base font-extrabold text-white">All 24 Teams Populated into Groups A–H &amp; 24 League Fixtures Scheduled</p>
+              </div>
+              <button type="button"
+                      onclick="copyCaptainsDrawSchedule()"
+                      class="gold-gradient shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-extrabold text-slate-950">
+                Copy Full Draw &amp; Schedule
+              </button>
+            </div>
+          `;
+        } else if (activeTeam) {
+          const num = String(activeTeam.slot).padStart(2, "0");
+          stageEl.className = "mb-4 rounded-xl border border-amber-400/70 bg-gradient-to-r from-amber-500/20 via-slate-900 to-emerald-500/15 p-4 shadow-lg shadow-amber-500/10";
+          stageEl.innerHTML = `
+            <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-xs font-semibold text-amber-300">On Stage Now · Slot #${num}</p>
+                <p class="mt-0.5 text-lg font-extrabold text-white sm:text-xl">
+                  ${escapeHtml(activeTeam.teamName)}
+                  ${activeTeam.captainName ? `<span class="ml-2 text-xs font-semibold text-emerald-300">Captain: ${escapeHtml(activeTeam.captainName)}</span>` : ""}
+                </p>
+                <p class="mt-1 text-xs text-slate-300">Tap any sealed card below to flip and assign their group slot.</p>
+              </div>
+              <button type="button"
+                      onclick="clearSelectedCaptainForDraw()"
+                      class="shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-300 hover:border-amber-400/60 hover:text-white">
+                Change Captain
+              </button>
+            </div>
+          `;
+        } else {
+          stageEl.className = "mb-4 rounded-xl border border-dashed border-slate-700 bg-slate-950/75 p-4";
+          stageEl.innerHTML = `
+            <div class="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-sm font-bold text-slate-200">No captain selected on stage yet</p>
+                <p class="text-xs text-slate-400">Select any captain from the roster below, or click <strong class="text-amber-300">Pick Random Captain</strong> to call the next team forward.</p>
+              </div>
+              <span class="font-mono text-xs font-bold tabular-nums text-amber-300">Draw #${drawnCount + 1} of 24</span>
+            </div>
+          `;
+        }
+      }
+
+      const remainingGrid = document.getElementById("draw-remaining-teams");
+      if (remainingGrid) {
+        if (remainingTeams.length === 0) {
+          remainingGrid.innerHTML = "";
+        } else {
+          remainingGrid.innerHTML = remainingTeams
+            .map((team) => {
+              const isSelected = team.slot === selectedDrawTeamSlot;
+              const num = String(team.slot).padStart(2, "0");
+              return `
+                <button type="button"
+                        onclick="selectCaptainForDraw(${team.slot})"
+                        class="flex flex-col items-start rounded-xl border px-3 py-2 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 ${
+                          isSelected
+                            ? "border-amber-400 bg-amber-500/20 shadow-md shadow-amber-500/15"
+                            : "border-slate-800 bg-slate-950/80 hover:border-amber-400/50 hover:bg-slate-900"
+                        }">
+                  <span class="font-mono text-[10px] font-bold tabular-nums ${isSelected ? "text-amber-300" : "text-slate-500"}">#${num}</span>
+                  <span class="mt-0.5 w-full truncate text-xs font-extrabold text-white" title="${escapeHtml(team.teamName)}">${escapeHtml(team.teamName)}</span>
+                  <span class="w-full truncate text-[10px] text-slate-400" title="${escapeHtml(team.captainName)}">${escapeHtml(team.captainName)}</span>
+                </button>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // Step 2: Reveal Banner & 24 Shuffled Closed Cards Table
+      const revealBanner = document.getElementById("draw-reveal-banner");
+      if (revealBanner) {
+        if (lastDrawRevealMessage) {
+          revealBanner.textContent = lastDrawRevealMessage;
+          revealBanner.classList.remove("hidden");
+        } else {
+          revealBanner.classList.add("hidden");
+        }
+      }
+
+      const deckStatusEl = document.getElementById("draw-deck-status-text");
+      if (deckStatusEl) {
+        const sealedLeft = 24 - drawnCount;
+        deckStatusEl.textContent = sealedLeft === 0
+          ? "All 24 cards opened"
+          : `${sealedLeft} sealed card${sealedLeft === 1 ? "" : "s"} remaining`;
+      }
+
+      const deckGrid = document.getElementById("draw-deck-grid");
+      if (deckGrid) {
+        deckGrid.classList.toggle("draw-deck-ready", Boolean(activeTeam) && !isSavingDrawAction);
+        deckGrid.innerHTML = drawDeckOrder
+          .map((code, idx) => {
+            const drawn = captainsDrawByCode.get(code);
+            const isFlipped = Boolean(drawn);
+            const groupLetter = code.charAt(0);
+            const theme = DRAW_GROUP_THEMES[groupLetter] || DRAW_GROUP_THEMES.A;
+            const cardNum = String(idx + 1).padStart(2, "0");
+            const canClick = !isFlipped && !isSavingDrawAction;
+
+            return `
+              <button type="button"
+                      ${canClick ? `onclick="drawSealedCard(${idx})"` : "disabled"}
+                      aria-label="${isFlipped ? `Card ${cardNum}: ${code} drawn by ${escapeHtml(drawn.teamName)}` : `Sealed Card ${cardNum}`}"
+                      class="draw-card-scene ${isFlipped ? "is-flipped" : ""} h-24 w-full text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:h-28 ${canClick ? "cursor-pointer" : "cursor-default"}">
+                <div class="draw-card-inner">
+                  <!-- Face-Down Sealed Back -->
+                  <div class="draw-card-face draw-card-closed draw-card-back-pattern flex flex-col items-center justify-between rounded-xl border border-amber-500/35 p-2 shadow-md transition-transform duration-200">
+                    <span class="font-mono text-[10px] font-bold tabular-nums text-amber-300/80">#${cardNum}</span>
+                    <div class="flex h-8 w-8 items-center justify-center rounded-full border border-amber-400/45 bg-slate-950/75">
+                      <span class="font-display text-sm tracking-wider text-amber-300">CKS</span>
+                    </div>
+                    <span class="text-[9px] font-bold uppercase tracking-wider ${activeTeam ? "text-amber-300" : "text-slate-400"}">
+                      ${activeTeam ? "Tap Draw" : "Sealed"}
+                    </span>
+                  </div>
+
+                  <!-- Face-Up Revealed Front -->
+                  <div class="draw-card-face draw-card-front flex flex-col items-center justify-between rounded-xl border ${theme.border} bg-gradient-to-b ${theme.bg} p-2 shadow-lg">
+                    <div class="flex w-full items-center justify-between text-[9px] font-mono tabular-nums text-slate-400">
+                      <span>#${cardNum}</span>
+                      <span>D${drawn ? drawn.drawOrder : ""}</span>
+                    </div>
+                    <span class="font-display text-2xl leading-none tracking-wider ${theme.text} sm:text-3xl">${escapeHtml(code)}</span>
+                    <span class="w-full truncate text-[10px] font-bold text-white" title="${drawn ? escapeHtml(drawn.teamName) : ""}">
+                      ${drawn ? escapeHtml(drawn.teamName) : ""}
+                    </span>
+                  </div>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      // Step 3: Live 8 Groups Board (A–H)
+      const groupsSummaryEl = document.getElementById("draw-groups-summary-text");
+      if (groupsSummaryEl) {
+        groupsSummaryEl.textContent = `${completedGroupsCount} of 8 groups complete`;
+      }
+
+      const groupsGrid = document.getElementById("draw-groups-grid");
+      if (groupsGrid) {
+        groupsGrid.innerHTML = DRAW_GROUPS.map((group) => {
+          const theme = DRAW_GROUP_THEMES[group];
+          const slots = [1, 2, 3].map((pos) => {
+            const code = `${group}${pos}`;
+            return { code, data: captainsDrawByCode.get(code) || null };
+          });
+          const filledInGroup = slots.filter((s) => s.data).length;
+
+          const rowsHtml = slots
+            .map(({ code, data }) => {
+              const isJustDrawn = lastHighlightedDrawCode === code;
+              if (data) {
+                return `
+                  <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-slate-950/85 px-2.5 py-2 ${isJustDrawn ? "draw-slot-just-drawn border-amber-400/80" : ""}">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-extrabold tabular-nums ${theme.slotBg}">
+                        ${code}
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate text-xs font-extrabold text-white" title="${escapeHtml(data.teamName)}">${escapeHtml(data.teamName)}</p>
+                        ${data.captainName ? `<p class="truncate text-[10px] text-slate-400" title="${escapeHtml(data.captainName)}">${escapeHtml(data.captainName)}</p>` : ""}
+                      </div>
+                    </div>
+                    <span class="shrink-0 font-mono text-[10px] tabular-nums text-slate-500">#${data.drawOrder}</span>
+                  </div>
+                `;
+              }
+              return `
+                <div class="flex items-center justify-between gap-2 rounded-lg border border-dashed border-slate-800 bg-slate-950/40 px-2.5 py-2">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md border border-slate-800 bg-slate-900 font-mono text-[11px] font-bold tabular-nums text-slate-500">
+                      ${code}
+                    </span>
+                    <span class="text-[11px] italic text-slate-500">Awaiting draw...</span>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="rounded-xl border ${theme.border} bg-gradient-to-b ${theme.bg} p-3.5 shadow-lg">
+              <div class="mb-2.5 flex items-center justify-between border-b ${theme.divider} pb-2">
+                <h5 class="font-display text-xl tracking-wider ${theme.text}">GROUP ${group}</h5>
+                <span class="font-mono text-[11px] font-bold tabular-nums ${filledInGroup === 3 ? "text-emerald-300" : "text-slate-400"}">
+                  ${filledInGroup} / 3 ${filledInGroup === 3 ? "Ready" : ""}
+                </span>
+              </div>
+              <div class="space-y-2">${rowsHtml}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Step 4: Auto-Scheduled League Matches (24 Matches) & Tentative Knockouts
+      const filterBar = document.getElementById("draw-schedule-filters");
+      if (filterBar) {
+        const keys = ["ALL", ...DRAW_GROUPS];
+        filterBar.innerHTML = keys
+          .map((key) => {
+            const active = drawScheduleGroupFilter === key;
+            const label = key === "ALL" ? "All Groups (24)" : `Group ${key}`;
+            return `
+              <button type="button"
+                      onclick="setDrawScheduleGroupFilter('${key}')"
+                      class="whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                        active
+                          ? "bg-amber-500 text-slate-950"
+                          : "bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white"
+                      }">
+                ${label}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      const matchesGrid = document.getElementById("draw-league-matches-grid");
+      if (matchesGrid) {
+        const allMatches = buildLeagueMatchesFromDraw();
+        const filtered = drawScheduleGroupFilter === "ALL"
+          ? allMatches
+          : allMatches.filter((m) => m.group === drawScheduleGroupFilter);
+
+        matchesGrid.innerHTML = filtered
+          .map((m) => {
+            const theme = DRAW_GROUP_THEMES[m.group];
+            const num = String(m.matchNo).padStart(2, "0");
+            return `
+              <div class="rounded-xl border ${m.ready ? theme.border : "border-slate-800"} bg-slate-950/85 p-3">
+                <div class="mb-2 flex items-center justify-between text-[11px] font-semibold">
+                  <span class="${theme.text}">Group ${m.group} · ${m.roundLabel}</span>
+                  <span class="font-mono tabular-nums text-slate-400">Match #${num}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-mono text-[10px] font-bold ${theme.text}">${m.codeA}</span>
+                    <p class="truncate font-extrabold ${m.teamA ? "text-white" : "italic text-slate-500"}" title="${m.teamA ? escapeHtml(m.teamA) : "Awaiting draw"}">
+                      ${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-display text-sm tracking-wider text-amber-400">VS</span>
+                  <div class="min-w-0 flex-1 text-right">
+                    <span class="font-mono text-[10px] font-bold ${theme.text}">${m.codeB}</span>
+                    <p class="truncate font-extrabold ${m.teamB ? "text-white" : "italic text-slate-500"}" title="${m.teamB ? escapeHtml(m.teamB) : "Awaiting draw"}">
+                      ${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const knockoutEl = document.getElementById("draw-knockout-bracket");
+      if (knockoutEl) {
+        knockoutEl.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Quarter Finals · 4 Matches (Tentative)</p>
+            <div class="mt-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 1</span><span class="font-semibold text-white">Winner Group A vs Winner Group B</span></div>
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 2</span><span class="font-semibold text-white">Winner Group C vs Winner Group D</span></div>
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 3</span><span class="font-semibold text-white">Winner Group E vs Winner Group F</span></div>
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-slate-400">QF 4</span><span class="font-semibold text-white">Winner Group G vs Winner Group H</span></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Semi Finals · 2 Matches (Tentative)</p>
+            <div class="mt-3 space-y-3 text-xs">
+              <div class="rounded-lg border border-slate-800/90 bg-slate-900/70 p-3">
+                <span class="font-mono text-[10px] font-bold text-emerald-300">SEMI FINAL 1</span>
+                <p class="mt-1 font-bold text-white">Winner QF 1 <span class="mx-1 text-amber-400">VS</span> Winner QF 2</p>
+              </div>
+              <div class="rounded-lg border border-slate-800/90 bg-slate-900/70 p-3">
+                <span class="font-mono text-[10px] font-bold text-emerald-300">SEMI FINAL 2</span>
+                <p class="mt-1 font-bold text-white">Winner QF 3 <span class="mx-1 text-amber-400">VS</span> Winner QF 4</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-amber-400/45 bg-gradient-to-b from-amber-500/15 to-slate-950 p-4">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Grand Finale · 16 Jan 2027 (Tentative)</p>
+            <div class="mt-3 rounded-lg border border-amber-400/35 bg-slate-950/80 p-4 text-center">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300">CKS-2027 Championship Match</span>
+              <p class="font-display mt-2 text-2xl tracking-wider text-white">WINNER SF 1 <span class="text-amber-400">VS</span> WINNER SF 2</p>
+              <p class="mt-2 text-[11px] text-slate-300">Champions ₹60,000 + Trophy · Runners ₹40,000 + Trophy</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.toggleCaptainsDrawPanel = toggleCaptainsDrawPanel;
+    window.toggleDrawStagePanel = toggleDrawStagePanel;
+    window.focusDrawStagePanel = focusDrawStagePanel;
+    window.setAllDrawStagePanels = setAllDrawStagePanels;
+    window.toggleDrawSound = toggleDrawSound;
+    window.selectCaptainForDraw = selectCaptainForDraw;
+    window.clearSelectedCaptainForDraw = clearSelectedCaptainForDraw;
+    window.pickRandomCaptainForDraw = pickRandomCaptainForDraw;
+    window.drawSealedCard = drawSealedCard;
+    window.reshuffleClosedDrawCards = reshuffleClosedDrawCards;
+    window.undoLastCaptainDraw = undoLastCaptainDraw;
+    window.resetFullCaptainsDraw = resetFullCaptainsDraw;
+    window.setDrawScheduleGroupFilter = setDrawScheduleGroupFilter;
+    window.copyCaptainsDrawSchedule = copyCaptainsDrawSchedule;
+
     window.renderTeams = renderTeams;
     window.setPaymentFilter = setPaymentFilter;
     window.exportAllTeamsRosterPdf = exportAllTeamsRosterPdf;
@@ -5797,6 +7493,7 @@
               renderTeams();
               renderOrganisers();
               syncCoAdminLiveListener(result.user);
+              syncCaptainsDrawListeners(result.user);
               showToast(
                 adminOk
                   ? isPrimaryAdminUser
@@ -5818,10 +7515,14 @@
           renderTeams();
           renderOrganisers();
           syncCoAdminLiveListener(user);
+          syncCaptainsDrawListeners(user);
           if (isPrimaryAdminUser) {
             loadCoAdminEmails().catch(() => {});
           } else {
             coAdminEmails = [];
+          }
+          if (isAdminUser && user) {
+            syncRenamedTeamSlotToFirestore(user);
           }
         });
 
@@ -5840,6 +7541,9 @@
             hasInitialTeamsSnapshot = true;
             renderTeams();
             updateAdminAuthUI();
+            if (isAdminUser) {
+              renderCaptainsDrawStudio();
+            }
           },
           (error) => {
             handleFirestoreError(error, OperationType.LIST, "cksTeams");

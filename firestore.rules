@@ -21,6 +21,12 @@ service cloud.firestore {
         && emailId.matches('^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$');
     }
 
+    function isValidDrawCardCode(cardCode) {
+      return cardCode is string
+        && cardCode.size() == 2
+        && cardCode.matches('^[A-H][1-3]$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -169,6 +175,75 @@ service cloud.firestore {
         && data.updatedByUid == request.auth.uid;
     }
 
+    function cardCodeMatchesGroupPos(cardCode, group, pos) {
+      return cardCode == (group + string(pos));
+    }
+
+    function isValidCaptainsDrawSlot(data, cardCode) {
+      return data.keys().hasAll([
+          'cardCode', 'group', 'position', 'deckIndex', 'teamSlot', 'teamName', 'captainName', 'drawOrder', 'drawnAt', 'drawnByUid'
+        ])
+        && data.keys().hasOnly([
+          'cardCode', 'group', 'position', 'deckIndex', 'teamSlot', 'teamName', 'captainName', 'drawOrder', 'drawnAt', 'drawnByUid'
+        ])
+        && isValidDrawCardCode(data.cardCode)
+        && data.cardCode == cardCode
+        && data.group is string
+        && data.group.size() == 1
+        && data.group.matches('^[A-H]$')
+        && data.position is int
+        && data.position >= 1
+        && data.position <= 3
+        && cardCodeMatchesGroupPos(cardCode, data.group, data.position)
+        && data.deckIndex is int
+        && data.deckIndex >= 0
+        && data.deckIndex <= 23
+        && data.teamSlot is int
+        && data.teamSlot >= 1
+        && data.teamSlot <= 24
+        && data.teamName is string
+        && data.teamName.size() >= 1
+        && data.teamName.size() <= 60
+        && data.captainName is string
+        && data.captainName.size() <= 60
+        && data.drawOrder is int
+        && data.drawOrder >= 1
+        && data.drawOrder <= 24
+        && data.drawnAt is timestamp
+        && data.drawnAt == request.time
+        && data.drawnByUid is string
+        && data.drawnByUid.size() >= 1
+        && data.drawnByUid.size() <= 128
+        && data.drawnByUid == request.auth.uid;
+    }
+
+    function isValidCaptainsDrawDeck(data) {
+      return data.keys().hasAll(['deckOrder', 'status', 'updatedAt', 'updatedByUid'])
+        && data.keys().hasOnly(['deckOrder', 'status', 'updatedAt', 'updatedByUid'])
+        && data.deckOrder is list
+        && data.deckOrder.size() == 24
+        && data.deckOrder.hasOnly([
+          'A1', 'A2', 'A3',
+          'B1', 'B2', 'B3',
+          'C1', 'C2', 'C3',
+          'D1', 'D2', 'D3',
+          'E1', 'E2', 'E3',
+          'F1', 'F2', 'F3',
+          'G1', 'G2', 'G3',
+          'H1', 'H2', 'H3'
+        ])
+        && data.status is string
+        && data.status.size() >= 4
+        && data.status.size() <= 16
+        && data.status in ['open', 'completed']
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -238,6 +313,44 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if isSignedIn()
         && isValidId(organiserId)
+        && isAdmin();
+    }
+
+    match /captainsDraw/{cardCode} {
+      allow get: if isSignedIn() && isValidDrawCardCode(cardCode) && isAdmin();
+      allow list: if isSignedIn() && isAdmin();
+      allow create: if isSignedIn()
+        && isValidDrawCardCode(cardCode)
+        && isValidCaptainsDrawSlot(incoming(), cardCode)
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidDrawCardCode(cardCode)
+        && isValidCaptainsDrawSlot(incoming(), cardCode)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'deckIndex', 'teamSlot', 'teamName', 'captainName', 'drawOrder', 'drawnAt', 'drawnByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidDrawCardCode(cardCode)
+        && isAdmin();
+    }
+
+    match /captainsDrawDeck/{deckId} {
+      allow get: if isSignedIn() && deckId == 'current' && isAdmin();
+      allow list: if false;
+      allow create: if isSignedIn()
+        && deckId == 'current'
+        && isValidCaptainsDrawDeck(incoming())
+        && isAdmin();
+      allow update: if isSignedIn()
+        && deckId == 'current'
+        && isValidCaptainsDrawDeck(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'deckOrder', 'status', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && deckId == 'current'
         && isAdmin();
     }
   }

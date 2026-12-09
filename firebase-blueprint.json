@@ -148,6 +148,105 @@
         "createdByUid",
         "updatedByUid"
       ]
+    },
+    "CaptainsDrawSlot": {
+      "title": "CaptainsDrawSlot",
+      "description": "A single drawn card assignment (A1 through H3) from the admin-only Digital Captains Draw assigning one of the 24 teams to a group slot.",
+      "type": "object",
+      "properties": {
+        "cardCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "pattern": "^[A-H][1-3]$",
+          "description": "Group slot code from A1 to H3 matching the document ID."
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1,
+          "pattern": "^[A-H]$",
+          "description": "Group letter from A to H."
+        },
+        "position": {
+          "type": "integer",
+          "description": "Position within the group (1, 2, or 3)."
+        },
+        "deckIndex": {
+          "type": "integer",
+          "description": "Zero-based position (0 to 23) of the closed card chosen on the draw table."
+        },
+        "teamSlot": {
+          "type": "integer",
+          "description": "Confirmed team slot number (1 to 24)."
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Official team name drawn into this group slot."
+        },
+        "captainName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Captain name for the drawn team."
+        },
+        "drawOrder": {
+          "type": "integer",
+          "description": "Sequential draw order (1 to 24) in which the captain drew this card."
+        },
+        "drawnAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the card was drawn."
+        },
+        "drawnByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin operating the draw."
+        }
+      },
+      "required": [
+        "cardCode",
+        "group",
+        "position",
+        "deckIndex",
+        "teamSlot",
+        "teamName",
+        "captainName",
+        "drawOrder",
+        "drawnAt",
+        "drawnByUid"
+      ]
+    },
+    "CaptainsDrawDeck": {
+      "title": "CaptainsDrawDeck",
+      "description": "Admin-only shuffled closed-card deck state (24 codes A1..H3) for the Digital Captains Draw.",
+      "type": "object",
+      "properties": {
+        "deckOrder": {
+          "type": "array",
+          "description": "Shuffled 24-element array containing each card code from A1 to H3."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "completed"],
+          "description": "Whether the draw ceremony is open or completed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the deck state was saved or reshuffled."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who updated the deck."
+        }
+      },
+      "required": ["deckOrder", "status", "updatedAt", "updatedByUid"]
     }
   },
   "firestore": {
@@ -162,6 +261,14 @@
     "/organisers/{organiserId}": {
       "schema": { "$ref": "#/entities/CksOrganiser" },
       "description": "Public Founders & Organisers directory cards (profile pic, name, contact number) managed dynamically by verified primary admin and co-admins."
+    },
+    "/captainsDraw/{cardCode}": {
+      "schema": { "$ref": "#/entities/CaptainsDrawSlot" },
+      "description": "Admin-only Digital Captains Draw results mapping each drawn card (A1 through H3) to its team and group position."
+    },
+    "/captainsDrawDeck/{deckId}": {
+      "schema": { "$ref": "#/entities/CaptainsDrawDeck" },
+      "description": "Admin-only shuffled deck configuration (doc ID: current) storing the 24 closed card codes for the live draw ceremony."
     }
   }
 }
