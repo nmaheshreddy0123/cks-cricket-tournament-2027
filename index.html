@@ -2773,6 +2773,9 @@
     let firestoreDocsBySlot = new Map();
     let hasInitialTeamsSnapshot = false;
     let firestoreOrganisers = [];
+    let organiserUiOrderIds = [];
+    let hasInitialOrganisersShuffle = false;
+    const ORGANISER_LAST_ORDER_STORAGE_KEY = "cks_last_organiser_order_v1";
     let activeOrganiserEditId = null;
     let activeOrganiserPhotoData = "";
     let organiserCropImage = null;
@@ -4175,8 +4178,93 @@
       return /^https:\/\/.+/.test(url) || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
     }
 
+    function readLastOrganiserOrderIds() {
+      try {
+        const raw = window.sessionStorage.getItem(ORGANISER_LAST_ORDER_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLastOrganiserOrderIds(ids) {
+      try {
+        window.sessionStorage.setItem(ORGANISER_LAST_ORDER_STORAGE_KEY, JSON.stringify(ids));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function shuffleOrganiserIdList(ids, avoidOrderIds = []) {
+      const shuffled = [...ids];
+      if (shuffled.length < 2) return shuffled;
+
+      const isSameOrder = (arrA, arrB) =>
+        arrA.length === arrB.length && arrA.every((val, idx) => val === arrB[idx]);
+      const hasSameFirst = avoidOrderIds.length > 0 && shuffled.length >= 3;
+
+      let attempts = 0;
+      do {
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = temp;
+        }
+        attempts += 1;
+      } while (
+        attempts < 10 &&
+        (isSameOrder(shuffled, avoidOrderIds) || (hasSameFirst && shuffled[0] === avoidOrderIds[0]))
+      );
+
+      if (isSameOrder(shuffled, avoidOrderIds) || (hasSameFirst && shuffled[0] === avoidOrderIds[0])) {
+        const first = shuffled.shift();
+        shuffled.push(first);
+      }
+
+      return shuffled;
+    }
+
+    function syncOrganiserUiOrderOnSnapshot(items) {
+      const incomingIds = items.map((item) => item.id);
+      if (incomingIds.length === 0) {
+        organiserUiOrderIds = [];
+        return false;
+      }
+
+      if (!hasInitialOrganisersShuffle) {
+        const lastOrderIds = readLastOrganiserOrderIds();
+        organiserUiOrderIds = shuffleOrganiserIdList(incomingIds, lastOrderIds);
+        saveLastOrganiserOrderIds(organiserUiOrderIds);
+        hasInitialOrganisersShuffle = true;
+        return true;
+      }
+
+      const incomingSet = new Set(incomingIds);
+      const preserved = organiserUiOrderIds.filter((id) => incomingSet.has(id));
+      const preservedSet = new Set(preserved);
+      const newlyAdded = incomingIds.filter((id) => !preservedSet.has(id));
+      organiserUiOrderIds = [...preserved, ...newlyAdded];
+      saveLastOrganiserOrderIds(organiserUiOrderIds);
+      return false;
+    }
+
     function getDisplayedOrganisers() {
-      return firestoreOrganisers;
+      if (organiserUiOrderIds.length === 0) {
+        return firestoreOrganisers;
+      }
+      const byId = new Map(firestoreOrganisers.map((item) => [item.id, item]));
+      const ordered = [];
+      for (const id of organiserUiOrderIds) {
+        const match = byId.get(id);
+        if (match) {
+          ordered.push(match);
+          byId.delete(id);
+        }
+      }
+      byId.forEach((item) => ordered.push(item));
+      return ordered;
     }
 
     function buildOrganiserSlideHtml(org, isClone = false) {
@@ -4919,36 +5007,26 @@
 
     async function shuffleOrganisersOrder() {
       if (isShufflingOrganisers) return;
-      if (firestoreOrganisers.length < 2) {
+      const currentDisplayed = getDisplayedOrganisers();
+      if (currentDisplayed.length < 2) {
         showToast("At least 2 organisers are needed to shuffle order.", "info");
         return;
       }
 
+      const previousOrderIds = currentDisplayed.map((item) => item.id);
       const previousList = firestoreOrganisers.map((item) => ({ ...item }));
-      const shuffled = firestoreOrganisers.map((item) => ({ ...item }));
+      const nextOrderIds = shuffleOrganiserIdList(previousOrderIds, previousOrderIds);
 
-      // Fisher-Yates shuffle ensuring the resulting order actually changes
-      let attempts = 0;
-      const isSameOrder = (arrA, arrB) => arrA.every((item, idx) => item.id === arrB[idx]?.id);
-      do {
-        for (let i = shuffled.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const temp = shuffled[i];
-          shuffled[i] = shuffled[j];
-          shuffled[j] = temp;
-        }
-        attempts += 1;
-      } while (isSameOrder(shuffled, previousList) && attempts < 6);
+      organiserUiOrderIds = nextOrderIds;
+      saveLastOrganiserOrderIds(nextOrderIds);
 
-      if (isSameOrder(shuffled, previousList) && shuffled.length >= 2) {
-        const first = shuffled.shift();
-        shuffled.push(first);
-      }
-
-      const nextList = shuffled.map((item, idx) => ({
-        ...item,
-        displayOrder: Math.min(idx + 1, 1000)
-      }));
+      const byId = new Map(firestoreOrganisers.map((item) => [item.id, item]));
+      const nextList = nextOrderIds
+        .map((id, idx) => {
+          const match = byId.get(id);
+          return match ? { ...match, displayOrder: Math.min(idx + 1, 1000) } : null;
+        })
+        .filter(Boolean);
 
       // Immediately update UI to display shuffled order for all users
       firestoreOrganisers = nextList;
@@ -4976,6 +5054,8 @@
         await batch.commit();
         showToast("Organisers order shuffled!", "success");
       } catch (error) {
+        organiserUiOrderIds = previousOrderIds;
+        saveLastOrganiserOrderIds(previousOrderIds);
         firestoreOrganisers = previousList;
         renderOrganisers(true);
         showToast("Could not save shuffled order. Please try again.", "error");
@@ -5787,7 +5867,8 @@
               });
               items.sort((a, b) => a.displayOrder - b.displayOrder || a.createdAtMs - b.createdAtMs);
               firestoreOrganisers = items;
-              renderOrganisers();
+              const didInitialShuffle = syncOrganiserUiOrderOnSnapshot(items);
+              renderOrganisers(didInitialShuffle);
             },
             (error) => {
               if (error?.code === "permission-denied" && organisersRetryCount < 1) {
