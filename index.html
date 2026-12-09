@@ -276,11 +276,12 @@
     }
     .organizer-slide {
       flex: 0 0 50%;
+      max-width: 50%;
       min-width: 0;
       box-sizing: border-box;
       padding-inline: 0.375rem;
     }
-    @media (min-width: 1024px) {
+    @media (min-width: 768px) {
       .organizers-track {
         animation: organizers-marquee-desktop calc(var(--organiser-count, 4) * 5.5s) linear infinite;
       }
@@ -289,11 +290,22 @@
       }
       .organizer-slide {
         flex: 0 0 25%;
+        max-width: 25%;
+        padding-inline: 0.375rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .organizer-slide {
         padding-inline: 0.5rem;
       }
     }
-    .organizers-viewport:hover .organizers-track,
-    .organizers-viewport:focus-within .organizers-track {
+    @media (hover: hover) and (pointer: fine) {
+      .organizers-viewport:hover .organizers-track {
+        animation-play-state: paused;
+      }
+    }
+    .organizers-viewport:focus-within .organizers-track,
+    .organizers-viewport.is-held .organizers-track {
       animation-play-state: paused;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1220,130 +1232,130 @@
       <div class="mx-auto max-w-3xl">
         <div id="history-carousel" class="relative" role="region" aria-roledescription="carousel" aria-label="CKS tournament history">
           <div id="history-track" class="history-track flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" aria-live="polite">
-            <!-- 2027 Edition -->
-            <article data-year="2027" class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/40 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="1 of 8: 2027 upcoming edition">
+            <!-- 2027 Edition (Amber / Gold) -->
+            <article data-year="2027" class="w-full shrink-0 snap-center rounded-2xl border border-amber-400/60 bg-gradient-to-br from-amber-500/25 via-amber-950/35 to-slate-950 p-6 shadow-xl shadow-amber-500/10" role="group" aria-roledescription="slide" aria-label="1 of 8: 2027 upcoming edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-amber-400">2027 • Upcoming Edition</span>
-                <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">10–16 Jan '27</span>
+                <span class="text-xs font-bold uppercase text-amber-300">2027 • Upcoming Edition</span>
+                <span class="rounded-full bg-amber-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-200 ring-1 ring-amber-400/40">10–16 Jan '27</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2027</h3>
               <div class="mt-4 space-y-2 text-sm">
                 <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">TBD</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">TBD</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-amber-500/25 pt-3 text-xs text-slate-300">
                 24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy
               </p>
             </article>
 
-            <!-- 2026 Edition -->
-            <article data-year="2026" class="w-full shrink-0 snap-center rounded-2xl border border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="2 of 8: 2026 completed edition">
+            <!-- 2026 Edition (Emerald Green) -->
+            <article data-year="2026" class="w-full shrink-0 snap-center rounded-2xl border border-emerald-400/60 bg-gradient-to-br from-emerald-500/25 via-emerald-950/35 to-slate-950 p-6 shadow-xl shadow-emerald-500/10" role="group" aria-roledescription="slide" aria-label="2 of 8: 2026 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-emerald-400">2026 • Completed</span>
-                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">Defending Champions</span>
+                <span class="text-xs font-bold uppercase text-emerald-300">2026 • Completed</span>
+                <span class="rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-200 ring-1 ring-emerald-400/40">Defending Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2026</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-emerald-400">🏆 Champions: <span class="text-white">Avalakandiga</span></p>
+                <p class="font-semibold text-emerald-300">🏆 Champions: <span class="text-white">Avalakandiga</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">Venugopalapuram</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-emerald-500/25 pt-3 text-xs text-slate-300">
                 Defending Champions: Avalakandiga • Runners-Up: Venugopalapuram
               </p>
             </article>
 
-            <!-- 2025 Edition -->
-            <article data-year="2025" class="w-full shrink-0 snap-center rounded-2xl border border-sky-500/35 bg-gradient-to-b from-sky-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="3 of 8: 2025 completed edition">
+            <!-- 2025 Edition (Sky Blue) -->
+            <article data-year="2025" class="w-full shrink-0 snap-center rounded-2xl border border-sky-400/60 bg-gradient-to-br from-sky-500/25 via-sky-950/35 to-slate-950 p-6 shadow-xl shadow-sky-500/10" role="group" aria-roledescription="slide" aria-label="3 of 8: 2025 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-sky-400">2025 • Completed</span>
-                <span class="rounded-full bg-sky-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-300">Champions</span>
+                <span class="text-xs font-bold uppercase text-sky-300">2025 • Completed</span>
+                <span class="rounded-full bg-sky-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-200 ring-1 ring-sky-400/40">Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2025</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Medhavada</span></p>
+                <p class="font-semibold text-sky-300">🏆 Champions: <span class="text-white">Medhavada</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">VV Puram</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-sky-500/25 pt-3 text-xs text-slate-300">
                 2025 Title Winners: Medhavada • Runners-Up: VV Puram
               </p>
             </article>
 
-            <!-- 2024 Edition -->
-            <article data-year="2024" class="w-full shrink-0 snap-center rounded-2xl border border-indigo-500/35 bg-gradient-to-b from-indigo-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="4 of 8: 2024 completed edition">
+            <!-- 2024 Edition (Royal Indigo) -->
+            <article data-year="2024" class="w-full shrink-0 snap-center rounded-2xl border border-indigo-400/60 bg-gradient-to-br from-indigo-500/25 via-indigo-950/35 to-slate-950 p-6 shadow-xl shadow-indigo-500/10" role="group" aria-roledescription="slide" aria-label="4 of 8: 2024 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-indigo-400">2024 • Completed</span>
-                <span class="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-300">Champions</span>
+                <span class="text-xs font-bold uppercase text-indigo-300">2024 • Completed</span>
+                <span class="rounded-full bg-indigo-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-200 ring-1 ring-indigo-400/40">Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2024</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Tippinaidupalli</span></p>
+                <p class="font-semibold text-indigo-300">🏆 Champions: <span class="text-white">Tippinaidupalli</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">Venugopalapuram</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-indigo-500/25 pt-3 text-xs text-slate-300">
                 2024 Title Winners: Tippinaidupalli • Runners-Up: Venugopalapuram
               </p>
             </article>
 
-            <!-- 2023 Edition -->
-            <article data-year="2023" class="w-full shrink-0 snap-center rounded-2xl border border-amber-500/35 bg-gradient-to-b from-amber-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="5 of 8: 2023 completed edition">
+            <!-- 2023 Edition (Fiery Orange) -->
+            <article data-year="2023" class="w-full shrink-0 snap-center rounded-2xl border border-orange-400/60 bg-gradient-to-br from-orange-500/25 via-orange-950/35 to-slate-950 p-6 shadow-xl shadow-orange-500/10" role="group" aria-roledescription="slide" aria-label="5 of 8: 2023 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-amber-400">2023 • Completed</span>
-                <span class="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-300">2× Champions</span>
+                <span class="text-xs font-bold uppercase text-orange-300">2023 • Completed</span>
+                <span class="rounded-full bg-orange-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-orange-200 ring-1 ring-orange-400/40">2× Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2023</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
+                <p class="font-semibold text-orange-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">SS Konda</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-orange-500/25 pt-3 text-xs text-slate-300">
                 2023 Title Winners: Raghavarajapuram (2nd Title) • Runners-Up: SS Konda
               </p>
             </article>
 
-            <!-- 2022 Edition -->
-            <article data-year="2022" class="w-full shrink-0 snap-center rounded-2xl border border-teal-500/35 bg-gradient-to-b from-teal-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="6 of 8: 2022 completed edition">
+            <!-- 2022 Edition (Teal) -->
+            <article data-year="2022" class="w-full shrink-0 snap-center rounded-2xl border border-teal-400/60 bg-gradient-to-br from-teal-500/25 via-teal-950/35 to-slate-950 p-6 shadow-xl shadow-teal-500/10" role="group" aria-roledescription="slide" aria-label="6 of 8: 2022 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-teal-400">2022 • Completed</span>
-                <span class="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-teal-300">Champions</span>
+                <span class="text-xs font-bold uppercase text-teal-300">2022 • Completed</span>
+                <span class="rounded-full bg-teal-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-teal-200 ring-1 ring-teal-400/40">Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2022</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">SS Konda</span></p>
+                <p class="font-semibold text-teal-300">🏆 Champions: <span class="text-white">SS Konda</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">VV Puram</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-teal-500/25 pt-3 text-xs text-slate-300">
                 2022 Title Winners: SS Konda • Runners-Up: VV Puram
               </p>
             </article>
 
-            <!-- 2021 Edition -->
-            <article data-year="2021" class="w-full shrink-0 snap-center rounded-2xl border border-violet-500/35 bg-gradient-to-b from-violet-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="7 of 8: 2021 completed edition">
+            <!-- 2021 Edition (Fuchsia Purple) -->
+            <article data-year="2021" class="w-full shrink-0 snap-center rounded-2xl border border-fuchsia-400/60 bg-gradient-to-br from-fuchsia-500/25 via-fuchsia-950/35 to-slate-950 p-6 shadow-xl shadow-fuchsia-500/10" role="group" aria-roledescription="slide" aria-label="7 of 8: 2021 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-violet-400">2021 • Completed</span>
-                <span class="rounded-full bg-violet-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-violet-300">Champions</span>
+                <span class="text-xs font-bold uppercase text-fuchsia-300">2021 • Completed</span>
+                <span class="rounded-full bg-fuchsia-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-fuchsia-200 ring-1 ring-fuchsia-400/40">Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2021</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
+                <p class="font-semibold text-fuchsia-300">🏆 Champions: <span class="text-white">Raghavarajapuram</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">NR Puram</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-fuchsia-500/25 pt-3 text-xs text-slate-300">
                 2021 Title Winners: Raghavarajapuram • Runners-Up: NR Puram
               </p>
             </article>
 
-            <!-- 2020 Edition -->
-            <article data-year="2020" class="w-full shrink-0 snap-center rounded-2xl border border-rose-500/35 bg-gradient-to-b from-rose-500/10 to-slate-900 p-6 shadow-xl" role="group" aria-roledescription="slide" aria-label="8 of 8: 2020 completed edition">
+            <!-- 2020 Edition (Crimson Rose) -->
+            <article data-year="2020" class="w-full shrink-0 snap-center rounded-2xl border border-rose-400/60 bg-gradient-to-br from-rose-500/25 via-rose-950/35 to-slate-950 p-6 shadow-xl shadow-rose-500/10" role="group" aria-roledescription="slide" aria-label="8 of 8: 2020 completed edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase text-rose-400">2020 • Completed</span>
-                <span class="rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">Champions</span>
+                <span class="text-xs font-bold uppercase text-rose-300">2020 • Completed</span>
+                <span class="rounded-full bg-rose-500/25 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-200 ring-1 ring-rose-400/40">Champions</span>
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">CKS FEVER 2020</h3>
               <div class="mt-4 space-y-2 text-sm">
-                <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">NR Puram</span></p>
+                <p class="font-semibold text-rose-300">🏆 Champions: <span class="text-white">NR Puram</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">SS Konda</span></p>
               </div>
-              <p class="mt-4 border-t border-slate-800 pt-3 text-xs text-slate-400">
+              <p class="mt-4 border-t border-rose-500/25 pt-3 text-xs text-slate-300">
                 2020 Title Winners: NR Puram • Runners-Up: SS Konda
               </p>
             </article>
@@ -1507,9 +1519,25 @@
 
       <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Pillars of Sri ChennaKesavaSwamy Association</span>
       <h2 class="font-display mt-2 text-[26px] text-white sm:text-[44px]">FOUNDERS &amp; ORGANISERS</h2>
-      <p class="mx-auto mt-3 mb-8 max-w-2xl text-sm italic text-slate-300 sm:text-base">
-        With heartfelt gratitude for your vision, dedication, and support.
-      </p>
+      <div class="relative mt-3 mb-8 flex items-center justify-center gap-2 sm:px-12">
+        <p class="mx-auto max-w-2xl text-sm italic text-slate-300 sm:text-base">
+          With heartfelt gratitude for your vision, dedication, and support.
+        </p>
+        <button id="shuffle-organisers-btn"
+                type="button"
+                onclick="shuffleOrganisersOrder()"
+                title="Shuffle organisers order"
+                aria-label="Shuffle organisers order"
+                class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-amber-400/50 bg-slate-900/90 text-amber-300 shadow-lg shadow-black/35 hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 sm:h-9 sm:w-9">
+          <svg id="shuffle-organisers-icon" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
+      </div>
 
       <div id="organizers-carousel" class="organizers-viewport mb-4" role="region" aria-label="Founders and Organisers slideshow">
         <div id="organizers-track" class="organizers-track organizers-track-static" style="--organiser-count: 1;"></div>
@@ -1540,7 +1568,7 @@
            class="mb-3 h-16 w-16 rounded-full border-2 border-emerald-500 bg-white p-0.5" />
       <p class="font-display text-xl tracking-wider text-white sm:text-2xl">CKS ASSOCIATION • SRI CHENNAKESAVASWAMY</p>
       <p class="mt-1 text-xs italic text-emerald-400">"United we play!! United we win!!"</p>
-      <p class="mt-4 text-xs text-slate-500">CKS Cricket Fever - 2027 • Website developed by N Makesh Reddy</p>
+      <p class="mt-4 text-xs text-slate-500">CKS Cricket Fever • Website developed by N Makesh Reddy.</p>
     </div>
   </footer>
 
@@ -2760,6 +2788,7 @@
     };
     let pendingOrganiserDeleteConfirm = false;
     let isSavingOrganiser = false;
+    let isShufflingOrganisers = false;
     let updatingSlots = new Set();
     let activeUpiSlot = null;
     let activeWhatsAppSlot = null;
@@ -4165,9 +4194,9 @@
         ? `<img src="${escapeHtml(org.photoUrl)}"
                 alt="${safeName}"
                 loading="lazy"
-                class="h-12 w-12 rounded-full border-2 border-amber-400/75 object-cover shadow-md shadow-amber-500/20 sm:h-14 sm:w-14" />`
-        : `<div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-amber-400/60 bg-gradient-to-br from-amber-500/25 via-slate-900 to-emerald-500/25 shadow-md shadow-amber-500/15 sm:h-14 sm:w-14">
-             <span class="font-display text-base tracking-wider text-amber-300 sm:text-lg">${initials}</span>
+                class="aspect-square h-16 w-16 shrink-0 rounded-full border-2 border-amber-400/80 object-cover shadow-md shadow-amber-500/20 sm:h-[76px] sm:w-[76px]" />`
+        : `<div class="flex aspect-square h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-amber-400/65 bg-gradient-to-br from-amber-500/25 via-slate-900 to-emerald-500/25 shadow-md shadow-amber-500/15 sm:h-[76px] sm:w-[76px]">
+             <span class="font-display text-xl tracking-wider text-amber-300 sm:text-2xl">${initials}</span>
            </div>`;
 
       const editBtnHtml = isAdminUser
@@ -4182,7 +4211,7 @@
 
       return `
         <div class="organizer-slide${cloneClass}"${cloneAttr}>
-          <div class="relative mx-auto flex h-full w-full max-w-[175px] flex-col items-center rounded-xl border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950/95 px-2.5 py-3 text-center shadow-lg transition hover:border-amber-400/50 hover:shadow-amber-500/10 sm:max-w-[205px] sm:px-3.5 sm:py-3.5">
+          <div class="relative mx-auto flex h-full w-full max-w-[230px] cursor-pointer flex-col items-center rounded-xl border border-slate-800/90 bg-gradient-to-b from-slate-900/90 to-slate-950/95 px-2.5 py-3 text-center shadow-lg transition hover:border-amber-400/50 hover:shadow-amber-500/10 sm:px-3.5 sm:py-3.5">
             ${editBtnHtml}
             ${avatarHtml}
             <h3 class="mt-2 w-full truncate text-[11px] font-extrabold tracking-wide text-white sm:text-xs" title="${safeName}">
@@ -4191,7 +4220,7 @@
             <a href="${telHref}"${tabAttr} class="mt-0.5 block whitespace-nowrap text-[10px] font-semibold tabular-nums text-amber-300/95 hover:text-amber-200 sm:text-[11px]">
               ${safePhone}
             </a>
-            <div class="mt-2 flex justify-center gap-2">
+            <div class="mt-2 flex justify-center gap-3.5 sm:gap-4">
               <a href="${telHref}"${tabAttr} aria-label="Call ${safeName}" title="Call"
                  class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-500 text-slate-950 transition hover:scale-105 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-8 sm:w-8">
                 <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.36.02.76-.25 1.02l-2.19 2.19z"/></svg>
@@ -4206,7 +4235,14 @@
       `;
     }
 
-    function renderOrganisers() {
+    function restartOrganisersTrackAnimation(track) {
+      if (!track || track.classList.contains("organizers-track-static")) return;
+      track.style.animation = "none";
+      void track.offsetWidth;
+      track.style.animation = "";
+    }
+
+    function renderOrganisers(resetAnimation = false) {
       const track = document.getElementById("organizers-track");
       if (!track) return;
 
@@ -4240,8 +4276,75 @@
           html += list.map((org) => buildOrganiserSlideHtml(org, true)).join("");
         }
         track.innerHTML = html;
+        if (resetAnimation) {
+          restartOrganisersTrackAnimation(track);
+        }
       }
     }
+
+    const organisersBreakpointMql = window.matchMedia("(min-width: 768px)");
+    const handleOrganisersBreakpointChange = () => {
+      const track = document.getElementById("organizers-track");
+      restartOrganisersTrackAnimation(track);
+    };
+    if (typeof organisersBreakpointMql.addEventListener === "function") {
+      organisersBreakpointMql.addEventListener("change", handleOrganisersBreakpointChange);
+    } else if (typeof organisersBreakpointMql.addListener === "function") {
+      organisersBreakpointMql.addListener(handleOrganisersBreakpointChange);
+    }
+
+    (function bindOrganisersSlideshowHold() {
+      const carousel = document.getElementById("organizers-carousel");
+      if (!carousel || carousel.dataset.holdBound === "true") return;
+      carousel.dataset.holdBound = "true";
+
+      let heldScrollY = 0;
+
+      const holdSlideshow = () => {
+        carousel.classList.add("is-held");
+        heldScrollY = window.scrollY;
+      };
+
+      const releaseSlideshow = () => {
+        if (carousel.classList.contains("is-held")) {
+          carousel.classList.remove("is-held");
+        }
+        if (document.activeElement && carousel.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      };
+
+      carousel.addEventListener("click", (event) => {
+        if (event.target.closest(".organizer-slide")) {
+          holdSlideshow();
+        }
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        releaseSlideshow();
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!carousel.contains(event.target)) {
+          releaseSlideshow();
+        }
+      }, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        if (carousel.classList.contains("is-held") && Math.abs(window.scrollY - heldScrollY) >= 30) {
+          releaseSlideshow();
+        }
+      }, { passive: true });
+
+      if (typeof IntersectionObserver === "function") {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) {
+            releaseSlideshow();
+          }
+        }, { threshold: 0.1 });
+        observer.observe(carousel);
+      }
+    })();
 
     function showOrganiserFeedback(msg) {
       const fb = document.getElementById("organiser-form-feedback");
@@ -4811,6 +4914,75 @@
           deleteBtn.disabled = false;
           deleteBtn.textContent = "Delete";
         }
+      }
+    }
+
+    async function shuffleOrganisersOrder() {
+      if (isShufflingOrganisers) return;
+      if (firestoreOrganisers.length < 2) {
+        showToast("At least 2 organisers are needed to shuffle order.", "info");
+        return;
+      }
+
+      const previousList = firestoreOrganisers.map((item) => ({ ...item }));
+      const shuffled = firestoreOrganisers.map((item) => ({ ...item }));
+
+      // Fisher-Yates shuffle ensuring the resulting order actually changes
+      let attempts = 0;
+      const isSameOrder = (arrA, arrB) => arrA.every((item, idx) => item.id === arrB[idx]?.id);
+      do {
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = shuffled[i];
+          shuffled[i] = shuffled[j];
+          shuffled[j] = temp;
+        }
+        attempts += 1;
+      } while (isSameOrder(shuffled, previousList) && attempts < 6);
+
+      if (isSameOrder(shuffled, previousList) && shuffled.length >= 2) {
+        const first = shuffled.shift();
+        shuffled.push(first);
+      }
+
+      const nextList = shuffled.map((item, idx) => ({
+        ...item,
+        displayOrder: Math.min(idx + 1, 1000)
+      }));
+
+      // Immediately update UI to display shuffled order for all users
+      firestoreOrganisers = nextList;
+      renderOrganisers(true);
+
+      // Persist globally to Firestore only when triggered by an authorized Admin/Co-Admin
+      if (!isAdminUser || !auth?.currentUser || !db) {
+        showToast("Organisers order shuffled!", "success");
+        return;
+      }
+
+      const shuffleBtn = document.getElementById("shuffle-organisers-btn");
+      isShufflingOrganisers = true;
+      if (shuffleBtn) shuffleBtn.disabled = true;
+
+      try {
+        const batch = writeBatch(db);
+        nextList.forEach((item) => {
+          batch.update(doc(db, "organisers", item.id), {
+            displayOrder: item.displayOrder,
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        });
+        await batch.commit();
+        showToast("Organisers order shuffled!", "success");
+      } catch (error) {
+        firestoreOrganisers = previousList;
+        renderOrganisers(true);
+        showToast("Could not save shuffled order. Please try again.", "error");
+        handleFirestoreError(error, OperationType.WRITE, "organisers");
+      } finally {
+        isShufflingOrganisers = false;
+        if (shuffleBtn) shuffleBtn.disabled = false;
       }
     }
 
@@ -5410,6 +5582,7 @@
     window.resetOrganiserForm = resetOrganiserForm;
     window.saveOrganiserForm = saveOrganiserForm;
     window.confirmDeleteActiveOrganiser = confirmDeleteActiveOrganiser;
+    window.shuffleOrganisersOrder = shuffleOrganisersOrder;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
     window.showToast = showToast;
