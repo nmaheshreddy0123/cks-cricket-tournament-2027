@@ -2,7 +2,7 @@
   "name": "cks-cricket-tournament-2027",
   "version": "1.0.0",
   "private": true,
-  "description": "CKS Cricket Fever 2027 | Sri ChennaKesavaSwamy Association",
+  "description": "CKS Cricket Fever 2027 | Sri Chinna Kesava Swamy Association",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",

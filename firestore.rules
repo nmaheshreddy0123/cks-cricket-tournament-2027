@@ -27,6 +27,12 @@ service cloud.firestore {
         && cardCode.matches('^[A-H][1-3]$');
     }
 
+    function isValidHistoryYearId(yearId) {
+      return yearId is string
+        && yearId.size() == 4
+        && yearId.matches('^20[2-9][0-9]$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -39,11 +45,26 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isBootstrapSuperAdminEmail(email) {
+      return email in [
+        'nmaheshreddy0123@gmail.com',
+        'bhupathi0822@gmail.com',
+        'chandu1229n@gmail.com'
+      ];
+    }
+
     function isPrimaryAdmin() {
       return isSignedIn()
         && request.auth.token.email is string
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() == 'nmaheshreddy0123@gmail.com';
+        && (
+          isBootstrapSuperAdminEmail(request.auth.token.email.lower())
+          || (
+            isValidEmailId(request.auth.token.email.lower())
+            && exists(/databases/$(database)/documents/adminEmails/$(request.auth.token.email.lower()))
+            && get(/databases/$(database)/documents/adminEmails/$(request.auth.token.email.lower())).data.role == 'super-admin'
+          )
+        );
     }
 
     function isAdmin() {
@@ -121,13 +142,18 @@ service cloud.firestore {
     }
 
     function isValidAdminEmail(data, emailId) {
-      return data.keys().hasAll(['email', 'addedByUid', 'addedAt'])
-        && data.keys().hasOnly(['email', 'addedByUid', 'addedAt'])
+      return data.keys().hasAll(['email', 'role', 'addedByUid', 'addedAt'])
+        && data.keys().hasOnly(['email', 'role', 'addedByUid', 'addedAt'])
         && data.email is string
         && data.email.size() >= 5
         && data.email.size() <= 128
         && data.email == emailId
         && isValidEmailId(data.email)
+        && data.role is string
+        && data.role.size() >= 8
+        && data.role.size() <= 16
+        && data.role in ['super-admin', 'co-admin']
+        && (data.role == 'co-admin' || isBootstrapSuperAdminEmail(emailId))
         && data.addedByUid is string
         && data.addedByUid.size() > 0
         && data.addedByUid.size() <= 128
@@ -244,6 +270,75 @@ service cloud.firestore {
         && data.updatedByUid == request.auth.uid;
     }
 
+    function isValidPublishedFixtures(data) {
+      return data.keys().hasAll([
+          'isPublished', 'drawnCount', 'slots', 'captains', 'publishedAt', 'publishedByUid'
+        ])
+        && data.keys().hasOnly([
+          'isPublished', 'drawnCount', 'slots', 'captains', 'publishedAt', 'publishedByUid'
+        ])
+        && data.isPublished is bool
+        && data.drawnCount is int
+        && data.drawnCount >= 0
+        && data.drawnCount <= 24
+        && data.slots is map
+        && data.slots.size() <= 24
+        && data.slots.keys().hasOnly([
+          'A1', 'A2', 'A3',
+          'B1', 'B2', 'B3',
+          'C1', 'C2', 'C3',
+          'D1', 'D2', 'D3',
+          'E1', 'E2', 'E3',
+          'F1', 'F2', 'F3',
+          'G1', 'G2', 'G3',
+          'H1', 'H2', 'H3'
+        ])
+        && data.captains is map
+        && data.captains.size() <= 24
+        && data.captains.keys().hasOnly([
+          'A1', 'A2', 'A3',
+          'B1', 'B2', 'B3',
+          'C1', 'C2', 'C3',
+          'D1', 'D2', 'D3',
+          'E1', 'E2', 'E3',
+          'F1', 'F2', 'F3',
+          'G1', 'G2', 'G3',
+          'H1', 'H2', 'H3'
+        ])
+        && data.publishedAt is timestamp
+        && data.publishedAt == request.time
+        && data.publishedByUid is string
+        && data.publishedByUid.size() >= 1
+        && data.publishedByUid.size() <= 128
+        && data.publishedByUid == request.auth.uid;
+    }
+
+    function isValidTournamentHistoryEdition(data, yearId) {
+      return data.keys().hasAll([
+          'year', 'winners', 'runners', 'badgeLabel', 'uid'
+        ])
+        && data.keys().hasOnly([
+          'year', 'winners', 'runners', 'badgeLabel', 'uid'
+        ])
+        && data.year is int
+        && data.year >= 2020
+        && data.year <= 2099
+        && string(data.year) == yearId
+        && data.winners is string
+        && data.winners.size() >= 1
+        && data.winners.size() <= 60
+        && data.runners is string
+        && data.runners.size() >= 1
+        && data.runners.size() <= 60
+        && data.badgeLabel is string
+        && data.badgeLabel.size() >= 1
+        && data.badgeLabel.size() <= 60
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid == request.auth.uid;
+    }
+
     match /test/{docId} {
       allow get: if docId == 'connection';
     }
@@ -260,11 +355,20 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && (isPrimaryAdmin() || emailId == request.auth.token.email.lower());
       allow list: if isPrimaryAdmin();
-      allow create: if isPrimaryAdmin()
+      allow create: if isSignedIn()
         && isValidEmailId(emailId)
-        && isValidAdminEmail(incoming(), emailId);
-      allow update: if false;
-      allow delete: if isPrimaryAdmin() && isValidEmailId(emailId);
+        && isValidAdminEmail(incoming(), emailId)
+        && isPrimaryAdmin();
+      allow update: if isSignedIn()
+        && isValidEmailId(emailId)
+        && isValidAdminEmail(incoming(), emailId)
+        && incoming().email == existing().email
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'addedByUid', 'addedAt'])
+        && isPrimaryAdmin();
+      allow delete: if isSignedIn()
+        && isValidEmailId(emailId)
+        && !isBootstrapSuperAdminEmail(emailId)
+        && isPrimaryAdmin();
     }
 
     match /cksTeams/{teamId} {
@@ -352,6 +456,54 @@ service cloud.firestore {
       allow delete: if isSignedIn()
         && deckId == 'current'
         && isAdmin();
+    }
+
+    match /publishedFixtures/{docId} {
+      allow get: if docId == 'current';
+      allow list: if false;
+      allow create: if isSignedIn()
+        && docId == 'current'
+        && isValidPublishedFixtures(incoming())
+        && isAdmin();
+      allow update: if isSignedIn()
+        && docId == 'current'
+        && isValidPublishedFixtures(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'isPublished', 'drawnCount', 'slots', 'captains', 'publishedAt', 'publishedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && docId == 'current'
+        && isAdmin();
+    }
+
+    match /cksHistory/{yearId} {
+      allow get: if isValidHistoryYearId(yearId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidHistoryYearId(yearId)
+        && isValidTournamentHistoryEdition(incoming(), yearId)
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidHistoryYearId(yearId)
+        && isValidTournamentHistoryEdition(incoming(), yearId)
+        && incoming().year == existing().year
+        && (
+          (
+            existing().year == 2027
+            && incoming().badgeLabel == existing().badgeLabel
+            && incoming().diff(existing()).affectedKeys().hasOnly(['winners', 'runners', 'uid'])
+          )
+          || (
+            ('editionTitle' in existing() || 'winnersTeamName' in existing())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'winners', 'runners', 'badgeLabel', 'uid',
+              'editionTitle', 'winnersTeamName', 'runnersTeamName', 'status', 'theme', 'summaryNote', 'createdAt', 'updatedAt', 'updatedByUid'
+            ])
+          )
+        )
+        && isAdmin();
+      allow delete: if false;
     }
   }
 }

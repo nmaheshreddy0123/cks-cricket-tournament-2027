@@ -64,7 +64,7 @@
     },
     "AdminEmailGrant": {
       "title": "AdminEmailGrant",
-      "description": "Additional verified Google email address authorized by the primary admin for CKS tournament management.",
+      "description": "Verified Google email address authorized for CKS tournament management with explicit RBAC role (super-admin or co-admin).",
       "type": "object",
       "properties": {
         "email": {
@@ -74,19 +74,26 @@
           "pattern": "^[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}$",
           "description": "Normalized lowercase Google email address granted admin access."
         },
+        "role": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 16,
+          "enum": ["super-admin", "co-admin"],
+          "description": "Assigned tournament role: super-admin (can manage co-admins and all data) or co-admin (can manage teams, organisers, draw, and current year history)."
+        },
         "addedByUid": {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "description": "Firebase Auth UID of the primary admin who granted access."
+          "description": "Firebase Auth UID of the Super Admin who granted or synced this role."
         },
         "addedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp when the co-admin email grant was created."
+          "description": "Server timestamp when the admin role grant was created or updated."
         }
       },
-      "required": ["email", "addedByUid", "addedAt"]
+      "required": ["email", "role", "addedByUid", "addedAt"]
     },
     "CksOrganiser": {
       "title": "CksOrganiser",
@@ -247,6 +254,90 @@
         }
       },
       "required": ["deckOrder", "status", "updatedAt", "updatedByUid"]
+    },
+    "TournamentHistoryEdition": {
+      "title": "TournamentHistoryEdition",
+      "description": "Minimal CKS Cricket Fever yearly Roll of Honour record storing year, winners, runners, badgeLabel (CKS FEVER <Year>), and uid. UI presentation metadata (completed status, pill badges, card colors) is maintained statically in the frontend.",
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "integer",
+          "description": "Four-digit tournament edition year (2020 to 2099) matching the document ID."
+        },
+        "winners": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Champions (winners) team name, or TBD while in progress."
+        },
+        "runners": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Runners-up team name, or TBD while in progress."
+        },
+        "badgeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Edition label formatted as CKS FEVER <Year> (e.g., CKS FEVER 2026)."
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who saved this record."
+        }
+      },
+      "required": [
+        "year",
+        "winners",
+        "runners",
+        "badgeLabel",
+        "uid"
+      ]
+    },
+    "PublishedFixtures": {
+      "title": "PublishedFixtures",
+      "description": "Publicly visible official published snapshot of the Digital Captains Draw (Groups A–H team & captain slots, knockout readiness, and live CricHeroes schedule visibility) controlled by verified admins via the Publish button.",
+      "type": "object",
+      "properties": {
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the published draw sections (Group Details, Knockout Stage Progression, Track Live Matches) are visible to all public visitors."
+        },
+        "drawnCount": {
+          "type": "integer",
+          "description": "Number of drawn team slots included in the published snapshot (0 to 24)."
+        },
+        "slots": {
+          "type": "object",
+          "description": "Map of card codes (A1 through H3) to confirmed team names."
+        },
+        "captains": {
+          "type": "object",
+          "description": "Map of card codes (A1 through H3) to captain names (no phone numbers or private PII)."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when an admin published or updated the public fixtures."
+        },
+        "publishedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who published the fixtures."
+        }
+      },
+      "required": [
+        "isPublished",
+        "drawnCount",
+        "slots",
+        "captains",
+        "publishedAt",
+        "publishedByUid"
+      ]
     }
   },
   "firestore": {
@@ -256,11 +347,11 @@
     },
     "/adminEmails/{emailId}": {
       "schema": { "$ref": "#/entities/AdminEmailGrant" },
-      "description": "Co-admin verified Google email allowlist managed exclusively by the primary admin."
+      "description": "Role-based admin access allowlist storing Super Admins (role: super-admin) and Co-Admins (role: co-admin), managed exclusively by verified Super Admins."
     },
     "/organisers/{organiserId}": {
       "schema": { "$ref": "#/entities/CksOrganiser" },
-      "description": "Public Founders & Organisers directory cards (profile pic, name, contact number) managed dynamically by verified primary admin and co-admins."
+      "description": "Public Founders & Organisers directory cards (profile pic, name, contact number) managed dynamically by verified Super Admins and Co-Admins."
     },
     "/captainsDraw/{cardCode}": {
       "schema": { "$ref": "#/entities/CaptainsDrawSlot" },
@@ -269,6 +360,14 @@
     "/captainsDrawDeck/{deckId}": {
       "schema": { "$ref": "#/entities/CaptainsDrawDeck" },
       "description": "Admin-only shuffled deck configuration (doc ID: current) storing the 24 closed card codes for the live draw ceremony."
+    },
+    "/cksHistory/{yearId}": {
+      "schema": { "$ref": "#/entities/TournamentHistoryEdition" },
+      "description": "Public CKS Cricket Fever yearly Roll of Honour (2020 through 2027) storing only year, winners, runners, badgeLabel, and uid. Completed past years are locked; verified admins may update winners and runners only on the current year (2027)."
+    },
+    "/publishedFixtures/{docId}": {
+      "schema": { "$ref": "#/entities/PublishedFixtures" },
+      "description": "Public official published draw document (doc ID: current) displaying Groups A–H, Knockout Stage Progression, and Track Live Matches Schedule under Opening Fixtures once published by a verified admin."
     }
   }
 }
