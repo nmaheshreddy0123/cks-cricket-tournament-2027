@@ -5,7 +5,7 @@ const path = require('path');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
-const DEFAULT_ORIGIN = 'https://ais-pre-vbmwew5ep23gk4wlgc43yz-919971865523.asia-northeast1.run.app';
+const DEFAULT_ORIGIN = 'https://ais-pre-blmcmgefrlorgpaxp4c4do-919971865523.asia-northeast1.run.app';
 const indexTemplatePath = path.join(__dirname, 'index.html');
 
 function resolveOrigin(req) {

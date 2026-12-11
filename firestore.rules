@@ -313,6 +313,49 @@ service cloud.firestore {
         && data.publishedByUid == request.auth.uid;
     }
 
+    function isValidKnockoutSlotValue(slots, key) {
+      return !(key in slots) || (
+        slots[key] is string
+        && slots[key].size() <= 60
+      );
+    }
+
+    function isValidKnockoutMatches(data) {
+      return data.keys().hasAll(['slots', 'updatedAt', 'updatedByUid'])
+        && data.keys().hasOnly(['slots', 'updatedAt', 'updatedByUid'])
+        && data.slots is map
+        && data.slots.size() <= 14
+        && data.slots.keys().hasOnly([
+          'M33_A', 'M33_B',
+          'M34_A', 'M34_B',
+          'M35_A', 'M35_B',
+          'M36_A', 'M36_B',
+          'M37_A', 'M37_B',
+          'M38_A', 'M38_B',
+          'M39_A', 'M39_B'
+        ])
+        && isValidKnockoutSlotValue(data.slots, 'M33_A')
+        && isValidKnockoutSlotValue(data.slots, 'M33_B')
+        && isValidKnockoutSlotValue(data.slots, 'M34_A')
+        && isValidKnockoutSlotValue(data.slots, 'M34_B')
+        && isValidKnockoutSlotValue(data.slots, 'M35_A')
+        && isValidKnockoutSlotValue(data.slots, 'M35_B')
+        && isValidKnockoutSlotValue(data.slots, 'M36_A')
+        && isValidKnockoutSlotValue(data.slots, 'M36_B')
+        && isValidKnockoutSlotValue(data.slots, 'M37_A')
+        && isValidKnockoutSlotValue(data.slots, 'M37_B')
+        && isValidKnockoutSlotValue(data.slots, 'M38_A')
+        && isValidKnockoutSlotValue(data.slots, 'M38_B')
+        && isValidKnockoutSlotValue(data.slots, 'M39_A')
+        && isValidKnockoutSlotValue(data.slots, 'M39_B')
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
     function isValidTournamentHistoryEdition(data, yearId) {
       return data.keys().hasAll([
           'year', 'winners', 'runners', 'badgeLabel', 'uid'
@@ -470,6 +513,35 @@ service cloud.firestore {
         && isValidPublishedFixtures(incoming())
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'isPublished', 'drawnCount', 'slots', 'captains', 'publishedAt', 'publishedByUid'
+        ])
+        && (
+          (existing().isPublished == false && isAdmin())
+          || (
+            existing().isPublished == true
+            && existing().publishedAt is timestamp
+            && request.time <= existing().publishedAt + duration.value(1, 'h')
+            && isPrimaryAdmin()
+          )
+        );
+      allow delete: if isSignedIn()
+        && docId == 'current'
+        && existing().publishedAt is timestamp
+        && request.time <= existing().publishedAt + duration.value(1, 'h')
+        && isPrimaryAdmin();
+    }
+
+    match /knockoutMatches/{docId} {
+      allow get: if docId == 'current';
+      allow list: if false;
+      allow create: if isSignedIn()
+        && docId == 'current'
+        && isValidKnockoutMatches(incoming())
+        && isAdmin();
+      allow update: if isSignedIn()
+        && docId == 'current'
+        && isValidKnockoutMatches(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slots', 'updatedAt', 'updatedByUid'
         ])
         && isAdmin();
       allow delete: if isSignedIn()
