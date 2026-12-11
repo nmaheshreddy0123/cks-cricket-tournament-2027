@@ -1180,9 +1180,9 @@
               <span class="block text-[11px] text-emerald-300 sm:text-xs">Rulebook</span>
             </div>
             <div class="min-w-0">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Official Tournament Rulebook • One-Window View</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Official Tournament Rulebook • CKS-2027 Highlights</span>
               <h4 class="text-base font-bold text-white transition group-hover:text-amber-300 sm:text-lg">Rules and Regulations</h4>
-              <p class="text-xs text-slate-300">Introduction, Conduction, 10-Over Format, Umpiring Rules (Part 1 &amp; 2), Important Issues &amp; Add-ons</p>
+              <p class="text-xs text-slate-300">2027 Highlights, Conduction, 10-Over Format, Umpiring (Part 1 &amp; 2), Important Issues &amp; 2027 Add-ons</p>
             </div>
           </div>
           <div class="flex w-full shrink-0 flex-col gap-2 sm:flex-row md:w-auto">
@@ -1349,18 +1349,11 @@
                     <span class="font-mono tabular-nums text-[11px] opacity-75">03</span>
                     <span>Groups A–H</span>
                   </button>
-                  <button id="draw-stage-nav-knockouts"
-                          type="button"
-                          onclick="focusDrawStagePanel('knockouts')"
-                          class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/90 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-rose-400/60 hover:text-rose-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300">
-                    <span class="font-mono tabular-nums text-[11px] opacity-75">04</span>
-                    <span>Knockouts</span>
-                  </button>
                   <button id="draw-stage-nav-league"
                           type="button"
                           onclick="focusDrawStagePanel('league')"
                           class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/90 bg-slate-900/90 px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-emerald-400/60 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
-                    <span class="font-mono tabular-nums text-[11px] opacity-75">05</span>
+                    <span class="font-mono tabular-nums text-[11px] opacity-75">04</span>
                     <span>Live Schedule</span>
                   </button>
                 </div>
@@ -1379,7 +1372,7 @@
                 </div>
               </div>
 
-              <!-- ==================== COLLAPSIBLE STAGE STACK (01 – 05) ==================== -->
+              <!-- ==================== COLLAPSIBLE STAGE STACK (01 – 04) ==================== -->
               <div class="space-y-3.5 sm:space-y-4">
 
                 <!-- STAGE 01: SELECT CAPTAIN STEPPING UP TO DRAW -->
@@ -1503,7 +1496,7 @@
                         <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-sky-300">03</span>
                       </div>
                       <div class="min-w-0">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">03. Live League Groups (Group A – Group H)</h4>
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">03. Live League Groups (A – H)</h4>
                         <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
                           <span id="draw-groups-summary-text" class="font-mono font-semibold tabular-nums text-sky-300">0 of 8 groups complete</span>
                           <span id="draw-stage-preview-groups-sep" class="text-slate-600" aria-hidden="true">·</span>
@@ -1547,53 +1540,7 @@
                   </div>
                 </section>
 
-                <!-- STAGE 04: TENTATIVE KNOCKOUT PROGRESSION -->
-                <section id="draw-stage-panel-knockouts"
-                         data-open="false"
-                         class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
-                  <div class="draw-stage-horizon bg-gradient-to-r from-rose-400 via-amber-300 to-yellow-400" aria-hidden="true"></div>
-                  <button id="draw-stage-btn-knockouts"
-                          type="button"
-                          onclick="toggleDrawStagePanel('knockouts')"
-                          aria-expanded="false"
-                          aria-controls="draw-stage-body-knockouts"
-                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-rose-300 sm:px-5 sm:py-3.5">
-                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
-                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
-                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
-                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
-                          <circle id="draw-stage-ring-knockouts" cx="22" cy="22" r="18" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
-                        </svg>
-                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-rose-300">04</span>
-                      </div>
-                      <div class="min-w-0">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">04. Knockout Stage Progression (Tentative)</h4>
-                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
-                          <span id="draw-stage-preview-knockouts" class="font-semibold text-rose-300">4 Quarter Finals · 2 Semi Finals · 1 Final</span>
-                          <span class="text-slate-600" aria-hidden="true">·</span>
-                          <span class="truncate text-slate-300">Finalized after league stage</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-400/35 bg-rose-500/10 text-rose-200">
-                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
-                      </svg>
-                    </span>
-                  </button>
-
-                  <div id="draw-stage-body-knockouts" class="draw-stage-collapse">
-                    <div class="draw-stage-collapse-inner">
-                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3.5 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
-                        <p class="mb-3 text-xs text-slate-400">Top team from each of the 8 groups advances to Quarter Finals. Exact knockout dates and pairings are tentative and will be confirmed after league matches.</p>
-                        <div id="draw-knockout-bracket" class="grid grid-cols-1 gap-4 lg:grid-cols-3"></div>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- STAGE 05: TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP -->
+                <!-- STAGE 04: TRACK LIVE MATCHES SCHEDULE IN CRICHEROES APP -->
                 <section id="draw-stage-panel-league"
                          data-open="false"
                          class="draw-stage-panel rounded-2xl border border-emerald-500/35 bg-slate-950/80 shadow-lg">
@@ -1610,10 +1557,10 @@
                           <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
                           <circle id="draw-stage-ring-league" cx="22" cy="22" r="18" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="0" class="draw-stage-ring-progress"></circle>
                         </svg>
-                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-emerald-300">05</span>
+                        <span class="pointer-events-none absolute font-mono text-xs font-extrabold tabular-nums text-emerald-300">04</span>
                       </div>
                       <div class="min-w-0">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">05. Track Live Matches Schedule in CricHeroes App</h4>
+                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">04. Track Live Matches Schedule in CricHeroes App</h4>
                         <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
                           <span id="draw-stage-preview-league" class="font-semibold text-amber-300">Matches schedule will release soon...</span>
                           <span class="text-slate-600" aria-hidden="true">·</span>
@@ -2533,16 +2480,30 @@
             </svg>
           </span>
           <div class="min-w-0">
-            <h3 class="truncate text-sm font-bold tracking-tight text-white sm:text-base">CKS Rules &amp; Regulations — Official Rulebook</h3>
-            <p class="truncate text-[11px] text-blue-100/90 sm:text-xs">Sri Chinna Kesava Swamy Association</p>
+            <h3 class="truncate text-sm font-bold tracking-tight text-white sm:text-base">CKS Rules &amp; Regulations — 2027 Official Rulebook</h3>
+            <p class="truncate text-[11px] text-blue-100/90 sm:text-xs">Sri Chinna Kesava Swamy Association · Points to Discuss (13.12.2026)</p>
           </div>
         </div>
-        <button type="button"
-                onclick="closeRulesNotepadModal()"
-                aria-label="Close Rules Document"
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white transition hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-          ✕
-        </button>
+        <div class="flex shrink-0 items-center gap-2">
+          <a href="/assets/aistudio/Points_to_discuss_on_13.12.2026_9e355921.pdf"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/25 bg-white/15 px-3 text-[11px] font-bold text-white transition hover:bg-white hover:text-[#18488c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-xs">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="hidden sm:inline">Original PDF</span>
+            <span class="sm:hidden">PDF</span>
+          </a>
+          <button type="button"
+                  onclick="closeRulesNotepadModal()"
+                  aria-label="Close Rules Document"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white transition hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            ✕
+          </button>
+        </div>
       </div>
 
       <!-- Highlighted Section Bullet Tabs Toolbar -->
@@ -2591,6 +2552,40 @@
         </p>
 
         <div id="admin-auth-feedback" class="hidden rounded-xl border border-red-500/40 bg-red-950/30 p-2.5 text-[11px] leading-relaxed text-red-200"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET PREVIOUS DRAW CONFIRMATION MODAL (SUPER ADMIN) ==================== -->
+  <div id="reset-draw-confirm-modal" onclick="closeResetPublishedDrawModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-rose-500/45 bg-slate-900 p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rose-500/45 bg-rose-500/15 text-lg">🗑️</div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Reset Previous Draw?</h3>
+            <p class="text-[11px] text-rose-300">Super Admin Action · Deletes All Draw Data</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeResetPublishedDrawModal()" class="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-red-600 hover:text-white">✕</button>
+      </div>
+
+      <p class="mb-4 text-xs leading-relaxed text-slate-300">
+        This will permanently delete <strong class="text-white">all drawn team assignments</strong>, the <strong class="text-white">saved card deck</strong>, and the <strong class="text-white">published Groups &amp; Knockout Stage section</strong> from the database so you can start a fresh Digital Captains Draw from 0 / 24.
+      </p>
+
+      <div class="flex items-center justify-end gap-2">
+        <button type="button"
+                onclick="closeResetPublishedDrawModal()"
+                class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700">
+          Cancel
+        </button>
+        <button id="confirm-reset-published-draw-btn"
+                type="button"
+                onclick="confirmResetPublishedDraw()"
+                class="rounded-xl border border-rose-400/60 bg-rose-600 px-4 py-2 text-xs font-extrabold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-50">
+          Yes, Delete &amp; Start Fresh
+        </button>
       </div>
     </div>
   </div>
@@ -2983,10 +2978,48 @@
     const RULES_NOTEPAD_SECTIONS = [
       {
         id: "rule-sec-1",
-        chip: "Intro",
-        heading: "1. Introduction",
+        chip: "Highlights",
+        heading: "1. Introduction & 2027 Key Highlights",
         items: [
-          "Official CKS Cricket Fever Tournament Rulebook (Points to Discuss & Playing Conditions)."
+          "Official CKS Cricket Fever-2027 Tournament Rulebook — Points to Discuss on 13.12.2026 & Official Playing Conditions."
+        ],
+        highlights: [
+          {
+            badge: "NEW 2027",
+            tone: "emerald",
+            title: "60-Sec Over Clock & 1-Min Batter Timer",
+            desc: "Fielding side must start each over within 60 seconds; incoming batter ready within 1 minute. 1st warning, 2nd final warning, 3rd+ = 5 penalty runs."
+          },
+          {
+            badge: "NEW 2027",
+            tone: "emerald",
+            title: "₹1,000 Hat-Trick & ₹2,000 Short Film / Reels",
+            desc: "New ₹1,000 cash prize for a hat-trick wicket, plus upgraded Rs.2000/- prize for best short film or 30–60 sec tournament videos."
+          },
+          {
+            badge: "UPDATED",
+            tone: "amber",
+            title: "Leg-Side Cap & Strict Free-Hit Lock",
+            desc: "Max five (5) fielders on the leg side at delivery (bowler excluded). No field or position exchange on free hits unless breach or batter suspension."
+          },
+          {
+            badge: "UPDATED",
+            tone: "amber",
+            title: "Expanded Mankading & Retirement Rules",
+            desc: "Clear delivery-swing cutoff for non-striker run-out (appeal required). Formal 'Retired – not out' vs 'Retired – out' rules & substitute keeper consent."
+          },
+          {
+            badge: "DEADLINE",
+            tone: "blue",
+            title: "15-Member Squad Lock by 05.01.2027",
+            desc: "Captains must ensure only 15 players are listed in CricHeroes App by 05.01.2027. Uniform team dress code is strictly mandatory."
+          },
+          {
+            badge: "FORMAT",
+            tone: "blue",
+            title: "10 Overs / 45 Mins & Snow Grace Rule",
+            desc: "2 overs per bowler, Power Play (overs 1–2), Power Surge (1 over in 7–10), 5-min innings gap (±5 runs), and ground-only snow clearance grace."
+          }
         ]
       },
       {
@@ -3026,7 +3059,10 @@
         items: [
           "1. All extras will be there including Byes. Leg Byes will not be there as LBW is not there.",
           "2. Free hit for all kinds of no-balls (except for illegal bowling check no-ball). If the bowler or keeper disturbs the stumps, that ball will also be given no-ball.",
-          "3. Only 5 fielders are allowed on leg side. Also with 5 Fielders on the leg side if the bowler chooses to come round the wicket then it will be called a No-Ball.",
+          {
+            text: "3. At the instant of delivery, there may not be more than five (5) fielders on the leg side. Bowler will not be counted for this.",
+            tag: "UPDATED"
+          },
           "4. There should be minimum 4 fielders inside 30 yards circle. If not then it's a No-BALL.",
           "5. If any umpire doesn't notice the breach of fielding restrictions as mentioned in point 3 and 4 above, referee can declare it as No-Ball.",
           "6. If the Bowler does not announce guard then umpire will ask for it. It will be umpire's responsibility to verify guard with the Bowler and inform the batsman at the strikers end. No-Ball will not be given if the bowler forget to inform guard. Don't worry about forgetting to inform guard.",
@@ -3034,7 +3070,11 @@
           "8. If the Bowler Steps on the line with some part of foot behind the line then it cannot be a No Ball. Even if the Bowler slides out after landing or lifts his leg while delivering the ball or after delivering the ball, it does not matter as per ICC rule for overstepping. What matters is where the bowler landed his foot. Remember only where he landed counts, what happens after that does not count as overstepping.",
           "9. Balls down the leg side will be declared wide. But if the batsman moves over intentionally to escape from the ball then it will be umpire's call to decide.",
           "10. If a batsman caught out, then new batsman will take strike, irrespective of run-up of the batsman (except for the last ball of the over).",
-          "11. Regarding mankading: When ball comes into the play (Bowler is ready to bowl or umpire permits bowler to bowl), the non striker should not leave the crease, until the ball is released from bowler hands. If the non striker leaves the crease, then the bowler can run out the non striker."
+          "11. Regarding mankading: When ball comes into the play (Bowler is ready to bowl or umpire permits bowler to bowl), the non striker should not leave the crease, until the ball is released from bowler hands. If the non striker leaves the crease, then the bowler can run out the non striker.",
+          {
+            text: "12. No hit-wicket, if the bowler doesn't deliver the ball.",
+            tag: "NEW 2027"
+          }
         ]
       },
       {
@@ -3050,14 +3090,29 @@
           "6. Players cannot use cell phone while they are on the field. If found the bowling team will be penalised with NO-Ball.",
           "7. Bi-Runners will not be allowed unless the player is injured during the course of the play. We won't grant Bi Runner just because the player aged, fat, tired, de-hydrated. If any player fell with an accident/had surgery recently, then he can avail bi-runner duly submitting proofs and getting consent from opponent captain.",
           "8. If a player is substituted for more than 50% of the allotted overs for a team (in respect of first bowling team), then he cannot bat or bowl in the rest of the match but can come in as a fielder. The Substitute player who took field in his position will convert to a main player, he cannot bowl but can bat.",
-          "9. If a Player is Retired hurt due to genuine injury during the play and leaves the field in the middle of an innings, he can come to bat at any time at the fall of a wicket.",
-          "10. No fielder should leave the ground without permission from the umpire. If one leaves without permission, the umpire will award the ball as No-Ball."
+          {
+            text: "9. A substitute shall not bowl or act as captain but may act as wicket-keeper only with the consent of the umpires.",
+            tag: "NEW 2027"
+          },
+          {
+            text: "10. If a batter retires because of illness, injury or any other unavoidable cause, that batter is entitled to resume his innings. If for any reason this does not happen, that batter is to be recorded as 'Retired – not out'. If a batter retires for any reason other than these, that batter is to be recorded as 'Retired – out'. If after retiring a batter resumes his innings, it shall be only at the fall of a wicket or the retirement of another batter.",
+            tag: "UPDATED"
+          },
+          "11. No fielder should leave the ground without permission from the umpire. If one leaves without permission, the umpire will award the ball as No-Ball.",
+          {
+            text: "12. Unless prevented from doing so by the umpires or the batters, the fielding side shall start each over within 60 seconds of the previous over being completed. If not followed, 1st time warning, 2nd time final warning and from 3rd time onwards 5 penalty runs will be added to the batting team.",
+            tag: "NEW 2027"
+          },
+          {
+            text: "13. Incoming batter should be in a position to take guard or his partner ready to receive the next ball within 1 minute of the fall of the previous wicket. If not followed, 1st time warning, 2nd time final warning and from 3rd time onwards 5 penalty runs will be deducted from the scored runs.",
+            tag: "NEW 2027"
+          }
         ]
       },
       {
         id: "rule-sec-other",
         chip: "Other Issues",
-        heading: "6. Other Important Issues",
+        heading: "6. Other Important Issues (1 – 9)",
         items: [
           "1. Illegal bowling action: On receiving appeal from the batsman, both umpires will check and arrive a decision.",
           "   a) The ball for which the batsman appealed will be considered as Dead Ball, if he doesn't attempt a shot and inform umpires.",
@@ -3073,9 +3128,15 @@
           "   f) Only one waist height no balls are permitted from the bowler for the whole innings. For first instance, final warning. If it is repeated second time, suspend the bowler in that innings. Here free hit ball should be bowled by the new bowler.",
           "   g) OUTs for No ball: Run out, obstructing the field and Hitting the ball twice.",
           "   h) No stump out for a No-ball and free hit ball.",
-          "   i) No field changes are allowed for Free hit. If the No ball is due to \"Field restriction breach\", then only field change is allowed.",
-          "   j) The umpire shall call and signal No ball if a ball which he/she considers to have been delivered, without having previously touched bat or person of the striker, - (a) bounces more than once or rolls along the ground before it reaches the popping crease. - (b) pitches wholly or partially off the pitch (outside area of pitch) before it reaches the line of the striker's wicket.",
-          "3. Mankading: The bowler should appeal for mankading, then only umpire has to take decision. If there is no appeal, the umpire call signal \"Dead ball\".",
+          {
+            text: "   i) Neither field changes nor the exchange of individuals between fielding positions are permitted for free hit deliveries unless: (1) the player on striking is changed due to suspension on the previous player by the umpire and (2) The No ball was the result of a fielding restriction breach, in which case the field may be changed to the extent of correcting the breach.",
+            tag: "UPDATED"
+          },
+          "   j) The umpire shall call and signal No ball if a ball which he/she considers to have been delivered, without having previously touched bat or person of the striker, – (a) bounces more than once – or rolls along the ground before it reaches the popping crease. – (b) pitches wholly or partially off the pitch (outside area of pitch) before it reaches the line of the striker's wicket.",
+          {
+            text: "3. Mankading: If the non-striker is out of his ground at any time from the moment the ball comes into play until the moment the bowler's arm reaches the highest point of his normal bowling action in the delivery swing, the non-striker is liable to be Run out. In these circumstances, the non-striker will be out Run out if he is out of his ground when his wicket is broken by the bowler throwing the ball at the wicket or by the bowler's hand holding the ball, whether or not the ball is subsequently delivered. Even if the non-striker had left their ground before the moment the bowler's arm reaches the highest point of their normal bowling action in the delivery swing, once the bowler has reached that point it is no longer possible for the bowler to run out the non-striker under this law. The bowler should appeal for mankading, then only umpire has to take decision. If there is no appeal, the umpire call signal \"Dead ball\".",
+            tag: "UPDATED"
+          },
           "4. Super Over:",
           "   a) Umpires will not change their ends.",
           "   b) Field restrictions followed in the last over should be followed in the Super over.",
@@ -3090,33 +3151,42 @@
       },
       {
         id: "rule-sec-important",
-        chip: "Most Important",
-        heading: "7. Most Important",
+        chip: "Conduct & Kit",
+        heading: "7. Other Important Issues — Dress Code, Bat & Conduct (10 – 17)",
         items: [
-          "1. All the players of one team should attend the match with similar dress code. Players without dress code will not be allowed strictly to play the match.",
-          "2. All the team captains should ensure that only 15 members of their team are available in the CricHeroes App by 05.01.2026.",
-          "3. Overall bat length shall not be more than 38 inches. Blade: Max width-4.25 inches, max depth-2.64 inches. The management will not check the bats, but whenever any opponent team complaints about the size of the bat, umpires will check for the measurements.",
-          "4. As runs are there for byes and over throws, some are applying for runout after keeping the ball with the fielder idle. For example, batter at striking end hit the ball and take a run. Batters settled for only one run and leave the crease for chat with each other or for bat exchange, then fielder/wicket keeper should not attempt a runout. As it is a gentlemen's game, be gentle. Both umpires are watching everything.",
+          "10. All the players of one team should attend the match with similar dress code. Players without dress code will not be allowed strictly to play the match.",
+          {
+            text: "11. All the team captains should ensure that only 15 members of their team are available in the CricHeroes App by 05.01.2027.",
+            tag: "UPDATED"
+          },
+          "12. Overall bat length shall not be more than 38 inches. Blade: Max width-4.25 inches, max depth-2.64 inches. The management will not check the bats, but whenever any opponent team complaints about the size of the bat, umpires will check for the measurements.",
+          "13. As runs are there for byes and over throws, some are applying for runout after keeping the ball with the fielder idle. For example, batter at striking end hit the ball and take a run. Batters settled for only one run and leave the crease for chat with each other or for bat exchange, then fielder/wicket keeper should not attempt a runout. As it is a gentlemen's game, be gentle. Both umpires will be watching everything.",
           "   a. It is advised to batters, not to leave the creases without the ball being dead. Ball will become dead, when it reaches bowler end or keeper end or if the fielder holds the ball intentionally for more than 5 seconds, even after the surroundings get settled.",
           "   b. It is also advised to the batters to return to the crease, when you attempt any shot leaving the crease and miss the ball.",
           "   c. It is advised to the fielders not to keep the ball for more time. Throw the ball to the either end of the wickets.",
-          "5. The umpire shall not adjudge a delivery as being a Wide, if the striker, by moving, either causes the ball to pass wide of him or brings the ball sufficiently within reach to be able to hit it by means of a normal cricket stroke.",
-          "6. Hit wicket will not be there for a No-ball.",
-          "7. If the batsman touched the wickets with his body or bat during a delivery and if the bowler doesn't deliver the ball, then there will be no hit wicket.",
-          "8. The bowler's back foot must land within and not touching the return crease appertaining to his stated mode of delivery. If it touches or crosses, then No-ball."
+          "14. The umpire shall not adjudge a delivery as being a Wide, if the striker, by moving, either causes the ball to pass wide of him or brings the ball sufficiently within reach to be able to hit it by means of a normal cricket stroke.",
+          "15. Hit wicket will not be there for a No-ball.",
+          "16. If the batsman touched the wickets with his body or bat during a delivery and if the bowler doesn't deliver the ball, then there will be no hit wicket.",
+          "17. The bowler's back foot must land within and not touching the return crease appertaining to his stated mode of delivery. If it touches or crosses, then No-ball."
         ]
       },
       {
         id: "rule-sec-addons",
-        chip: "Add-ons",
-        heading: "8. Add-ons for CKS Cricket Fever-2026",
+        chip: "2027 Add-ons",
+        heading: "8. Add-ons for CKS Cricket Fever-2027",
         items: [
           "1. 500 cash prize for scoring of min 50 runs by an individual.",
           "2. 500 cash prize for 5 wkt haul.",
           "3. 500 cash prize for min 6 sixes in a match by an individual.",
-          "4. We will prepare a presentation card for \"game changer of the match\" and we present the same to that game changer. This is just only for photo purpose. No cash prize for this one.",
-          "5. Before starting of the tournament (during captains meet), we will give announcement that cash prize of Rs.1500/- for the best short film. Here, the short films should cover our tournament highlights and visuals. We announce this and ask the captains to share their village groups also. More youth will participate in this. Our tournament will get more audience by this way.",
-          "6. We can offer 1 over challenges to any player. Interested players of all teams should register with us. To participate in this, the interested players should register with us on payment of Rs.200/- per over. If he is a batter, he can challenge that he can hit atleast one six in one over. If he is a bowler, he can challenge that, he will not concede any six in his over. We can match the profiles, and arrange one over competitions after completion all the matches on every tournament day (except on final day). One player can participate any number of times. Winner of that one over competition will get 325 rs. 75 rs for us for conducting. Players and audience will get more entertainment with these type of challenges."
+          {
+            text: "4. 1000 cash prize for a hat-trick wicket.",
+            tag: "NEW 2027"
+          },
+          "5. We will prepare a presentation card for \"game changer of the match\" and we present the same to that game changer. This is just only for photo purpose. No cash prize for this one.",
+          {
+            text: "6. Cash prize of Rs.2000/- for the best short film which covers our tournament highlights and visuals. Not only short films, they can make short videos of length ranging from 30 sec to 60 sec also. Captains have to share this in their village groups also.",
+            tag: "UPDATED"
+          }
         ]
       }
     ];
@@ -3134,14 +3204,22 @@
       "(" +
         [
           "Rs\\.\\d+\\/-",
+          "1000 cash prize",
           "500 cash prize",
-          "325 rs\\.?",
-          "75 rs\\.?",
+          "hat-trick wicket",
+          "30 sec to 60 sec",
+          "game changer of the match",
           "10 overs per 45 minutes",
           "10 overs",
+          "Red Hard Tennis \\(Vicky\\) Ball",
           "2 overs per each bowler",
           "20 minutes",
           "10 Mnts grace time",
+          "60 seconds",
+          "within 1 minute",
+          "1st time warning",
+          "2nd time final warning",
+          "3rd time onwards",
           "5 penalty runs",
           "penalty runs",
           "5 additional runs",
@@ -3152,10 +3230,15 @@
           "30-yard circle",
           "30 yd circle",
           "30 yards circle",
+          "five \\(5\\) fielders on the leg side",
           "Power Play",
           "Power Surge",
           "Super [Oo]ver",
           "Free hit",
+          "free hit deliveries",
+          "No hit-wicket",
+          "Retired [–-] not out",
+          "Retired [–-] out",
           "No-BALL",
           "NO-Ball",
           "No-Ball",
@@ -3165,13 +3248,18 @@
           "NOT OUT",
           "Fair play award",
           "Emerging player award",
+          "130-150",
+          "10-20",
           "final warning",
           "suspend the player",
           "suspend the bowler",
           "cancel the bowler",
+          "more than 50%",
           "38 inches",
+          "4\\.25 inches",
+          "2\\.64 inches",
           "15 members",
-          "05\\.01\\.2026",
+          "05\\.01\\.2027",
           "similar dress code",
           "Umpires decisions are final",
           "Umpire's decision is final"
@@ -3217,23 +3305,39 @@
       }).join("");
     }
 
+    function renderRuleStatusBadge(tag) {
+      if (!tag) return "";
+      if (tag === "NEW 2027") {
+        return `<span class="mr-1.5 inline-flex items-center rounded bg-emerald-600 px-1.5 py-0.5 align-middle text-[9px] font-extrabold uppercase tracking-wider text-white sm:text-[10px]">NEW 2027</span>`;
+      }
+      return `<span class="mr-1.5 inline-flex items-center rounded bg-amber-600 px-1.5 py-0.5 align-middle text-[9px] font-extrabold uppercase tracking-wider text-white sm:text-[10px]">${escapeNotepadHtml(tag)}</span>`;
+    }
+
     function renderRulesNotepadDocument() {
       const sheet = document.getElementById("rules-notepad-sheet");
       if (!sheet) return;
 
       const sectionsHtml = RULES_NOTEPAD_SECTIONS.map((sec, secIdx) => {
-        const listItemsHtml = sec.items.map((rawItem) => {
+        const listItemsHtml = sec.items.map((entry) => {
+          const rawItem = typeof entry === "string" ? entry : entry.text;
+          const itemTag = typeof entry === "string" ? "" : (entry.tag || "");
           const isSubItem = rawItem.startsWith("   ");
           const trimmed = rawItem.trim();
+          const rowHighlightCls = itemTag === "NEW 2027"
+            ? "rounded-lg border border-emerald-200/90 bg-emerald-50/55 px-2.5 py-2"
+            : itemTag === "UPDATED"
+              ? "rounded-lg border border-amber-200/90 bg-amber-50/55 px-2.5 py-2"
+              : "";
+          const badgeHtml = renderRuleStatusBadge(itemTag);
 
           if (isSubItem) {
             const subLetterMatch = trimmed.match(/^([a-z][\)\.])\s+(.*)$/);
             if (subLetterMatch) {
               const [, subLabel, subBody] = subLetterMatch;
               return `
-                <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px]">
+                <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px] ${rowHighlightCls}">
                   <span class="mt-0.5 min-w-[18px] shrink-0 font-bold text-[#18488c]">${escapeNotepadHtml(subLabel)}</span>
-                  <span class="min-w-0 flex-1">${formatRuleWordText(subBody)}</span>
+                  <span class="min-w-0 flex-1">${badgeHtml}${formatRuleWordText(subBody)}</span>
                 </li>
               `;
             }
@@ -3248,9 +3352,9 @@
             }
 
             return `
-              <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px]">
+              <li class="ml-5 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-700 sm:ml-8 sm:text-[12.5px] ${rowHighlightCls}">
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full border border-[#18488c] bg-white" aria-hidden="true"></span>
-                <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
+                <span class="min-w-0 flex-1">${badgeHtml}${formatRuleWordText(trimmed)}</span>
               </li>
             `;
           }
@@ -3259,20 +3363,48 @@
           if (numMatch) {
             const [, numLabel, bodyText] = numMatch;
             return `
-              <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-800 sm:text-[13px]">
-                <span class="mt-0.5 inline-flex min-w-[22px] shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#18488c] ring-1 ring-blue-200/80">${escapeNotepadHtml(numLabel)}</span>
-                <span class="min-w-0 flex-1">${formatRuleWordText(bodyText)}</span>
+              <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-800 sm:text-[13px] ${rowHighlightCls}">
+                <span class="mt-0.5 inline-flex min-w-[24px] shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#18488c] ring-1 ring-blue-200/80">${escapeNotepadHtml(numLabel)}</span>
+                <span class="min-w-0 flex-1">${badgeHtml}${formatRuleWordText(bodyText)}</span>
               </li>
             `;
           }
 
           return `
-            <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-700 sm:text-[13px]">
+            <li class="flex items-start gap-2.5 pt-0.5 text-[12px] leading-relaxed text-slate-700 sm:text-[13px] ${rowHighlightCls}">
               <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#18488c]" aria-hidden="true"></span>
-              <span class="min-w-0 flex-1">${formatRuleWordText(trimmed)}</span>
+              <span class="min-w-0 flex-1">${badgeHtml}${formatRuleWordText(trimmed)}</span>
             </li>
           `;
         }).join("");
+
+        const highlightsGridHtml = Array.isArray(sec.highlights) && sec.highlights.length > 0
+          ? `
+            <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              ${sec.highlights.map((hl) => {
+                const toneCardCls = hl.tone === "emerald"
+                  ? "border-emerald-200 bg-emerald-50/70"
+                  : hl.tone === "amber"
+                    ? "border-amber-200 bg-amber-50/70"
+                    : "border-blue-200 bg-blue-50/65";
+                const toneBadgeCls = hl.tone === "emerald"
+                  ? "bg-emerald-600 text-white"
+                  : hl.tone === "amber"
+                    ? "bg-amber-600 text-white"
+                    : "bg-[#18488c] text-white";
+                return `
+                  <div class="rounded-xl border ${toneCardCls} p-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${toneBadgeCls}">${escapeNotepadHtml(hl.badge)}</span>
+                      <h5 class="text-[12px] font-extrabold leading-snug text-slate-900 sm:text-[12.5px]">${escapeNotepadHtml(hl.title)}</h5>
+                    </div>
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-slate-700 sm:text-[11.5px]">${formatRuleWordText(hl.desc)}</p>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `
+          : "";
 
         return `
           <section id="${sec.id}" data-rule-section="${sec.id}" class="${secIdx > 0 ? "mt-7 border-t border-slate-100 pt-6" : "mt-5"}">
@@ -3283,15 +3415,16 @@
             <ul class="space-y-2">
               ${listItemsHtml}
             </ul>
+            ${highlightsGridHtml}
           </section>
         `;
       }).join("");
 
       sheet.innerHTML = `
         <header class="border-b-2 border-[#18488c]/85 pb-4">
-          <p class="text-[12px] font-extrabold uppercase leading-snug tracking-[0.12em] text-[#18488c] sm:text-[14px]">Sri Chinna Kesava Swamy Association · CKS Cricket Fever</p>
+          <p class="text-[12px] font-extrabold uppercase leading-snug tracking-[0.12em] text-[#18488c] sm:text-[14px]">Sri Chinna Kesava Swamy Association · CKS Cricket Fever-2027</p>
           <h2 class="mt-1 text-[22px] font-extrabold tracking-tight text-slate-950 sm:text-[28px]">Official Tournament Rules &amp; Regulations</h2>
-          <p class="mt-1 text-[10px] font-medium text-slate-500 sm:text-[12px]">Playing Conditions, Match Conduction, Umpiring Directives &amp; Special Awards</p>
+          <p class="mt-1 text-[10px] font-medium text-slate-500 sm:text-[12px]">Points to Discuss (13.12.2026) · Match Conduction, Umpiring Directives, 2027 Updates &amp; Cash Add-ons</p>
         </header>
         ${sectionsHtml}
       `;
@@ -3404,6 +3537,12 @@
           const historyModal = document.getElementById("history-edit-modal");
           if (historyModal && !historyModal.classList.contains("hidden")) {
             window.closeHistoryEditModal();
+          }
+        }
+        if (typeof window.closeResetPublishedDrawModal === "function") {
+          const resetDrawModal = document.getElementById("reset-draw-confirm-modal");
+          if (resetDrawModal && !resetDrawModal.classList.contains("hidden")) {
+            window.closeResetPublishedDrawModal();
           }
         }
       }
@@ -3722,6 +3861,9 @@
     let unsubscribeCaptainsDrawDeck = null;
     let publishedFixturesData = null;
     let hasInitialPublishedFixturesSnapshot = false;
+    let hasInitialCaptainsDrawDeckSnapshot = false;
+    let hasInitialCaptainsDrawSlotsSnapshot = false;
+    let hasAutoCleanedOrphanedDraw = false;
     let isPublishingFixtures = false;
     // =========================================================================
     // DIGITAL CAPTAINS DRAW STUDIO — PUBLISH LOCK FLAG (CODER OVERRIDE)
@@ -3735,7 +3877,7 @@
     // - true  (override): Force-hides & locks the Digital Captains Draw Studio for all admins.
     // =========================================================================
     const CAPTAINS_DRAW_LOCK_CONFIG = {
-      isPublished: false // true to make lock and false to make unlock
+      isPublished: null // null = auto-hide once published in Firestore; false = force unlock; true = force lock
     };
     let drawAudioCtx = null;
     let firestoreOrganisers = [];
@@ -4205,6 +4347,15 @@
                            onclick="closeSiteMenu(); seedTournamentHistoryToFirebase();"
                            class="w-full rounded-lg border border-amber-400/50 bg-amber-500/20 px-2.5 py-1.5 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950">
                      ☁️ Clean &amp; Sync cksHistory (${historyNormalizedCount}/${DEFAULT_TOURNAMENT_HISTORY.length})
+                   </button>`
+                : ""
+            }
+            ${
+              Boolean(publishedFixturesData?.isPublished) && CAPTAINS_DRAW_LOCK_CONFIG.isPublished !== true
+                ? `<button type="button"
+                           onclick="closeSiteMenu(); openResetPublishedDrawModal();"
+                           class="w-full rounded-lg border border-rose-500/45 bg-rose-500/15 px-2.5 py-1.5 text-[11px] font-extrabold text-rose-200 transition hover:bg-rose-600 hover:text-white">
+                     🗑️ Reset Previous Draw &amp; Unpublish
                    </button>`
                 : ""
             }
@@ -5336,6 +5487,7 @@
       closeCoAdminModal();
       closeOrganiserModal();
       closeHistoryEditModal();
+      closeResetPublishedDrawModal();
       await signOut(auth);
       showToast("Signed out.", "info");
     }
@@ -8040,6 +8192,36 @@
       }
     }
 
+    function resetLocalDrawStudioUIState() {
+      drawDeckOrder = shuffleStringArray(ALL_DRAW_CARD_CODES);
+      selectedDrawTeamSlot = null;
+      lastHighlightedDrawCode = null;
+      lastDrawRevealMessage = "";
+      drawScheduleGroupFilter = "ALL";
+      drawStageOpenState.captains = true;
+      drawStageOpenState.deck = true;
+      drawStageOpenState.groups = false;
+      drawStageOpenState.league = false;
+    }
+
+    function maybeSyncDeletedDrawDeckCleanup() {
+      if (!isAdminUser || !auth?.currentUser || !db) return;
+      if (hasAutoCleanedOrphanedDraw || isSavingDrawAction || isPublishingFixtures) return;
+      if (CAPTAINS_DRAW_LOCK_CONFIG.isPublished === true) return;
+      if (!hasInitialCaptainsDrawDeckSnapshot || !hasInitialCaptainsDrawSlotsSnapshot || !hasInitialPublishedFixturesSnapshot) return;
+      if (hasPersistedDrawDeck) return;
+      if (captainsDrawByCode.size === 0 && !publishedFixturesData?.isPublished) return;
+
+      hasAutoCleanedOrphanedDraw = true;
+      setTimeout(() => {
+        executeFullCaptainsDrawReset({
+          allowWhenPublished: true,
+          openStudioAfter: false,
+          isAutoSyncFromDeletedDeck: true
+        });
+      }, 0);
+    }
+
     function detachCaptainsDrawListeners() {
       if (typeof unsubscribeCaptainsDrawSlots === "function") {
         unsubscribeCaptainsDrawSlots();
@@ -8052,7 +8234,11 @@
       captainsDrawByCode = new Map();
       drawDeckOrder = [];
       hasPersistedDrawDeck = false;
+      hasInitialCaptainsDrawDeckSnapshot = false;
+      hasInitialCaptainsDrawSlotsSnapshot = false;
+      hasAutoCleanedOrphanedDraw = false;
       selectedDrawTeamSlot = null;
+      lastHighlightedDrawCode = null;
       lastDrawRevealMessage = "";
     }
 
@@ -8066,16 +8252,24 @@
         unsubscribeCaptainsDrawDeck = onSnapshot(
           doc(db, "captainsDrawDeck", "current"),
           (snap) => {
+            hasInitialCaptainsDrawDeckSnapshot = true;
             if (snap.exists()) {
               const data = snap.data();
               if (Array.isArray(data?.deckOrder) && data.deckOrder.length === 24) {
                 drawDeckOrder = [...data.deckOrder];
                 hasPersistedDrawDeck = true;
+                hasAutoCleanedOrphanedDraw = false;
               }
             } else {
               hasPersistedDrawDeck = false;
-              ensureLocalDrawDeck();
+              if (captainsDrawByCode.size === 0 && !publishedFixturesData?.isPublished) {
+                resetLocalDrawStudioUIState();
+              } else {
+                ensureLocalDrawDeck();
+              }
+              maybeSyncDeletedDrawDeckCleanup();
             }
+            syncCaptainsDrawStudioVisibility();
             renderCaptainsDrawStudio();
           },
           (error) => {
@@ -8090,6 +8284,7 @@
         unsubscribeCaptainsDrawSlots = onSnapshot(
           slotsQuery,
           (snapshot) => {
+            hasInitialCaptainsDrawSlotsSnapshot = true;
             const nextMap = new Map();
             snapshot.forEach((docSnap) => {
               const data = docSnap.data();
@@ -8098,10 +8293,16 @@
               }
             });
             captainsDrawByCode = nextMap;
-            if (selectedDrawTeamSlot !== null) {
+            if (nextMap.size === 0 && !hasPersistedDrawDeck) {
+              selectedDrawTeamSlot = null;
+              lastHighlightedDrawCode = null;
+              lastDrawRevealMessage = "";
+              drawScheduleGroupFilter = "ALL";
+            } else if (selectedDrawTeamSlot !== null) {
               const alreadyDrawn = Array.from(nextMap.values()).some((d) => d.teamSlot === selectedDrawTeamSlot);
               if (alreadyDrawn) selectedDrawTeamSlot = null;
             }
+            maybeSyncDeletedDrawDeckCleanup();
             renderCaptainsDrawStudio();
           },
           (error) => {
@@ -8114,7 +8315,7 @@
       renderCaptainsDrawStudio();
     }
 
-    const DRAW_STAGE_KEYS = ["captains", "deck", "groups", "knockouts", "league"];
+    const DRAW_STAGE_KEYS = ["captains", "deck", "groups", "league"];
     const DRAW_STAGE_ACTIVE_STYLES = {
       captains: {
         panelBorder: "border-amber-400/45",
@@ -8131,11 +8332,6 @@
         navActive: "border-sky-400/60 bg-sky-500/20 text-sky-200 font-extrabold",
         navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-sky-400/50 hover:text-sky-200"
       },
-      knockouts: {
-        panelBorder: "border-rose-400/45",
-        navActive: "border-rose-400/60 bg-rose-500/20 text-rose-200 font-extrabold",
-        navIdle: "border-slate-700/90 bg-slate-900/90 text-slate-300 font-bold hover:border-rose-400/50 hover:text-rose-200"
-      },
       league: {
         panelBorder: "border-emerald-400/45",
         navActive: "border-emerald-400/60 bg-emerald-500/20 text-emerald-200 font-extrabold",
@@ -8147,8 +8343,7 @@
       captains: true,
       deck: true,
       groups: false,
-      league: false,
-      knockouts: false
+      league: false
     };
 
     function syncDrawStagePanelsUI() {
@@ -8237,7 +8432,6 @@
           drawStageOpenState.deck = true;
           drawStageOpenState.groups = isDesktop;
           drawStageOpenState.league = false;
-          drawStageOpenState.knockouts = false;
         }
         ensureLocalDrawDeck();
         renderCaptainsDrawStudio();
@@ -8496,6 +8690,127 @@
       }
     }
 
+    function openResetPublishedDrawModal() {
+      if (!isPrimaryAdminUser) {
+        showToast("Only Super Admins can reset a published draw.", "info");
+        return;
+      }
+      if (CAPTAINS_DRAW_LOCK_CONFIG.isPublished === true) {
+        showToast("Draw Studio is locked by configuration.", "info");
+        return;
+      }
+      const modal = document.getElementById("reset-draw-confirm-modal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeResetPublishedDrawModal() {
+      const modal = document.getElementById("reset-draw-confirm-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    async function executeFullCaptainsDrawReset({ allowWhenPublished = false, openStudioAfter = false, isAutoSyncFromDeletedDeck = false } = {}) {
+      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette) return false;
+      if (CAPTAINS_DRAW_LOCK_CONFIG.isPublished === true) return false;
+      if (!allowWhenPublished && isCaptainsDrawLockedByPublish()) return false;
+      if (allowWhenPublished && !isAutoSyncFromDeletedDeck && !isPrimaryAdminUser && isCaptainsDrawLockedByPublish()) return false;
+
+      const resetBtn = document.getElementById("draw-reset-btn");
+      const modalConfirmBtn = document.getElementById("confirm-reset-published-draw-btn");
+
+      pendingDrawResetConfirm = false;
+      clearTimeout(pendingDrawResetTimer);
+      isSavingDrawAction = true;
+      if (resetBtn) {
+        resetBtn.disabled = true;
+        resetBtn.textContent = "Resetting...";
+      }
+      if (modalConfirmBtn) {
+        modalConfirmBtn.disabled = true;
+        modalConfirmBtn.textContent = "Deleting All Draw Data...";
+      }
+
+      try {
+        const cardCodesToDelete = new Set();
+        captainsDrawByCode.forEach((_, cardCode) => {
+          if (/^[A-H][1-3]$/.test(cardCode)) cardCodesToDelete.add(cardCode);
+        });
+        try {
+          const existingDrawSnap = await getDocs(query(collection(db, "captainsDraw"), limit(50)));
+          existingDrawSnap.forEach((docSnap) => {
+            if (/^[A-H][1-3]$/.test(docSnap.id)) {
+              cardCodesToDelete.add(docSnap.id);
+            }
+          });
+        } catch {
+          ALL_DRAW_CARD_CODES.forEach((code) => cardCodesToDelete.add(code));
+        }
+
+        const batch = writeBatch(db);
+        cardCodesToDelete.forEach((cardCode) => {
+          batch.delete(doc(db, "captainsDraw", cardCode));
+        });
+        batch.delete(doc(db, "captainsDrawDeck", "current"));
+        batch.delete(doc(db, "publishedFixtures", "current"));
+        await batch.commit();
+
+        captainsDrawByCode = new Map();
+        publishedFixturesData = null;
+        hasInitialPublishedFixturesSnapshot = true;
+        hasPersistedDrawDeck = false;
+        resetLocalDrawStudioUIState();
+
+        closeResetPublishedDrawModal();
+        renderPublicPublishedFixtures();
+        updateAdminAuthUI();
+
+        if (openStudioAfter && !isCaptainsDrawExpanded) {
+          toggleCaptainsDrawPanel();
+        } else {
+          renderCaptainsDrawStudio();
+        }
+
+        if (openStudioAfter) {
+          const drawWrap = document.getElementById("captains-draw-admin-wrapper");
+          if (drawWrap) {
+            drawWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+
+        showToast(
+          isAutoSyncFromDeletedDeck
+            ? "Draw deck was deleted in database — old draw & published section cleared. Draw Studio is ready to start fresh!"
+            : "Previous draw deleted from database & published section removed! Ready to start fresh.",
+          "success"
+        );
+        return true;
+      } catch (error) {
+        showToast("Could not reset draw. Please try again.", "error");
+        handleFirestoreError(error, OperationType.DELETE, "captainsDraw");
+        return false;
+      } finally {
+        isSavingDrawAction = false;
+        if (resetBtn) {
+          resetBtn.disabled = false;
+          resetBtn.textContent = "Reset Draw";
+        }
+        if (modalConfirmBtn) {
+          modalConfirmBtn.disabled = false;
+          modalConfirmBtn.textContent = "Yes, Delete & Start Fresh";
+        }
+        renderCaptainsDrawStudio();
+      }
+    }
+
+    async function confirmResetPublishedDraw() {
+      await executeFullCaptainsDrawReset({ allowWhenPublished: true, openStudioAfter: true });
+    }
+
     async function resetFullCaptainsDraw() {
       if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
       const resetBtn = document.getElementById("draw-reset-btn");
@@ -8511,49 +8826,7 @@
         return;
       }
 
-      pendingDrawResetConfirm = false;
-      clearTimeout(pendingDrawResetTimer);
-      isSavingDrawAction = true;
-      if (resetBtn) {
-        resetBtn.disabled = true;
-        resetBtn.textContent = "Resetting...";
-      }
-
-      const freshDeck = shuffleStringArray(ALL_DRAW_CARD_CODES);
-      try {
-        const batch = writeBatch(db);
-        captainsDrawByCode.forEach((_, cardCode) => {
-          batch.delete(doc(db, "captainsDraw", cardCode));
-        });
-        batch.set(doc(db, "captainsDrawDeck", "current"), {
-          deckOrder: freshDeck,
-          status: "open",
-          updatedAt: serverTimestamp(),
-          updatedByUid: auth.currentUser.uid
-        });
-        batch.delete(doc(db, "publishedFixtures", "current"));
-        await batch.commit();
-
-        captainsDrawByCode = new Map();
-        publishedFixturesData = null;
-        drawDeckOrder = freshDeck;
-        hasPersistedDrawDeck = true;
-        selectedDrawTeamSlot = null;
-        lastHighlightedDrawCode = null;
-        lastDrawRevealMessage = "";
-        renderPublicPublishedFixtures();
-        showToast("Draw reset & published sections deleted for all users! Fresh 24-card deck is ready.", "success");
-      } catch (error) {
-        showToast("Could not reset draw. Please try again.", "error");
-        handleFirestoreError(error, OperationType.WRITE, "captainsDraw");
-      } finally {
-        isSavingDrawAction = false;
-        if (resetBtn) {
-          resetBtn.disabled = false;
-          resetBtn.textContent = "Reset Draw";
-        }
-        renderCaptainsDrawStudio();
-      }
+      await executeFullCaptainsDrawReset({ allowWhenPublished: false, openStudioAfter: false });
     }
 
     function updateDrawPublishButtonsUI() {
@@ -8579,7 +8852,7 @@
     }
 
     async function publishCaptainsDrawToPublic() {
-      if (!isAdminUser || !auth?.currentUser || isPublishingFixtures || isSavingDrawAction || isSpinningCaptainRoulette) return;
+      if (!isAdminUser || !auth?.currentUser || isPublishingFixtures || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
       if (captainsDrawByCode.size < 24) {
         showToast(`Complete all 24 team draws (${captainsDrawByCode.size}/24) before publishing.`, "info");
         return;
@@ -8616,8 +8889,10 @@
 
       try {
         await setDoc(doc(db, "publishedFixtures", "current"), payload);
+        hasInitialPublishedFixturesSnapshot = true;
         publishedFixturesData = { ...payload };
         renderPublicPublishedFixtures();
+        updateAdminAuthUI();
         playDrawChime("reveal");
         showToast(`Published! Groups, Knockouts & Live Schedule (${drawnCount}/24) are now live for all visitors.`, "success");
         const publicWrap = document.getElementById("public-published-fixtures-wrapper");
@@ -8979,7 +9254,6 @@
       updateDrawStageRing("deck", drawnCount / 24);
       updateDrawStageRing("groups", completedGroupsCount / 8);
       updateDrawStageRing("league", 1);
-      updateDrawStageRing("knockouts", completedGroupsCount / 8);
 
       const previewCaptains = document.getElementById("draw-stage-preview-captains");
       if (previewCaptains) {
@@ -9022,12 +9296,6 @@
       const previewLeague = document.getElementById("draw-stage-preview-league");
       if (previewLeague) {
         previewLeague.textContent = "Matches schedule will release soon...";
-      }
-      const previewKnockouts = document.getElementById("draw-stage-preview-knockouts");
-      if (previewKnockouts) {
-        previewKnockouts.textContent = completedGroupsCount === 8
-          ? "All 8 groups seeded · Knockouts tentative"
-          : "4 Quarter Finals · 2 Semi Finals · 1 Final";
       }
 
       if (stageEl) {
@@ -9331,44 +9599,6 @@
           })
           .join("");
       }
-
-      const knockoutEl = document.getElementById("draw-knockout-bracket");
-      if (knockoutEl) {
-        knockoutEl.innerHTML = `
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Quarter Finals · 4 Matches (Tentative)</p>
-            <div class="mt-3 space-y-2 text-xs">
-              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 1</span><span class="font-semibold text-white">Winner Group A vs Winner Group B</span></div>
-              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 2</span><span class="font-semibold text-white">Winner Group C vs Winner Group D</span></div>
-              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2"><span class="font-mono font-bold text-slate-400">QF 3</span><span class="font-semibold text-white">Winner Group E vs Winner Group F</span></div>
-              <div class="flex items-center justify-between"><span class="font-mono font-bold text-slate-400">QF 4</span><span class="font-semibold text-white">Winner Group G vs Winner Group H</span></div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Semi Finals · 2 Matches (Tentative)</p>
-            <div class="mt-3 space-y-3 text-xs">
-              <div class="rounded-lg border border-slate-800/90 bg-slate-900/70 p-3">
-                <span class="font-mono text-[10px] font-bold text-emerald-300">SEMI FINAL 1</span>
-                <p class="mt-1 font-bold text-white">Winner QF 1 <span class="mx-1 text-amber-400">VS</span> Winner QF 2</p>
-              </div>
-              <div class="rounded-lg border border-slate-800/90 bg-slate-900/70 p-3">
-                <span class="font-mono text-[10px] font-bold text-emerald-300">SEMI FINAL 2</span>
-                <p class="mt-1 font-bold text-white">Winner QF 3 <span class="mx-1 text-amber-400">VS</span> Winner QF 4</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-amber-400/45 bg-gradient-to-b from-amber-500/15 to-slate-950 p-4">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Grand Finale · 16 Jan 2027 (Tentative)</p>
-            <div class="mt-3 rounded-lg border border-amber-400/35 bg-slate-950/80 p-4 text-center">
-              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300">CKS-2027 Championship Match</span>
-              <p class="font-display mt-2 text-[20px] tracking-wider text-white">WINNER SF 1 <span class="text-amber-400">VS</span> WINNER SF 2</p>
-              <p class="mt-2 text-[11px] text-slate-300">Champions ₹60,000 + Trophy · Runners ₹40,000 + Trophy</p>
-            </div>
-          </div>
-        `;
-      }
     }
 
     window.toggleCaptainsDrawPanel = toggleCaptainsDrawPanel;
@@ -9383,6 +9613,9 @@
     window.reshuffleClosedDrawCards = reshuffleClosedDrawCards;
     window.undoLastCaptainDraw = undoLastCaptainDraw;
     window.resetFullCaptainsDraw = resetFullCaptainsDraw;
+    window.openResetPublishedDrawModal = openResetPublishedDrawModal;
+    window.closeResetPublishedDrawModal = closeResetPublishedDrawModal;
+    window.confirmResetPublishedDraw = confirmResetPublishedDraw;
     window.publishCaptainsDrawToPublic = publishCaptainsDrawToPublic;
     window.setDrawScheduleGroupFilter = setDrawScheduleGroupFilter;
     window.copyCaptainsDrawSchedule = copyCaptainsDrawSchedule;
@@ -9707,6 +9940,8 @@
               publishedFixturesData = docSnap.exists() ? docSnap.data() : null;
               renderPublicPublishedFixtures();
               renderCaptainsDrawStudio();
+              updateAdminAuthUI();
+              maybeSyncDeletedDrawDeckCleanup();
             },
             (error) => {
               if (error?.code === "permission-denied" && publishedRetryCount < 2) {
