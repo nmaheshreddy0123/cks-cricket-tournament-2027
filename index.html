@@ -1591,68 +1591,48 @@
                          data-open="false"
                          class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
                   <div class="draw-stage-horizon bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400" aria-hidden="true"></div>
-                  <div class="flex min-h-[68px] w-full items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
-                    <button id="draw-stage-btn-groups"
+                  <button id="draw-stage-btn-groups"
                             type="button"
                             onclick="toggleDrawStagePanel('groups')"
                             aria-expanded="false"
                             aria-controls="draw-stage-body-groups"
-                            class="flex min-w-0 flex-1 items-center gap-3 text-left transition hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:gap-3.5">
-                      <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
-                        <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
-                          <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
-                          <circle id="draw-stage-ring-groups" cx="22" cy="22" r="18" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
-                        </svg>
-                        <span class="cks-icon-float pointer-events-none absolute flex items-center justify-center text-sky-300" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2.5 4.5 5.8v5.7c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V5.8L12 2.5Z" fill="rgba(56,189,248,0.18)"/>
-                            <rect x="8.5" y="8" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
-                            <rect x="12.9" y="8" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
-                            <rect x="8.5" y="12.4" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
-                            <rect x="12.9" y="12.4" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
+                            class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-300 sm:px-5 sm:py-3.5">
+                      <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                        <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                          <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
+                            <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
+                            <circle id="draw-stage-ring-groups" cx="22" cy="22" r="18" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" class="draw-stage-ring-progress"></circle>
                           </svg>
-                        </span>
-                      </div>
-                      <div class="min-w-0">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">League Groups (A–H)</h4>
-                        <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
-                          <span id="draw-groups-summary-text" class="font-mono font-semibold tabular-nums text-sky-300">0 of 8 groups complete</span>
-                          <span id="draw-stage-preview-groups-sep" class="text-slate-600" aria-hidden="true">·</span>
-                          <span id="draw-stage-preview-groups" class="truncate text-slate-300">8 groups × 3 teams</span>
+                          <span class="cks-icon-float pointer-events-none absolute flex items-center justify-center text-sky-300" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M12 2.5 4.5 5.8v5.7c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10V5.8L12 2.5Z" fill="rgba(56,189,248,0.18)"/>
+                              <rect x="8.5" y="8" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
+                              <rect x="12.9" y="8" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
+                              <rect x="8.5" y="12.4" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
+                              <rect x="12.9" y="12.4" width="2.6" height="2.6" rx="0.5" fill="currentColor" stroke="none"/>
+                            </svg>
+                          </span>
+                        </div>
+                        <div class="min-w-0">
+                          <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">League Groups (A–H)</h4>
+                          <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
+                            <span id="draw-groups-summary-text" class="font-mono font-semibold tabular-nums text-sky-300">0 of 8 groups complete</span>
+                            <span id="draw-stage-preview-groups-sep" class="text-slate-600" aria-hidden="true">·</span>
+                            <span id="draw-stage-preview-groups" class="truncate text-slate-300">8 groups × 3 teams</span>
+                          </div>
                         </div>
                       </div>
-                    </button>
-
-                    <div class="flex shrink-0 items-center gap-2">
-                      <button id="export-groups-pdf-btn"
-                              type="button"
-                              onclick="exportDrawGroupsPdf()"
-                              title="Export Group A–H Details as PDF to share in WhatsApp group"
-                              class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-3 py-2 text-[11px] font-extrabold text-emerald-200 shadow-sm transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-45 sm:px-3.5 sm:text-xs">
-                        <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                          <polyline points="14 2 14 8 20 8"></polyline>
-                          <path d="M12 18v-6"></path>
-                          <path d="m9 15 3 3 3-3"></path>
-                        </svg>
-                        <span class="hidden sm:inline">Export Group PDF</span>
-                        <span class="sm:hidden">Group PDF</span>
-                      </button>
-                      <button type="button"
-                              onclick="toggleDrawStagePanel('groups')"
-                              aria-label="Toggle League Groups (A–H) panel"
-                              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200 transition hover:bg-sky-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300">
+                      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/10 text-sky-200">
                         <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
                           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
                         </svg>
-                      </button>
-                    </div>
-                  </div>
+                      </span>
+                    </button>
 
                   <div id="draw-stage-body-groups" class="draw-stage-collapse">
                     <div class="draw-stage-collapse-inner">
-                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-2.5 pb-3 pt-2.5 sm:px-4 sm:pb-4 sm:pt-3">
-                        <div id="draw-groups-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5"></div>
+                      <div class="draw-stage-collapse-content border-t border-slate-800/80 px-1.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 sm:pt-3">
+                        <div id="draw-groups-grid" class="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5"></div>
                       </div>
                     </div>
                   </div>
@@ -1663,13 +1643,13 @@
                          data-open="false"
                          class="draw-stage-panel rounded-2xl border border-slate-800 bg-slate-950/75 shadow-lg">
                   <div class="draw-stage-horizon bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400" aria-hidden="true"></div>
-                  <div class="flex min-h-[68px] w-full items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
-                    <button id="draw-stage-btn-leagueMatches"
-                            type="button"
-                            onclick="toggleDrawStagePanel('leagueMatches')"
-                            aria-expanded="false"
-                            aria-controls="draw-stage-body-leagueMatches"
-                            class="flex min-w-0 flex-1 items-center gap-3 text-left transition hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:gap-3.5">
+                  <button id="draw-stage-btn-leagueMatches"
+                          type="button"
+                          onclick="toggleDrawStagePanel('leagueMatches')"
+                          aria-expanded="false"
+                          aria-controls="draw-stage-body-leagueMatches"
+                          class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-300 sm:px-5 sm:py-3.5">
+                    <div class="flex min-w-0 items-center gap-3 sm:gap-3.5">
                       <div class="relative flex h-11 w-11 shrink-0 items-center justify-center">
                         <svg viewBox="0 0 44 44" class="h-11 w-11" aria-hidden="true">
                           <circle cx="22" cy="22" r="18" fill="rgba(15,23,42,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="2.6"></circle>
@@ -1691,56 +1671,23 @@
                           <span class="truncate text-slate-300">10 – 14 Jan 2027 · Lunch 01:30–01:45 PM</span>
                         </div>
                       </div>
-                    </button>
-
-                    <div class="flex shrink-0 items-center gap-2">
-                      <button id="export-studio-model-pdf-btn"
-                              type="button"
-                              onclick="exportMasterModelSchedulePdf('studio', this)"
-                              title="Download or share CKS-2027 themed 1-page Master Schedule PDF with drawn team names"
-                              class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-yellow-500/20 px-2.5 py-2 text-[11px] font-extrabold text-amber-200 shadow-md shadow-amber-500/10 transition hover:border-amber-300 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:text-xs">
-                        <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                          <polyline points="14 2 14 8 20 8"></polyline>
-                          <line x1="8" y1="13" x2="16" y2="13"></line>
-                          <line x1="8" y1="17" x2="16" y2="17"></line>
-                        </svg>
-                        <span>Model PDF</span>
-                      </button>
-                      <button id="export-league-schedule-pdf-btn"
-                              type="button"
-                              onclick="exportLeagueMatchesSchedulePdf('studio', this)"
-                              title="Export 24 League Matches Schedule with Date & Time as PDF"
-                              class="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-3 py-2 text-[11px] font-extrabold text-cyan-200 transition hover:bg-cyan-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-45 sm:px-3.5 sm:text-xs">
-                        <span class="hidden sm:inline">Export PDF</span>
-                        <span class="sm:hidden">PDF</span>
-                      </button>
-                      <button type="button"
-                              onclick="toggleDrawStagePanel('leagueMatches')"
-                              aria-label="Toggle League Matches panel"
-                              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-200 transition hover:bg-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-                        <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
-                          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
-                        </svg>
-                      </button>
                     </div>
-                  </div>
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/10 text-cyan-200">
+                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                      </svg>
+                    </span>
+                  </button>
 
                   <div id="draw-stage-body-leagueMatches" class="draw-stage-collapse">
                     <div class="draw-stage-collapse-inner">
                       <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
-                        <div class="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="mb-3">
                           <div id="draw-schedule-filters" class="draw-stage-rail-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist" aria-label="Filter league matches by group"></div>
-                          <div id="draw-schedule-sort-bar" class="flex shrink-0 items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1"></div>
                         </div>
                         <div id="draw-league-matches-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3"></div>
-                        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 text-[11px] text-slate-400">
+                        <div class="mt-3.5 border-t border-slate-800/80 pt-3 text-[11px] text-slate-400">
                           <span>Daily Lunch Break: <strong class="font-mono tabular-nums text-amber-300">01:30 PM – 01:45 PM</strong> · Top 2 teams per group advance to Pre-Quarter Finals.</span>
-                          <button type="button"
-                                  onclick="exportMasterModelSchedulePdf('studio', this)"
-                                  class="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-amber-400/55 bg-gradient-to-r from-amber-500/20 to-yellow-500/15 px-3 py-2 text-[11px] font-extrabold text-amber-200 transition hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 sm:hidden">
-                            <span>Download / Share Model PDF</span>
-                          </button>
                         </div>
                       </div>
                     </div>
@@ -1994,7 +1941,7 @@
                               <span class="cricbuzz-live-dot h-2 w-2 rounded-full bg-white" aria-hidden="true"></span>
                               LIVE
                             </span>
-                            <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">Live on CricHeroes App</span>
+                            <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">On CricHeroes App</span>
                             <span class="inline-block text-sm font-bold text-emerald-100 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:text-base" aria-hidden="true">↗</span>
                           </a>
                         </div>
@@ -2217,7 +2164,7 @@
 
       <div class="mx-auto max-w-3xl">
         <div id="history-carousel" class="relative" role="region" aria-roledescription="carousel" aria-label="CKS tournament history">
-          <div id="history-track" class="history-track flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" aria-live="polite">
+          <div id="history-track" class="history-track flex items-start snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3" aria-live="polite">
             <!-- 2027 Edition (Amber / Gold) -->
             <article data-year="2027" class="w-full shrink-0 snap-center rounded-2xl border border-amber-400/60 bg-gradient-to-br from-amber-500/25 via-amber-950/35 to-slate-950 p-6 shadow-xl shadow-amber-500/10" role="group" aria-roledescription="slide" aria-label="1 of 8: 2027 upcoming edition">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2229,9 +2176,6 @@
                 <p class="font-semibold text-amber-300">🏆 Champions: <span class="text-white">TBD</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">TBD</span></p>
               </div>
-              <p class="mt-4 border-t border-amber-500/25 pt-3 text-xs text-slate-300">
-                24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy
-              </p>
             </article>
 
             <!-- 2026 Edition (Emerald Green) -->
@@ -4227,7 +4171,7 @@
         runners: "TBD",
         pillLabel: "10–16 Jan '27",
         theme: "amber",
-        summaryNote: "24 Confirmed Squads • Winners ₹60,000 + Trophy • Runners ₹40,000 + Trophy"
+        summaryNote: ""
       },
       {
         year: 2026,
@@ -4387,6 +4331,14 @@
     let hasInitialKnockoutMatchesSnapshot = false;
     let isSavingKnockoutMatches = false;
     const KNOCKOUT_VALID_SLOT_KEYS = [
+      "M25_A", "M25_B",
+      "M26_A", "M26_B",
+      "M27_A", "M27_B",
+      "M28_A", "M28_B",
+      "M29_A", "M29_B",
+      "M30_A", "M30_B",
+      "M31_A", "M31_B",
+      "M32_A", "M32_B",
       "M33_A", "M33_B",
       "M34_A", "M34_B",
       "M35_A", "M35_B",
@@ -6094,6 +6046,8 @@
       closeOrganiserModal();
       closeHistoryEditModal();
       closeResetPublishedDrawModal();
+      closeAdminPaymentEditModal();
+      closeKnockoutTeamPicker();
       await signOut(auth);
       showToast("Signed out.", "info");
     }
@@ -6172,33 +6126,40 @@
             isAdminUser && isCurrentInProgress
               ? `<button type="button"
                          onclick="openHistoryEditModal(${item.year})"
-                         class="inline-flex items-center gap-1 rounded-lg border border-amber-400/60 bg-amber-500/20 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950 whitespace-nowrap">
-                   ✏️ Edit Winners &amp; Runners
+                         title="Edit ${item.year} Winners &amp; Runners"
+                         aria-label="Edit CKS Fever ${item.year} Winners and Runners"
+                         class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/60 bg-amber-500/20 px-2.5 py-1.5 text-xs font-extrabold text-amber-200 shadow-sm transition hover:border-amber-300 hover:bg-amber-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+                   <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                     <path d="M12 20h9"></path>
+                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                   </svg>
+                   <span>Edit</span>
                  </button>`
               : "";
-          const summaryHtml = item.summaryNote
-            ? `<p class="mt-4 border-t ${style.divider} pt-3 text-xs text-slate-300">${escapeHtml(item.summaryNote)}</p>`
-            : "";
-
           return `
             <article data-year="${item.year}" data-status="${escapeHtml(item.status)}" class="w-full shrink-0 snap-center rounded-2xl border bg-gradient-to-br p-6 shadow-xl ${style.card}" role="group" aria-roledescription="slide" aria-label="${escapeHtml(ariaLabel)}">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold uppercase ${style.label}">${escapeHtml(statusLabel)}</span>
-                <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex min-w-0 flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold uppercase ${style.label}">${escapeHtml(statusLabel)}</span>
                   ${
-                    item.pillLabel
+                    editBtnHtml && item.pillLabel
                       ? `<span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ring-1 ${style.badge}">${escapeHtml(item.pillLabel)}</span>`
                       : ""
                   }
-                  ${editBtnHtml}
                 </div>
+                ${
+                  editBtnHtml
+                    ? editBtnHtml
+                    : item.pillLabel
+                      ? `<span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ring-1 ${style.badge}">${escapeHtml(item.pillLabel)}</span>`
+                      : ""
+                }
               </div>
               <h3 class="font-display mt-2 text-3xl text-white sm:text-4xl">${escapeHtml(item.badgeLabel)}</h3>
               <div class="mt-4 space-y-2 text-sm">
                 <p class="font-semibold ${style.champ}">🏆 Champions: <span class="text-white">${escapeHtml(item.winners)}</span></p>
                 <p class="font-semibold text-slate-300">🥈 Runners: <span class="text-white">${escapeHtml(item.runners)}</span></p>
               </div>
-              ${summaryHtml}
             </article>
           `;
         })
@@ -8267,7 +8228,7 @@
       try {
         if (btn) {
           btn.disabled = true;
-          btn.innerHTML = `<span>Generating PDF…</span>`;
+          btn.innerHTML = `<span class="truncate text-[11px] font-bold sm:text-xs">Generating…</span>`;
         }
         const completedGroups = DRAW_GROUPS.filter((g) =>
           sourceMap.has(`${g}1`) && sourceMap.has(`${g}2`) && sourceMap.has(`${g}3`)
@@ -8318,13 +8279,14 @@
         }
 
         if (!sharedViaNativeSheet) {
-          const pdfDataUrl = `data:application/pdf;base64,${uint8ArrayToBase64(pdfBytes)}`;
+          const pdfBlobUrl = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" }));
           const link = document.createElement("a");
-          link.href = pdfDataUrl;
+          link.href = pdfBlobUrl;
           link.download = fileName;
           document.body.appendChild(link);
           link.click();
           link.remove();
+          setTimeout(() => URL.revokeObjectURL(pdfBlobUrl), 60000);
 
           if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(shareCaption).catch(() => {});
@@ -8695,7 +8657,11 @@
     }
 
     async function exportLeagueMatchesSchedulePdf(source = "studio", triggerEl = null) {
-      const btn = triggerEl || document.getElementById("export-league-schedule-pdf-btn");
+      const btn =
+        triggerEl ||
+        document.getElementById(
+          source === "public" ? "export-public-league-pdf-btn" : "export-league-schedule-pdf-btn"
+        );
       const originalHtml = btn ? btn.innerHTML : "";
       const isPublic = source === "public";
       const publishedSlots =
@@ -8722,7 +8688,7 @@
       try {
         if (btn) {
           btn.disabled = true;
-          btn.innerHTML = `<span>Generating Schedule PDF…</span>`;
+          btn.innerHTML = `<span class="truncate text-[11px] font-bold sm:text-xs">Generating…</span>`;
         }
         const now = new Date();
         const exportedOn = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -8770,13 +8736,14 @@
         }
 
         if (!sharedViaNativeSheet) {
-          const pdfDataUrl = `data:application/pdf;base64,${uint8ArrayToBase64(pdfBytes)}`;
+          const pdfBlobUrl = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" }));
           const link = document.createElement("a");
-          link.href = pdfDataUrl;
+          link.href = pdfBlobUrl;
           link.download = fileName;
           document.body.appendChild(link);
           link.click();
           link.remove();
+          setTimeout(() => URL.revokeObjectURL(pdfBlobUrl), 60000);
 
           if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(shareCaption).catch(() => {});
@@ -9202,6 +9169,8 @@
         const pq = CKS_MODEL_PRE_QUARTERS[i];
         const blockTop = bodyY + i * 3 * rowH;
         const blockMid = blockTop + (3 * rowH) / 2;
+        const pqTeamA = knockoutMatchSlots[`${pq.id}_A`] || "";
+        const pqTeamB = knockoutMatchSlots[`${pq.id}_B`] || "";
 
         ctx.fillStyle = i % 2 === 0 ? "rgba(109, 40, 217, 0.13)" : "rgba(15, 23, 42, 0.86)";
         ctx.fillRect(cols[6].x, blockTop, cols[6].w + cols[7].w, 3 * rowH);
@@ -9210,16 +9179,30 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#c4b5fd";
-        ctx.font = "800 17px 'Plus Jakarta Sans', Arial, sans-serif";
-        ctx.fillText(`${pq.id}  ·  ${pq.label}`, cols[6].cx, blockMid - 28);
+        ctx.font = "800 16px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(`${pq.id}  ·  ${pq.label}`, cols[6].cx, blockMid - 50);
 
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 23px 'Plus Jakarta Sans', Arial, sans-serif";
-        ctx.fillText(`${pq.sideA}  vs  ${pq.sideB}`, cols[6].cx, blockMid + 8);
+        if (pqTeamA || pqTeamB) {
+          ctx.fillStyle = pqTeamA ? "#6ee7b7" : "#e2e8f0";
+          ctx.font = "800 17px 'Plus Jakarta Sans', Arial, sans-serif";
+          ctx.fillText(fitCanvasTextEllipsis(ctx, (pqTeamA || pq.sideA).toUpperCase(), cols[6].w - 18), cols[6].cx, blockMid - 20);
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "800 13px 'Plus Jakarta Sans', Arial, sans-serif";
+          ctx.fillText("VS", cols[6].cx, blockMid + 1);
+
+          ctx.fillStyle = pqTeamB ? "#6ee7b7" : "#e2e8f0";
+          ctx.font = "800 17px 'Plus Jakarta Sans', Arial, sans-serif";
+          ctx.fillText(fitCanvasTextEllipsis(ctx, (pqTeamB || pq.sideB).toUpperCase(), cols[6].w - 18), cols[6].cx, blockMid + 22);
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 23px 'Plus Jakarta Sans', Arial, sans-serif";
+          ctx.fillText(`${pq.sideA}  vs  ${pq.sideB}`, cols[6].cx, blockMid + 2);
+        }
 
         ctx.fillStyle = "#94a3b8";
-        ctx.font = "600 14px 'Plus Jakarta Sans', Arial, sans-serif";
-        ctx.fillText(`→ ${pq.next}`, cols[6].cx, blockMid + 38);
+        ctx.font = "600 13px 'Plus Jakarta Sans', Arial, sans-serif";
+        ctx.fillText(`→ ${pq.next}`, cols[6].cx, blockMid + 50);
 
         // Date & Time
         ctx.fillStyle = "#38bdf8";
@@ -9531,7 +9514,7 @@
       try {
         if (btn) {
           btn.disabled = true;
-          btn.innerHTML = `<span>Generating…</span>`;
+          btn.innerHTML = `<span class="truncate text-[11px] font-bold sm:text-xs">Generating…</span>`;
         }
         const now = new Date();
         const exportedOn = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}.${now.getFullYear()}`;
@@ -9583,13 +9566,14 @@
         }
 
         if (!sharedViaNativeSheet) {
-          const pdfDataUrl = `data:application/pdf;base64,${uint8ArrayToBase64(pdfBytes)}`;
+          const pdfBlobUrl = URL.createObjectURL(new Blob([pdfBytes], { type: "application/pdf" }));
           const link = document.createElement("a");
-          link.href = pdfDataUrl;
+          link.href = pdfBlobUrl;
           link.download = fileName;
           document.body.appendChild(link);
           link.click();
           link.remove();
+          setTimeout(() => URL.revokeObjectURL(pdfBlobUrl), 60000);
 
           if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(shareCaption).catch(() => {});
@@ -9697,12 +9681,12 @@
       if (!hasInitialCaptainsDrawDeckSnapshot || !hasInitialCaptainsDrawSlotsSnapshot || !hasInitialPublishedFixturesSnapshot) return;
       if (hasPersistedDrawDeck) return;
       if (captainsDrawByCode.size === 0 && !publishedFixturesData?.isPublished) return;
-      if (publishedFixturesData?.isPublished && getPublishedDrawResetRemainingMs() <= 0) return;
+      if (publishedFixturesData?.isPublished && (!isPrimaryAdminUser || getPublishedDrawResetRemainingMs() <= 0)) return;
 
       hasAutoCleanedOrphanedDraw = true;
       setTimeout(() => {
         executeFullCaptainsDrawReset({
-          allowWhenPublished: true,
+          allowWhenPublished: Boolean(isPrimaryAdminUser),
           openStudioAfter: false,
           isAutoSyncFromDeletedDeck: true
         });
@@ -10056,9 +10040,11 @@
 
     async function drawSealedCard(deckIndex) {
       if (!isAdminUser || !auth?.currentUser || isSpinningCaptainRoulette || isSavingDrawAction || isCaptainsDrawLockedByPublish()) return;
+      if (!Number.isInteger(deckIndex) || deckIndex < 0 || deckIndex > 23) return;
       ensureLocalDrawDeck();
+      if (drawDeckOrder.length !== 24) return;
       const cardCode = drawDeckOrder[deckIndex];
-      if (!cardCode || captainsDrawByCode.has(cardCode)) return;
+      if (!cardCode || !/^[A-H][1-3]$/.test(cardCode) || captainsDrawByCode.has(cardCode)) return;
 
       if (selectedDrawTeamSlot === null) {
         showToast("Select a team captain or click Pick Random Captain first.", "info");
@@ -10071,6 +10057,14 @@
       if (!team) {
         selectedDrawTeamSlot = null;
         renderCaptainsDrawStudio();
+        return;
+      }
+
+      const existingTeamDraw = Array.from(captainsDrawByCode.values()).find((d) => d.teamSlot === team.slot);
+      if (existingTeamDraw) {
+        selectedDrawTeamSlot = null;
+        renderCaptainsDrawStudio();
+        showToast(`${team.teamName} already drew ${existingTeamDraw.cardCode}. Select the next captain.`, "info");
         return;
       }
 
@@ -10261,7 +10255,7 @@
       if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette) return false;
       if (CAPTAINS_DRAW_LOCK_CONFIG.isPublished === true) return false;
       if (!allowWhenPublished && isCaptainsDrawLockedByPublish()) return false;
-      if (allowWhenPublished && !isAutoSyncFromDeletedDeck && !isPrimaryAdminUser && isCaptainsDrawLockedByPublish()) return false;
+      if (isCaptainsDrawLockedByPublish() && !isPrimaryAdminUser) return false;
       if (isCaptainsDrawLockedByPublish() && getPublishedDrawResetRemainingMs() <= 0) {
         closeResetPublishedDrawModal();
         updateAdminAuthUI();
@@ -10307,11 +10301,17 @@
           batch.delete(doc(db, "captainsDraw", cardCode));
         });
         batch.delete(doc(db, "captainsDrawDeck", "current"));
-        batch.delete(doc(db, "publishedFixtures", "current"));
+        if (publishedFixturesData && (!publishedFixturesData.isPublished || (allowWhenPublished && isPrimaryAdminUser))) {
+          batch.delete(doc(db, "publishedFixtures", "current"));
+        }
+        if (Object.keys(knockoutMatchSlots).length > 0) {
+          batch.delete(doc(db, "knockoutMatches", "current"));
+        }
         await batch.commit();
 
         captainsDrawByCode = new Map();
         publishedFixturesData = null;
+        knockoutMatchSlots = {};
         hasInitialPublishedFixturesSnapshot = true;
         hasPersistedDrawDeck = false;
         resetLocalDrawStudioUIState();
@@ -10414,11 +10414,13 @@
 
       const slots = {};
       const captains = {};
+      const uniqueTeamSlots = new Set();
       ALL_DRAW_CARD_CODES.forEach((code) => {
         const entry = captainsDrawByCode.get(code);
         if (entry?.teamName) {
           slots[code] = String(entry.teamName).trim().slice(0, 60);
           captains[code] = String(entry.captainName || "").trim().slice(0, 60);
+          if (typeof entry.teamSlot === "number") uniqueTeamSlots.add(entry.teamSlot);
         }
       });
 
@@ -10427,6 +10429,12 @@
         isPublishingFixtures = false;
         updateDrawPublishButtonsUI();
         showToast(`Complete all 24 team draws (${drawnCount}/24) before publishing.`, "info");
+        return;
+      }
+      if (uniqueTeamSlots.size < 24) {
+        isPublishingFixtures = false;
+        updateDrawPublishButtonsUI();
+        showToast("Duplicate team slot detected in draw. Please Undo or Reset before publishing.", "error");
         return;
       }
       const payload = {
@@ -10505,7 +10513,7 @@
       5:  { time: "03:15 PM", date: "10.01.2027", dayLabel: "Day 1 · 10 Jan" },
       6:  { time: "07:30 AM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
       7:  { time: "09:00 AM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
-      8:  { time: "10:30 AM", date: "12.01.2027", dayLabel: "Day 3 · 12 Jan" },
+      8:  { time: "10:30 AM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
       9:  { time: "12:00 PM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
       10: { time: "01:45 PM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
       11: { time: "03:15 PM", date: "11.01.2027", dayLabel: "Day 2 · 11 Jan" },
@@ -10641,22 +10649,22 @@
         .map((m) => {
           const theme = DRAW_GROUP_THEMES[m.group];
           return `
-            <div class="cks-schedule-card rounded-xl border ${m.ready ? theme.border : "border-slate-800/90"} bg-gradient-to-b from-slate-900/95 to-slate-950 p-3 shadow-md">
-              <div class="mb-2 flex items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5 text-[10.5px]">
+            <div class="cks-schedule-card rounded-xl border ${m.ready ? theme.border : "border-slate-800/90"} bg-gradient-to-b from-slate-900/95 to-slate-950 p-2 shadow-md sm:p-3">
+              <div class="mb-1.5 flex items-center justify-between gap-1.5 border-b border-slate-800/80 pb-1 text-[9.5px] sm:mb-2 sm:gap-2 sm:pb-1.5 sm:text-[10.5px]">
                 <span class="font-mono font-extrabold tabular-nums ${theme.text}">${m.matchCode} · Group ${m.group}</span>
                 <span class="font-mono font-semibold tabular-nums text-slate-300">${m.time} · ${m.date}</span>
               </div>
-              <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
+              <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
                 <div class="min-w-0">
-                  <span class="inline-flex rounded px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold tabular-nums ${theme.slotBg}">${m.codeA}</span>
-                  <p class="mt-1 truncate text-xs font-extrabold ${m.teamA ? "text-white" : "italic text-slate-500"}" title="${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}">
+                  <span class="inline-flex rounded px-1 py-0.5 font-mono text-[8.5px] font-extrabold tabular-nums sm:px-1.5 sm:text-[9.5px] ${theme.slotBg}">${m.codeA}</span>
+                  <p class="mt-0.5 break-words text-[10.5px] font-extrabold leading-[1.2] tracking-tight sm:mt-1 sm:truncate sm:text-xs sm:tracking-normal ${m.teamA ? "text-white" : "italic text-slate-500"}" title="${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}">
                     ${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}
                   </p>
                 </div>
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-amber-400/35 bg-amber-500/10 font-display text-xs tracking-wider text-amber-300">VS</span>
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-400/35 bg-amber-500/10 font-display text-[10px] tracking-wider text-amber-300 sm:h-7 sm:w-7 sm:text-xs">VS</span>
                 <div class="min-w-0 text-right">
-                  <span class="inline-flex rounded px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold tabular-nums ${theme.slotBg}">${m.codeB}</span>
-                  <p class="mt-1 truncate text-xs font-extrabold ${m.teamB ? "text-white" : "italic text-slate-500"}" title="${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}">
+                  <span class="inline-flex rounded px-1 py-0.5 font-mono text-[8.5px] font-extrabold tabular-nums sm:px-1.5 sm:text-[9.5px] ${theme.slotBg}">${m.codeB}</span>
+                  <p class="mt-0.5 break-words text-[10.5px] font-extrabold leading-[1.2] tracking-tight sm:mt-1 sm:truncate sm:text-xs sm:tracking-normal ${m.teamB ? "text-white" : "italic text-slate-500"}" title="${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}">
                     ${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}
                   </p>
                 </div>
@@ -10668,32 +10676,61 @@
     }
 
     function buildPreQuarterFinalsBodyHtml() {
+      const canEdit = Boolean(isAdminUser);
+      const editIconHtml = canEdit ? getKnockoutInlineEditIconHtml("h-4 w-4 sm:h-5 sm:w-5", "h-2.5 w-2.5 sm:h-3 sm:w-3") : "";
       const cardsHtml = CKS_MODEL_PRE_QUARTERS.map((m) => {
         const themeA = DRAW_GROUP_THEMES[m.groupA];
         const themeB = DRAW_GROUP_THEMES[m.groupB];
+        const assignedA = knockoutMatchSlots[`${m.id}_A`] || "";
+        const assignedB = knockoutMatchSlots[`${m.id}_B`] || "";
+
+        const sideAInner = `
+          <div class="flex min-w-0 items-center justify-center gap-1">
+            <span class="inline-flex shrink-0 rounded px-1 py-0.5 font-mono text-[9px] font-extrabold tabular-nums sm:px-1.5 sm:text-[10.5px] ${themeA.slotBg}">${m.sideA}</span>
+            ${editIconHtml}
+          </div>
+          <p class="mt-1 break-words text-[10px] font-extrabold leading-[1.18] tracking-tight sm:text-[11px] sm:tracking-normal ${assignedA ? "text-emerald-200" : "text-slate-200"}" title="${escapeHtml(assignedA || `Grp ${m.groupA} #1`)}">
+            ${escapeHtml(assignedA || `Grp ${m.groupA} #1`)}
+          </p>
+          ${assignedA ? `<p class="truncate font-mono text-[8.5px] font-semibold text-violet-200/75 sm:text-[9px]">Grp ${m.groupA} #1</p>` : ""}
+        `;
+
+        const sideBInner = `
+          <div class="flex min-w-0 items-center justify-center gap-1">
+            <span class="inline-flex shrink-0 rounded px-1 py-0.5 font-mono text-[9px] font-extrabold tabular-nums sm:px-1.5 sm:text-[10.5px] ${themeB.slotBg}">${m.sideB}</span>
+            ${editIconHtml}
+          </div>
+          <p class="mt-1 break-words text-[10px] font-extrabold leading-[1.18] tracking-tight sm:text-[11px] sm:tracking-normal ${assignedB ? "text-emerald-200" : "text-slate-200"}" title="${escapeHtml(assignedB || `Grp ${m.groupB} #2`)}">
+            ${escapeHtml(assignedB || `Grp ${m.groupB} #2`)}
+          </p>
+          ${assignedB ? `<p class="truncate font-mono text-[8.5px] font-semibold text-violet-200/75 sm:text-[9px]">Grp ${m.groupB} #2</p>` : ""}
+        `;
+
         return `
-          <div class="cks-schedule-card rounded-xl border border-violet-400/30 bg-gradient-to-b from-violet-950/35 via-slate-900/95 to-slate-950 p-3 shadow-md">
-            <div class="mb-2 flex items-center justify-between gap-1.5 border-b border-slate-800/80 pb-1.5 text-[10px]">
+          <div class="cks-schedule-card rounded-xl border ${assignedA && assignedB ? "border-emerald-400/45" : "border-violet-400/30"} bg-gradient-to-b from-violet-950/35 via-slate-900/95 to-slate-950 p-2 shadow-md sm:p-3">
+            <div class="mb-1.5 flex items-center justify-between gap-1.5 border-b border-slate-800/80 pb-1 text-[9.5px] sm:mb-2 sm:pb-1.5 sm:text-[10px]">
               <span class="font-mono font-extrabold tabular-nums text-violet-300">${m.id} · ${m.label}</span>
               <span class="font-mono font-semibold tabular-nums text-slate-300">${m.time}</span>
             </div>
-            <div class="mb-2 text-[10px] font-medium text-slate-400">
+            <div class="mb-1.5 text-[9.5px] font-medium text-slate-400 sm:mb-2 sm:text-[10px]">
               <span class="font-mono tabular-nums text-slate-300">${m.date}</span>
               <span class="mx-1 text-slate-600" aria-hidden="true">·</span>
               <span>${m.half}</span>
             </div>
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 rounded-lg border border-slate-800/90 bg-slate-950/85 px-2 py-2">
-              <div class="min-w-0 text-center">
-                <span class="inline-flex rounded px-1.5 py-0.5 font-mono text-[11px] font-extrabold tabular-nums ${themeA.slotBg}">${m.sideA}</span>
-                <p class="mt-1 truncate text-[10px] font-bold text-slate-200">Grp ${m.groupA} #1</p>
-              </div>
-              <span class="font-display text-sm tracking-wider text-amber-400">VS</span>
-              <div class="min-w-0 text-center">
-                <span class="inline-flex rounded px-1.5 py-0.5 font-mono text-[11px] font-extrabold tabular-nums ${themeB.slotBg}">${m.sideB}</span>
-                <p class="mt-1 truncate text-[10px] font-bold text-slate-200">Grp ${m.groupB} #2</p>
-              </div>
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 rounded-lg border border-slate-800/90 bg-slate-950/85 px-1 py-1.5 sm:gap-1.5 sm:px-1.5 sm:py-2">
+              ${
+                canEdit
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${m.id}', 'A')" title="Edit ${escapeHtml(m.sideA)} (Group ${m.groupA} #1)" aria-label="Edit ${escapeHtml(m.sideA)} (${escapeHtml(assignedA || `Group ${m.groupA} #1`)})" class="group w-full min-w-0 cursor-pointer rounded-lg border border-transparent px-0.5 py-1 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-1 sm:py-1.5">${sideAInner}</button>`
+                  : `<div class="min-w-0 px-0.5 text-center">${sideAInner}</div>`
+              }
+              <span class="font-display text-xs tracking-wider text-amber-400 sm:text-sm">VS</span>
+              ${
+                canEdit
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${m.id}', 'B')" title="Edit ${escapeHtml(m.sideB)} (Group ${m.groupB} #2)" aria-label="Edit ${escapeHtml(m.sideB)} (${escapeHtml(assignedB || `Group ${m.groupB} #2`)})" class="group w-full min-w-0 cursor-pointer rounded-lg border border-transparent px-0.5 py-1 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-1 sm:py-1.5">${sideBInner}</button>`
+                  : `<div class="min-w-0 px-0.5 text-center">${sideBInner}</div>`
+              }
             </div>
-            <p class="mt-2 text-center font-mono text-[10px] font-semibold text-violet-200/85">Winner → ${m.next}</p>
+            <p class="mt-1.5 text-center font-mono text-[9.5px] font-semibold text-violet-200/85 sm:mt-2 sm:text-[10px]">Winner → ${m.next}</p>
           </div>
         `;
       }).join("");
@@ -10768,10 +10805,28 @@
       const hit = roster.find((t) => t.teamName.toLowerCase() === teamName.toLowerCase());
       if (!hit || !hit.code || !DRAW_GROUP_THEMES[hit.group]) return "";
       const theme = DRAW_GROUP_THEMES[hit.group];
-      return `<span class="inline-flex shrink-0 rounded px-1.5 py-0.5 font-mono text-[9.5px] font-extrabold tabular-nums ${theme.slotBg}">${escapeHtml(hit.code)}</span>`;
+      return `<span class="inline-flex shrink-0 rounded px-1 py-0.5 font-mono text-[8.5px] font-extrabold tabular-nums sm:px-1.5 sm:text-[9.5px] ${theme.slotBg}">${escapeHtml(hit.code)}</span>`;
     }
 
     function getKnockoutMatchMeta(matchId) {
+      const pqf = CKS_MODEL_PRE_QUARTERS.find((m) => m.id === matchId);
+      if (pqf) {
+        return {
+          id: pqf.id,
+          stage: "preQuarters",
+          stageLabel: "PRE-QUARTER FINALS",
+          title: `${pqf.label.toUpperCase()} (${pqf.id})`,
+          meta: `${pqf.id} · ${pqf.time} · ${pqf.date}`,
+          accentBar: "from-violet-500 via-purple-400 to-fuchsia-400",
+          chipClass: "border-violet-400/45 bg-violet-500/15 text-violet-200",
+          defaultA: `${pqf.sideA} · Group ${pqf.groupA} #1`,
+          hintA: `Group ${pqf.groupA} Topper`,
+          defaultB: `${pqf.sideB} · Group ${pqf.groupB} #2`,
+          hintB: `Group ${pqf.groupB} Runner-up`,
+          groupA: pqf.groupA,
+          groupB: pqf.groupB
+        };
+      }
       const qf = CKS_MODEL_QUARTER_FINALS.find((m) => m.id === matchId);
       if (qf) {
         return {
@@ -10819,8 +10874,20 @@
       };
     }
 
+    function getKnockoutInlineEditIconHtml(sizeClass = "h-5 w-5", svgClass = "h-3 w-3") {
+      return `
+        <span class="inline-flex ${sizeClass} shrink-0 items-center justify-center rounded-md border border-amber-400/45 bg-amber-500/15 text-amber-300 shadow-sm transition group-hover:scale-105 group-hover:border-amber-300 group-hover:bg-amber-400 group-hover:text-slate-950" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="${svgClass}" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </span>
+      `;
+    }
+
     function buildQuarterFinalsBodyHtml() {
       const canEdit = Boolean(isAdminUser);
+      const editIconHtml = canEdit ? getKnockoutInlineEditIconHtml("h-4 w-4 sm:h-5 sm:w-5", "h-2.5 w-2.5 sm:h-3 sm:w-3") : "";
       const cardsHtml = CKS_MODEL_QUARTER_FINALS.map((q) => {
         const assignedA = knockoutMatchSlots[`${q.id}_A`] || "";
         const assignedB = knockoutMatchSlots[`${q.id}_B`] || "";
@@ -10828,67 +10895,55 @@
         const badgeB = getKnockoutTeamBadgeHtml(assignedB);
 
         const sideAInner = `
-          <div class="flex items-center gap-1.5">
+          <div class="flex min-w-0 items-center gap-1 sm:gap-1.5">
             ${badgeA}
-            <p class="truncate text-xs font-extrabold sm:text-sm ${assignedA ? "text-emerald-200" : "text-white"}" title="${escapeHtml(assignedA || q.fromA)}">
+            <p class="min-w-0 break-words text-[10.5px] font-extrabold leading-[1.18] tracking-tight sm:truncate sm:text-sm sm:tracking-normal ${assignedA ? "text-emerald-200" : "text-white"}" title="${escapeHtml(assignedA || q.fromA)}">
               ${escapeHtml(assignedA || q.fromA)}
             </p>
+            ${editIconHtml}
           </div>
-          <p class="mt-0.5 truncate font-mono text-[10px] font-semibold text-rose-200/85">
+          <p class="mt-0.5 truncate font-mono text-[9px] font-semibold text-rose-200/85 sm:text-[10px]">
             ${assignedA ? `${q.fromA} · ${q.pathA}` : q.pathA}
           </p>
-          ${canEdit ? `<span class="mt-1 inline-flex items-center gap-1 font-mono text-[9.5px] font-bold text-amber-300/90 group-hover:text-amber-200">✎ ${assignedA ? "Change Team" : "Select Winner"}</span>` : ""}
         `;
 
         const sideBInner = `
-          <div class="flex items-center justify-end gap-1.5">
-            <p class="truncate text-xs font-extrabold sm:text-sm ${assignedB ? "text-emerald-200" : "text-white"}" title="${escapeHtml(assignedB || q.fromB)}">
+          <div class="flex min-w-0 items-center justify-end gap-1 sm:gap-1.5">
+            ${badgeB}
+            <p class="min-w-0 break-words text-[10.5px] font-extrabold leading-[1.18] tracking-tight sm:truncate sm:text-sm sm:tracking-normal ${assignedB ? "text-emerald-200" : "text-white"}" title="${escapeHtml(assignedB || q.fromB)}">
               ${escapeHtml(assignedB || q.fromB)}
             </p>
-            ${badgeB}
+            ${editIconHtml}
           </div>
-          <p class="mt-0.5 truncate font-mono text-[10px] font-semibold text-rose-200/85">
+          <p class="mt-0.5 truncate font-mono text-[9px] font-semibold text-rose-200/85 sm:text-[10px]">
             ${assignedB ? `${q.fromB} · ${q.pathB}` : q.pathB}
           </p>
-          ${canEdit ? `<span class="mt-1 inline-flex items-center justify-end gap-1 font-mono text-[9.5px] font-bold text-amber-300/90 group-hover:text-amber-200">✎ ${assignedB ? "Change Team" : "Select Winner"}</span>` : ""}
         `;
 
         return `
-          <div class="cks-schedule-card rounded-xl border ${assignedA && assignedB ? "border-emerald-400/45" : "border-rose-400/35"} bg-gradient-to-br from-rose-950/35 via-slate-900/95 to-slate-950 p-3.5 shadow-lg sm:p-4">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-rose-400/20 pb-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-xs font-extrabold tabular-nums text-rose-300">${q.id}</span>
+          <div class="cks-schedule-card rounded-xl border ${assignedA && assignedB ? "border-emerald-400/45" : "border-rose-400/35"} bg-gradient-to-br from-rose-950/35 via-slate-900/95 to-slate-950 p-2.5 shadow-lg sm:p-4">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-1.5 border-b border-rose-400/20 pb-1.5 sm:mb-3 sm:gap-2 sm:pb-2">
+              <div class="flex items-center gap-1.5 sm:gap-2">
+                <span class="font-mono text-[11px] font-extrabold tabular-nums text-rose-300 sm:text-xs">${q.id}</span>
                 <span class="text-slate-600" aria-hidden="true">·</span>
-                <h5 class="font-display text-lg tracking-wider text-white">${q.label.toUpperCase()}</h5>
+                <h5 class="font-display text-base tracking-wider text-white sm:text-lg">${q.label.toUpperCase()}</h5>
               </div>
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] font-bold tabular-nums text-amber-300">${q.time} · ${q.date}</span>
-                ${
-                  canEdit
-                    ? `<button type="button"
-                               onclick="openKnockoutTeamPicker('${q.id}', 'A')"
-                               title="Select winning teams for ${q.label}"
-                               class="inline-flex min-h-[30px] items-center gap-1 rounded-lg border border-amber-400/50 bg-amber-500/15 px-2 py-1 font-mono text-[10px] font-extrabold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950">
-                         <span>✎</span><span>Edit</span>
-                       </button>`
-                    : ""
-                }
-              </div>
+              <span class="font-mono text-[10px] font-bold tabular-nums text-amber-300 sm:text-[11px]">${q.time} · ${q.date}</span>
             </div>
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/90 p-2.5 sm:p-3">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950/90 p-1.5 sm:gap-2 sm:p-3">
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('${q.id}', 'A')" class="group min-w-0 rounded-lg border border-transparent px-2 py-1.5 text-left transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${sideAInner}</button>`
-                  : `<div class="min-w-0 px-1">${sideAInner}</div>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${q.id}', 'A')" title="Edit ${escapeHtml(q.fromA)}" aria-label="Edit ${escapeHtml(q.fromA)} (${escapeHtml(assignedA || "Select Team")})" class="group w-full min-w-0 cursor-pointer rounded-lg border border-transparent px-1 py-1.5 text-left transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2">${sideAInner}</button>`
+                  : `<div class="min-w-0 px-0.5 sm:px-1">${sideAInner}</div>`
               }
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-rose-400/45 bg-rose-500/15 font-display text-sm tracking-wider text-amber-300">VS</span>
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-rose-400/45 bg-rose-500/15 font-display text-[11px] tracking-wider text-amber-300 sm:h-8 sm:w-8 sm:text-sm">VS</span>
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('${q.id}', 'B')" class="group min-w-0 rounded-lg border border-transparent px-2 py-1.5 text-right transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${sideBInner}</button>`
-                  : `<div class="min-w-0 px-1 text-right">${sideBInner}</div>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${q.id}', 'B')" title="Edit ${escapeHtml(q.fromB)}" aria-label="Edit ${escapeHtml(q.fromB)} (${escapeHtml(assignedB || "Select Team")})" class="group w-full min-w-0 cursor-pointer rounded-lg border border-transparent px-1 py-1.5 text-right transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2">${sideBInner}</button>`
+                  : `<div class="min-w-0 px-0.5 text-right sm:px-1">${sideBInner}</div>`
               }
             </div>
-            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-400">
+            <div class="mt-2 flex items-center justify-between text-[10px] text-slate-400 sm:mt-2.5 sm:text-[11px]">
               <span>Knockout · 10 Overs</span>
               <span class="font-mono font-bold text-rose-200">Advances → ${q.next}</span>
             </div>
@@ -10897,7 +10952,7 @@
       }).join("");
 
       return `
-        <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2.5 sm:gap-3 md:grid-cols-2">
           ${cardsHtml}
         </div>
       `;
@@ -10905,6 +10960,7 @@
 
     function buildSemiFinalsBodyHtml() {
       const canEdit = Boolean(isAdminUser);
+      const editIconHtml = canEdit ? getKnockoutInlineEditIconHtml("h-4 w-4 sm:h-6 sm:w-6", "h-2.5 w-2.5 sm:h-3.5 sm:w-3.5") : "";
       const cardsHtml = CKS_MODEL_SEMI_FINALS.map((sf) => {
         const assignedA = knockoutMatchSlots[`${sf.id}_A`] || "";
         const assignedB = knockoutMatchSlots[`${sf.id}_B`] || "";
@@ -10912,75 +10968,63 @@
         const badgeB = getKnockoutTeamBadgeHtml(assignedB);
 
         const sideAInner = `
-          <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <div class="flex min-w-0 items-center justify-center gap-1 sm:gap-1.5">
             ${badgeA}
-            <p class="${assignedA ? "text-sm font-extrabold text-emerald-200 sm:text-base" : "font-display text-lg tracking-wide text-white sm:text-xl"} truncate" title="${escapeHtml(assignedA || sf.fromA)}">
+            <p class="min-w-0 break-words ${assignedA ? "text-[11px] font-extrabold leading-[1.18] tracking-tight text-emerald-200 sm:truncate sm:text-base sm:tracking-normal" : "font-display text-sm leading-tight tracking-wide text-white sm:text-xl"}" title="${escapeHtml(assignedA || sf.fromA)}">
               ${escapeHtml(assignedA || sf.fromA)}
             </p>
+            ${editIconHtml}
           </div>
-          <p class="mt-0.5 font-mono text-[10px] font-semibold text-orange-200/80">
+          <p class="mt-0.5 truncate font-mono text-[9px] font-semibold text-orange-200/80 sm:text-[10px]">
             ${assignedA ? `${sf.fromA} · ${sf.refA}` : sf.refA}
           </p>
-          ${canEdit ? `<span class="mt-1.5 inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[9.5px] font-bold text-amber-200 group-hover:bg-amber-400 group-hover:text-slate-950">✎ ${assignedA ? "Change" : "Pick Team"}</span>` : ""}
         `;
 
         const sideBInner = `
-          <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <div class="flex min-w-0 items-center justify-center gap-1 sm:gap-1.5">
             ${badgeB}
-            <p class="${assignedB ? "text-sm font-extrabold text-emerald-200 sm:text-base" : "font-display text-lg tracking-wide text-white sm:text-xl"} truncate" title="${escapeHtml(assignedB || sf.fromB)}">
+            <p class="min-w-0 break-words ${assignedB ? "text-[11px] font-extrabold leading-[1.18] tracking-tight text-emerald-200 sm:truncate sm:text-base sm:tracking-normal" : "font-display text-sm leading-tight tracking-wide text-white sm:text-xl"}" title="${escapeHtml(assignedB || sf.fromB)}">
               ${escapeHtml(assignedB || sf.fromB)}
             </p>
+            ${editIconHtml}
           </div>
-          <p class="mt-0.5 font-mono text-[10px] font-semibold text-orange-200/80">
+          <p class="mt-0.5 truncate font-mono text-[9px] font-semibold text-orange-200/80 sm:text-[10px]">
             ${assignedB ? `${sf.fromB} · ${sf.refB}` : sf.refB}
           </p>
-          ${canEdit ? `<span class="mt-1.5 inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[9.5px] font-bold text-amber-200 group-hover:bg-amber-400 group-hover:text-slate-950">✎ ${assignedB ? "Change" : "Pick Team"}</span>` : ""}
         `;
 
         return `
-          <div class="cks-schedule-card rounded-2xl border ${assignedA && assignedB ? "border-emerald-400/45" : "border-orange-400/40"} bg-gradient-to-b from-orange-950/40 via-slate-900 to-slate-950 p-4 shadow-xl sm:p-5">
-            <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-orange-400/20 pb-2.5">
+          <div class="cks-schedule-card rounded-2xl border ${assignedA && assignedB ? "border-emerald-400/45" : "border-orange-400/40"} bg-gradient-to-b from-orange-950/40 via-slate-900 to-slate-950 p-2.5 shadow-xl sm:p-5">
+            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 border-b border-orange-400/20 pb-2 sm:mb-3.5 sm:gap-2 sm:pb-2.5">
               <div>
-                <span class="font-mono text-[11px] font-extrabold tabular-nums text-orange-300">${sf.id} · ${sf.bracket}</span>
-                <h5 class="font-display mt-0.5 text-2xl tracking-wider text-white">${sf.label.toUpperCase()}</h5>
+                <span class="font-mono text-[10px] font-extrabold tabular-nums text-orange-300 sm:text-[11px]">${sf.id} · ${sf.bracket}</span>
+                <h5 class="font-display mt-0.5 text-xl tracking-wider text-white sm:text-2xl">${sf.label.toUpperCase()}</h5>
               </div>
-              <div class="flex items-center gap-2.5">
-                <div class="text-right">
-                  <p class="font-mono text-xs font-extrabold tabular-nums text-amber-300">${sf.time}</p>
-                  <p class="font-mono text-[10.5px] font-semibold tabular-nums text-slate-300">${sf.date}</p>
-                </div>
-                ${
-                  canEdit
-                    ? `<button type="button"
-                               onclick="openKnockoutTeamPicker('${sf.id}', 'A')"
-                               title="Select winning teams for ${sf.label}"
-                               class="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-amber-400/50 bg-amber-500/15 px-2.5 py-1 font-mono text-[10px] font-extrabold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950">
-                         <span>✎</span><span>Edit</span>
-                       </button>`
-                    : ""
-                }
+              <div class="text-right">
+                <p class="font-mono text-[11px] font-extrabold tabular-nums text-amber-300 sm:text-xs">${sf.time}</p>
+                <p class="font-mono text-[9.5px] font-semibold tabular-nums text-slate-300 sm:text-[10.5px]">${sf.date}</p>
               </div>
             </div>
-            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 rounded-xl border border-orange-400/25 bg-slate-950/90 px-2.5 py-3.5 sm:gap-3 sm:px-3 sm:py-4">
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 rounded-xl border border-orange-400/25 bg-slate-950/90 px-1.5 py-2.5 sm:gap-3 sm:px-3 sm:py-4">
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('${sf.id}', 'A')" class="group min-w-0 rounded-xl border border-transparent px-2 py-2 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${sideAInner}</button>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${sf.id}', 'A')" title="Edit ${escapeHtml(sf.fromA)}" aria-label="Edit ${escapeHtml(sf.fromA)} (${escapeHtml(assignedA || "Select Team")})" class="group w-full min-w-0 cursor-pointer rounded-xl border border-transparent px-1 py-1.5 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2.5">${sideAInner}</button>`
                   : `<div class="min-w-0 text-center">${sideAInner}</div>`
               }
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-amber-400/55 bg-gradient-to-br from-orange-500/25 to-amber-500/20 font-display text-base tracking-wider text-amber-300 shadow-inner">VS</span>
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-amber-400/55 bg-gradient-to-br from-orange-500/25 to-amber-500/20 font-display text-xs tracking-wider text-amber-300 shadow-inner sm:h-10 sm:w-10 sm:text-base">VS</span>
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('${sf.id}', 'B')" class="group min-w-0 rounded-xl border border-transparent px-2 py-2 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${sideBInner}</button>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('${sf.id}', 'B')" title="Edit ${escapeHtml(sf.fromB)}" aria-label="Edit ${escapeHtml(sf.fromB)} (${escapeHtml(assignedB || "Select Team")})" class="group w-full min-w-0 cursor-pointer rounded-xl border border-transparent px-1 py-1.5 text-center transition hover:border-amber-400/50 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2.5">${sideBInner}</button>`
                   : `<div class="min-w-0 text-center">${sideBInner}</div>`
               }
             </div>
-            <p class="mt-3 text-center font-mono text-[11px] font-bold text-amber-300">Winner books ticket to Grand Finale · Match M39</p>
+            <p class="mt-2.5 text-center font-mono text-[10px] font-bold text-amber-300 sm:mt-3 sm:text-[11px]">Winner books ticket to Grand Finale · Match M39</p>
           </div>
         `;
       }).join("");
 
       return `
-        <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2.5 sm:gap-3.5 md:grid-cols-2">
           ${cardsHtml}
         </div>
       `;
@@ -10989,50 +11033,39 @@
     function buildGrandFinaleBodyHtml(scope = "studio") {
       const gradId = `cksGoldCupGrad-${scope}`;
       const canEdit = Boolean(isAdminUser);
+      const editIconHtml = canEdit ? getKnockoutInlineEditIconHtml("h-4 w-4 sm:h-6 sm:w-6", "h-2.5 w-2.5 sm:h-3.5 sm:w-3.5") : "";
       const assignedA = knockoutMatchSlots.M39_A || "";
       const assignedB = knockoutMatchSlots.M39_B || "";
       const badgeA = getKnockoutTeamBadgeHtml(assignedA);
       const badgeB = getKnockoutTeamBadgeHtml(assignedB);
 
       const finalistAInner = `
-        <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300/90">Semi Final 1 Winner</p>
-        <div class="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+        <p class="font-mono text-[8.5px] font-bold uppercase tracking-normal text-amber-300/90 sm:text-[10px] sm:tracking-wider">Semi Final 1 Winner</p>
+        <div class="mt-1 flex min-w-0 items-center justify-center gap-1 sm:gap-1.5">
           ${badgeA}
-          <p class="${assignedA ? "text-base font-black tracking-wide text-amber-200 sm:text-xl" : "font-display text-xl tracking-wide text-white sm:text-2xl"} truncate" title="${escapeHtml(assignedA || "WINNER M37")}">
+          <p class="min-w-0 break-words ${assignedA ? "text-[11.5px] font-black leading-[1.18] tracking-tight text-amber-200 sm:truncate sm:text-xl sm:tracking-wide" : "font-display text-[15px] leading-tight tracking-wide text-white sm:text-2xl"}" title="${escapeHtml(assignedA || "WINNER M37")}">
             ${escapeHtml(assignedA || "WINNER M37")}
           </p>
+          ${editIconHtml}
         </div>
-        ${canEdit ? `<span class="mt-2 inline-flex items-center gap-1 rounded-md border border-amber-400/45 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-amber-200 group-hover:bg-amber-400 group-hover:text-slate-950">✎ ${assignedA ? "Change Finalist" : "Pick Finalist"}</span>` : ""}
       `;
 
       const finalistBInner = `
-        <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-300/90">Semi Final 2 Winner</p>
-        <div class="mt-1 flex flex-wrap items-center justify-center gap-1.5">
+        <p class="font-mono text-[8.5px] font-bold uppercase tracking-normal text-amber-300/90 sm:text-[10px] sm:tracking-wider">Semi Final 2 Winner</p>
+        <div class="mt-1 flex min-w-0 items-center justify-center gap-1 sm:gap-1.5">
           ${badgeB}
-          <p class="${assignedB ? "text-base font-black tracking-wide text-amber-200 sm:text-xl" : "font-display text-xl tracking-wide text-white sm:text-2xl"} truncate" title="${escapeHtml(assignedB || "WINNER M38")}">
+          <p class="min-w-0 break-words ${assignedB ? "text-[11.5px] font-black leading-[1.18] tracking-tight text-amber-200 sm:truncate sm:text-xl sm:tracking-wide" : "font-display text-[15px] leading-tight tracking-wide text-white sm:text-2xl"}" title="${escapeHtml(assignedB || "WINNER M38")}">
             ${escapeHtml(assignedB || "WINNER M38")}
           </p>
+          ${editIconHtml}
         </div>
-        ${canEdit ? `<span class="mt-2 inline-flex items-center gap-1 rounded-md border border-amber-400/45 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[10px] font-extrabold text-amber-200 group-hover:bg-amber-400 group-hover:text-slate-950">✎ ${assignedB ? "Change Finalist" : "Pick Finalist"}</span>` : ""}
       `;
 
       return `
-        <div class="cks-finale-stage relative overflow-hidden rounded-2xl border border-amber-400/55 p-4 text-center shadow-2xl sm:p-7">
-          ${
-            canEdit
-              ? `<div class="mb-3 flex justify-end">
-                   <button type="button"
-                           onclick="openKnockoutTeamPicker('M39', 'A')"
-                           class="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-amber-300/60 bg-amber-500/20 px-3 py-1.5 font-mono text-[11px] font-extrabold text-amber-200 shadow-md transition hover:bg-amber-400 hover:text-slate-950">
-                     <span>✎</span>
-                     <span>Edit Grand Finale Teams</span>
-                   </button>
-                 </div>`
-              : ""
-          }
+        <div class="cks-finale-stage relative overflow-hidden rounded-2xl border border-amber-400/55 p-2.5 text-center shadow-2xl sm:p-7">
           <div class="mx-auto max-w-2xl">
-            <div class="cks-finale-trophy mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-300/50 bg-amber-500/15 sm:h-20 sm:w-20">
-              <svg viewBox="0 0 64 64" class="h-11 w-11 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
+            <div class="cks-finale-trophy mx-auto mb-2.5 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-300/50 bg-amber-500/15 sm:mb-3 sm:h-20 sm:w-20">
+              <svg viewBox="0 0 64 64" class="h-10 w-10 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="${gradId}" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#fef08a"/>
@@ -11047,23 +11080,23 @@
               </svg>
             </div>
 
-            <p class="font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-300 sm:text-xs">
+            <p class="font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-300 sm:text-xs sm:tracking-[0.18em]">
               Match M39 · Saturday, 16.01.2027 · 02:00 PM
             </p>
-            <h5 class="font-display mt-1 text-3xl tracking-wider text-white sm:text-5xl">
+            <h5 class="font-display mt-1 text-2xl tracking-wider text-white sm:text-5xl">
               CKS-2027 <span class="gold-text">GRAND FINALE</span>
             </h5>
 
-            <div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 rounded-2xl border border-amber-400/40 bg-slate-950/85 px-2.5 py-3.5 sm:gap-3 sm:px-5 sm:py-5">
+            <div class="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 rounded-2xl border border-amber-400/40 bg-slate-950/85 px-1.5 py-2.5 sm:mt-4 sm:gap-3 sm:px-5 sm:py-5">
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('M39', 'A')" class="group min-w-0 rounded-xl border border-transparent px-2 py-2.5 text-center transition hover:border-amber-400/55 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${finalistAInner}</button>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('M39', 'A')" title="Edit Winner M37 (Finalist 1)" aria-label="Edit Winner M37 (${escapeHtml(assignedA || "Select Finalist")})" class="group w-full min-w-0 cursor-pointer rounded-xl border border-transparent px-1 py-1.5 text-center transition hover:border-amber-400/55 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2.5">${finalistAInner}</button>`
                   : `<div class="min-w-0 text-center">${finalistAInner}</div>`
               }
-              <span class="gold-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-lg font-bold tracking-wider text-slate-950 shadow-lg sm:h-12 sm:w-12">VS</span>
+              <span class="gold-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-display text-sm font-bold tracking-wider text-slate-950 shadow-lg sm:h-12 sm:w-12 sm:text-lg">VS</span>
               ${
                 canEdit
-                  ? `<button type="button" onclick="openKnockoutTeamPicker('M39', 'B')" class="group min-w-0 rounded-xl border border-transparent px-2 py-2.5 text-center transition hover:border-amber-400/55 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">${finalistBInner}</button>`
+                  ? `<button type="button" onclick="openKnockoutTeamPicker('M39', 'B')" title="Edit Winner M38 (Finalist 2)" aria-label="Edit Winner M38 (${escapeHtml(assignedB || "Select Finalist")})" class="group w-full min-w-0 cursor-pointer rounded-xl border border-transparent px-1 py-1.5 text-center transition hover:border-amber-400/55 hover:bg-amber-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:px-2 sm:py-2.5">${finalistBInner}</button>`
                   : `<div class="min-w-0 text-center">${finalistBInner}</div>`
               }
             </div>
@@ -11129,13 +11162,20 @@
         return;
       }
       const meta = getKnockoutMatchMeta(matchId);
+      const side = initialSide === "B" ? "B" : "A";
+      const rosterHasGroups = getParticipating24TeamsRoster().some((t) => Boolean(t.group));
+      const suggestedGroup =
+        rosterHasGroups && meta.stage === "preQuarters"
+          ? (side === "B" ? meta.groupB : meta.groupA) || "ALL"
+          : "ALL";
+
       knockoutPickerState.isOpen = true;
       knockoutPickerState.matchId = meta.id;
-      knockoutPickerState.activeSide = initialSide === "B" ? "B" : "A";
+      knockoutPickerState.activeSide = side;
       knockoutPickerState.draftA = knockoutMatchSlots[`${meta.id}_A`] || "";
       knockoutPickerState.draftB = knockoutMatchSlots[`${meta.id}_B`] || "";
       knockoutPickerState.searchQuery = "";
-      knockoutPickerState.groupFilter = "ALL";
+      knockoutPickerState.groupFilter = suggestedGroup;
       knockoutPickerState.focusedIndex = 0;
 
       const modal = document.getElementById("knockout-team-picker-modal");
@@ -11163,7 +11203,15 @@
     }
 
     function setKnockoutPickerActiveSide(side) {
-      knockoutPickerState.activeSide = side === "B" ? "B" : "A";
+      const nextSide = side === "B" ? "B" : "A";
+      knockoutPickerState.activeSide = nextSide;
+      if (knockoutPickerState.matchId) {
+        const meta = getKnockoutMatchMeta(knockoutPickerState.matchId);
+        const rosterHasGroups = getParticipating24TeamsRoster().some((t) => Boolean(t.group));
+        if (rosterHasGroups && meta.stage === "preQuarters") {
+          knockoutPickerState.groupFilter = (nextSide === "B" ? meta.groupB : meta.groupA) || "ALL";
+        }
+      }
       knockoutPickerState.focusedIndex = 0;
       renderKnockoutTeamPickerUI();
     }
@@ -11568,7 +11616,7 @@
               <span class="cricbuzz-live-dot h-2 w-2 rounded-full bg-white" aria-hidden="true"></span>
               LIVE
             </span>
-            <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">Live on CricHeroes App</span>
+            <span class="text-sm font-extrabold tracking-wide text-white sm:text-base">On CricHeroes App</span>
             <span class="inline-block text-sm font-bold text-emerald-100 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:text-base" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -11592,20 +11640,20 @@
             const captainName = captainsObj[code] || "";
             if (!teamName) {
               return `
-                <div class="flex items-center gap-1.5 rounded-md border border-dashed border-slate-800 bg-slate-950/60 px-1.5 py-1 sm:px-2 sm:py-1.5">
-                  <span class="inline-flex h-4 min-w-[20px] shrink-0 items-center justify-center rounded bg-slate-800 font-mono text-[9px] font-bold text-slate-400 sm:h-5 sm:min-w-[22px] sm:text-[10px]">${code}</span>
-                  <span class="truncate text-[10px] italic text-slate-500">To be drawn</span>
+                <div class="flex items-center gap-1 rounded-md border border-dashed border-slate-800 bg-slate-950/60 px-1 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5">
+                  <span class="inline-flex h-4 min-w-[17px] shrink-0 items-center justify-center rounded bg-slate-800 px-0.5 font-mono text-[8px] font-bold text-slate-400 sm:h-5 sm:min-w-[22px] sm:text-[10px]">${code}</span>
+                  <span class="truncate text-[9px] italic text-slate-500 sm:text-[10px]">To be drawn</span>
                 </div>
               `;
             }
             return `
-              <div class="flex items-center gap-1.5 rounded-md border ${theme.border} bg-slate-950/90 px-1.5 py-1 sm:px-2 sm:py-1.5">
-                <span class="inline-flex h-4 min-w-[20px] shrink-0 items-center justify-center rounded font-mono text-[9px] font-extrabold ${theme.slotBg} sm:h-5 sm:min-w-[22px] sm:text-[10px]">${code}</span>
+              <div class="flex items-center gap-1 rounded-md border ${theme.border} bg-slate-950/90 px-1 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5">
+                <span class="inline-flex h-4 min-w-[17px] shrink-0 items-center justify-center rounded px-0.5 font-mono text-[8px] font-extrabold ${theme.slotBg} sm:h-5 sm:min-w-[22px] sm:text-[10px]">${code}</span>
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-[10.5px] font-bold leading-tight text-white sm:text-[11px]" title="${escapeHtml(teamName)}">${escapeHtml(teamName)}</p>
+                  <p class="break-words text-[9.5px] font-bold leading-[1.15] tracking-tight text-white sm:truncate sm:text-[11px] sm:leading-tight sm:tracking-normal" title="${escapeHtml(teamName)}">${escapeHtml(teamName)}</p>
                   ${
                     captainName
-                      ? `<p class="truncate text-[9px] leading-tight text-slate-400" title="Capt: ${escapeHtml(captainName)}">${escapeHtml(captainName)}</p>`
+                      ? `<p class="mt-[1px] truncate text-[8px] leading-[1.15] text-slate-400 sm:text-[9px]" title="Capt: ${escapeHtml(captainName)}">${escapeHtml(captainName)}</p>`
                       : ""
                   }
                 </div>
@@ -11615,10 +11663,10 @@
           .join("");
 
         return `
-          <div class="rounded-xl border ${theme.border} bg-gradient-to-br ${theme.bg} p-2 shadow-md sm:p-2.5">
-            <div class="mb-1.5 flex items-center justify-between border-b ${theme.divider} pb-1">
-              <h4 class="font-display text-sm tracking-wider ${theme.text} sm:text-base">GROUP ${group}</h4>
-              <span class="font-mono text-[9px] font-bold tabular-nums sm:text-[10px] ${filledInGroup === 3 ? "text-emerald-300" : "text-slate-400"}">
+          <div class="rounded-lg border ${theme.border} bg-gradient-to-br ${theme.bg} p-1.5 shadow-md sm:rounded-xl sm:p-2.5">
+            <div class="mb-1 flex items-center justify-between border-b ${theme.divider} pb-0.5 sm:mb-1.5 sm:pb-1">
+              <h4 class="font-display text-[13px] leading-none tracking-wider ${theme.text} sm:text-base">GROUP ${group}</h4>
+              <span class="font-mono text-[8.5px] font-bold tabular-nums sm:text-[10px] ${filledInGroup === 3 ? "text-emerald-300" : "text-slate-400"}">
                 ${filledInGroup}/3
               </span>
             </div>
@@ -11641,11 +11689,6 @@
         `;
       }).join("");
 
-      const sortButtonsHtml = `
-        <button type="button" onclick="setPublicScheduleSortMode('match')" class="min-h-[34px] whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${publicScheduleSortMode === "match" ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:text-white"}">Match #</button>
-        <button type="button" onclick="setPublicScheduleSortMode('group')" class="min-h-[34px] whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${publicScheduleSortMode === "group" ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:text-white"}">By Group</button>
-      `;
-
       const stages = [
         {
           key: "groups",
@@ -11654,24 +11697,8 @@
           horizon: "from-sky-400 via-cyan-300 to-indigo-400",
           border: "border-sky-400/40",
           orb: "border-sky-400/35 bg-sky-500/10 text-sky-200",
-          headerActionHtml: `
-            <button id="export-public-groups-pdf-btn"
-                    type="button"
-                    onclick="exportDrawGroupsPdf('public', this)"
-                    title="Export Official League Groups A–H as PDF"
-                    class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/55 bg-emerald-500/15 px-2.5 py-2 text-[11px] font-extrabold text-emerald-200 shadow-sm transition hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-45 sm:px-3.5 sm:text-xs">
-              <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <path d="M12 18v-6"></path>
-                <path d="m9 15 3 3 3-3"></path>
-              </svg>
-              <span class="hidden sm:inline">Group PDF</span>
-              <span class="sm:hidden">PDF</span>
-            </button>
-          `,
           body: `
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
+            <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2.5">
               ${groupsCardsHtml}
             </div>
           `
@@ -11683,52 +11710,15 @@
           horizon: "from-cyan-400 via-sky-300 to-blue-400",
           border: "border-cyan-400/35",
           orb: "border-cyan-400/35 bg-cyan-500/10 text-cyan-200",
-          headerActionHtml: `
-            <div class="flex shrink-0 items-center gap-1.5">
-              <button id="export-public-model-pdf-btn"
-                      type="button"
-                      onclick="exportMasterModelSchedulePdf('public', this)"
-                      title="Download or share CKS-2027 themed 1-page Master Schedule PDF with official drawn teams"
-                      class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-yellow-500/20 px-2.5 py-2 text-[11px] font-extrabold text-amber-200 shadow-md shadow-amber-500/10 transition hover:border-amber-300 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:text-xs">
-                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="8" y1="13" x2="16" y2="13"></line>
-                  <line x1="8" y1="17" x2="16" y2="17"></line>
-                </svg>
-                <span>Model PDF</span>
-              </button>
-              <button id="export-public-league-pdf-btn"
-                      type="button"
-                      onclick="exportLeagueMatchesSchedulePdf('public', this)"
-                      title="Export 24 League Matches Schedule with Date & Time as PDF"
-                      class="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-2.5 py-2 text-[11px] font-extrabold text-cyan-200 shadow-sm transition hover:bg-cyan-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-45 sm:px-3.5 sm:text-xs">
-                <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <path d="M12 18v-6"></path>
-                  <path d="m9 15 3 3 3-3"></path>
-                </svg>
-                <span class="hidden sm:inline">Export PDF</span>
-                <span class="sm:hidden">PDF</span>
-              </button>
-            </div>
-          `,
           body: `
-            <div class="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="mb-3">
               <div class="draw-stage-rail-scroll flex items-center gap-1.5 overflow-x-auto pb-0.5">${filterButtonsHtml}</div>
-              <div class="flex shrink-0 items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1">${sortButtonsHtml}</div>
             </div>
             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              ${buildLeagueMatchesCardsHtml(leagueMatches, publicScheduleGroupFilter, publicScheduleSortMode)}
+              ${buildLeagueMatchesCardsHtml(leagueMatches, publicScheduleGroupFilter, "match")}
             </div>
-            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 text-[11px] text-slate-400">
+            <div class="mt-3.5 border-t border-slate-800/80 pt-3 text-[11px] text-slate-400">
               <span>Daily Lunch Break: <strong class="font-mono tabular-nums text-amber-300">01:30 PM – 01:45 PM</strong> · Top 2 teams per group qualify for Pre-Quarter Finals.</span>
-              <button type="button"
-                      onclick="exportMasterModelSchedulePdf('public', this)"
-                      class="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/55 bg-gradient-to-r from-amber-500/20 to-yellow-500/15 px-3 py-2 text-[11px] font-extrabold text-amber-200 shadow-sm transition hover:border-amber-300 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
-                <span>Download / Share Model PDF</span>
-              </button>
             </div>
           `
         },
@@ -11780,7 +11770,7 @@
       ];
 
       return `
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-300">
             <span class="font-extrabold text-emerald-300">Official Published Schedule</span>
             <span class="text-slate-600" aria-hidden="true">·</span>
@@ -11806,6 +11796,71 @@
                 <path d="m7 4 5 5 5-5"></path>
               </svg>
               <span>Collapse All</span>
+            </button>
+          </div>
+        </div>
+
+        <div role="toolbar"
+             aria-label="Export Official Published Schedule PDFs"
+             class="mb-3.5 rounded-2xl border border-slate-800/90 bg-slate-900/75 p-1.5 shadow-inner shadow-black/25 sm:p-2">
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+            <button id="export-public-groups-pdf-btn"
+                    type="button"
+                    onclick="exportDrawGroupsPdf('public', this)"
+                    ${drawnCount === 0 ? "disabled" : ""}
+                    title="Export Official League Groups (A–H) PDF"
+                    class="flex min-h-[48px] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-1.5 py-2 text-center text-emerald-200 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[44px] sm:flex-row sm:gap-2 sm:px-3.5 sm:py-2.5">
+              <span class="inline-flex items-center gap-1 sm:contents">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <path d="M12 18v-6"></path>
+                  <path d="m9 15 3 3 3-3"></path>
+                </svg>
+                <span class="text-[9px] font-bold uppercase leading-none tracking-wider opacity-85 sm:hidden">Export</span>
+              </span>
+              <span class="max-w-full truncate text-[11px] font-extrabold leading-tight tracking-tight sm:text-xs sm:tracking-normal">
+                <span class="hidden sm:inline">Export </span>Groups
+              </span>
+            </button>
+
+            <button id="export-public-league-pdf-btn"
+                    type="button"
+                    onclick="exportLeagueMatchesSchedulePdf('public', this)"
+                    ${drawnCount === 0 ? "disabled" : ""}
+                    title="Export 24 League Matches Schedule with Date &amp; Time as PDF"
+                    class="flex min-h-[48px] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-cyan-400/50 bg-cyan-500/15 px-1.5 py-2 text-center text-cyan-200 shadow-sm transition hover:border-cyan-300 hover:bg-cyan-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[44px] sm:flex-row sm:gap-2 sm:px-3.5 sm:py-2.5">
+              <span class="inline-flex items-center gap-1 sm:contents">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <path d="M12 18v-6"></path>
+                  <path d="m9 15 3 3 3-3"></path>
+                </svg>
+                <span class="text-[9px] font-bold uppercase leading-none tracking-wider opacity-85 sm:hidden">Export</span>
+              </span>
+              <span class="max-w-full truncate text-[11px] font-extrabold leading-tight tracking-tight sm:text-xs sm:tracking-normal">
+                <span class="hidden sm:inline">Export </span>Leagues
+              </span>
+            </button>
+
+            <button id="export-public-model-pdf-btn"
+                    type="button"
+                    onclick="exportMasterModelSchedulePdf('public', this)"
+                    title="Download or share CKS-2027 themed 1-page Master Schedule PDF with official drawn teams"
+                    class="flex min-h-[48px] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border border-amber-400/60 bg-gradient-to-r from-amber-500/20 via-amber-400/15 to-yellow-500/20 px-1.5 py-2 text-center text-amber-200 shadow-md shadow-amber-500/10 transition hover:border-amber-300 hover:from-amber-400 hover:to-yellow-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-[44px] sm:flex-row sm:gap-2 sm:px-3.5 sm:py-2.5">
+              <span class="inline-flex items-center gap-1 sm:contents">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="16" y2="17"></line>
+                </svg>
+                <span class="text-[9px] font-bold uppercase leading-none tracking-wider opacity-85 sm:hidden">Export</span>
+              </span>
+              <span class="max-w-full truncate text-[11px] font-extrabold leading-tight tracking-tight sm:text-xs sm:tracking-normal">
+                <span class="hidden sm:inline">Export </span>Tournament
+              </span>
             </button>
           </div>
         </div>
@@ -11868,7 +11923,7 @@
                 }
                 <div class="draw-stage-collapse">
                   <div class="draw-stage-collapse-inner">
-                    <div class="draw-stage-collapse-content border-t border-slate-800/80 px-3 pb-4 pt-3.5 sm:px-5 sm:pb-5 sm:pt-4">
+                    <div class="draw-stage-collapse-content border-t border-slate-800/80 ${st.key === "groups" ? "px-1.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 sm:pt-3" : "px-2 pb-3 pt-2.5 sm:px-5 sm:pb-5 sm:pt-4"}">
                       ${st.body}
                     </div>
                   </div>
@@ -12042,14 +12097,6 @@
             ? `Latest: Group ${latestDrawnEntry.group} (${latestDrawnEntry.cardCode}) · ${latestDrawnEntry.teamName}`
             : "8 groups × 3 teams";
         }
-      }
-      const exportGroupsPdfBtn = document.getElementById("export-groups-pdf-btn");
-      if (exportGroupsPdfBtn) {
-        exportGroupsPdfBtn.disabled = drawnCount === 0;
-      }
-      const exportLeaguePdfBtn = document.getElementById("export-league-schedule-pdf-btn");
-      if (exportLeaguePdfBtn) {
-        exportLeaguePdfBtn.disabled = drawnCount === 0;
       }
       const previewLeague = document.getElementById("draw-stage-preview-league");
       if (previewLeague) {
@@ -12256,14 +12303,14 @@
               const isJustDrawn = lastHighlightedDrawCode === code;
               if (data) {
                 return `
-                  <div class="flex items-center justify-between gap-1.5 rounded-md border border-slate-800/90 bg-slate-950/85 px-1.5 py-1 sm:px-2 sm:py-1.5 ${isJustDrawn ? "draw-slot-just-drawn border-amber-400/80" : ""}">
-                    <div class="flex min-w-0 items-center gap-1.5">
-                      <span class="inline-flex h-4 min-w-[20px] shrink-0 items-center justify-center rounded font-mono text-[9px] font-extrabold tabular-nums sm:h-5 sm:min-w-[22px] sm:text-[10px] ${theme.slotBg}">
+                  <div class="flex items-center justify-between gap-1 rounded-md border border-slate-800/90 bg-slate-950/85 px-1 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5 ${isJustDrawn ? "draw-slot-just-drawn border-amber-400/80" : ""}">
+                    <div class="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
+                      <span class="inline-flex h-4 min-w-[17px] shrink-0 items-center justify-center rounded px-0.5 font-mono text-[8px] font-extrabold tabular-nums sm:h-5 sm:min-w-[22px] sm:text-[10px] ${theme.slotBg}">
                         ${code}
                       </span>
-                      <div class="min-w-0">
-                        <p class="truncate text-[10.5px] font-bold leading-tight text-white sm:text-[11px]" title="${escapeHtml(data.teamName)}">${escapeHtml(data.teamName)}</p>
-                        ${data.captainName ? `<p class="truncate text-[9px] leading-tight text-slate-400" title="${escapeHtml(data.captainName)}">${escapeHtml(data.captainName)}</p>` : ""}
+                      <div class="min-w-0 flex-1">
+                        <p class="break-words text-[9.5px] font-bold leading-[1.15] tracking-tight text-white sm:truncate sm:text-[11px] sm:leading-tight sm:tracking-normal" title="${escapeHtml(data.teamName)}">${escapeHtml(data.teamName)}</p>
+                        ${data.captainName ? `<p class="mt-[1px] truncate text-[8px] leading-[1.15] text-slate-400 sm:text-[9px]" title="${escapeHtml(data.captainName)}">${escapeHtml(data.captainName)}</p>` : ""}
                       </div>
                     </div>
                     <span class="hidden shrink-0 font-mono text-[9px] tabular-nums text-slate-500 sm:inline">#${data.drawOrder}</span>
@@ -12271,21 +12318,21 @@
                 `;
               }
               return `
-                <div class="flex items-center gap-1.5 rounded-md border border-dashed border-slate-800 bg-slate-950/40 px-1.5 py-1 sm:px-2 sm:py-1.5">
-                  <span class="inline-flex h-4 min-w-[20px] shrink-0 items-center justify-center rounded border border-slate-800 bg-slate-900 font-mono text-[9px] font-bold tabular-nums text-slate-500 sm:h-5 sm:min-w-[22px] sm:text-[10px]">
+                <div class="flex items-center gap-1 rounded-md border border-dashed border-slate-800 bg-slate-950/40 px-1 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5">
+                  <span class="inline-flex h-4 min-w-[17px] shrink-0 items-center justify-center rounded border border-slate-800 bg-slate-900 px-0.5 font-mono text-[8px] font-bold tabular-nums text-slate-500 sm:h-5 sm:min-w-[22px] sm:text-[10px]">
                     ${code}
                   </span>
-                  <span class="truncate text-[10px] italic text-slate-500">Awaiting...</span>
+                  <span class="truncate text-[9px] italic text-slate-500 sm:text-[10px]">Awaiting...</span>
                 </div>
               `;
             })
             .join("");
 
           return `
-            <div class="rounded-xl border ${theme.border} bg-gradient-to-b ${theme.bg} p-2 shadow-md sm:p-2.5">
-              <div class="mb-1.5 flex items-center justify-between border-b ${theme.divider} pb-1">
-                <h5 class="font-display text-sm tracking-wider ${theme.text} sm:text-base">GROUP ${group}</h5>
-                <span class="font-mono text-[9px] font-bold tabular-nums sm:text-[10px] ${filledInGroup === 3 ? "text-emerald-300" : "text-slate-400"}">
+            <div class="rounded-lg border ${theme.border} bg-gradient-to-b ${theme.bg} p-1.5 shadow-md sm:rounded-xl sm:p-2.5">
+              <div class="mb-1 flex items-center justify-between border-b ${theme.divider} pb-0.5 sm:mb-1.5 sm:pb-1">
+                <h5 class="font-display text-[13px] leading-none tracking-wider ${theme.text} sm:text-base">GROUP ${group}</h5>
+                <span class="font-mono text-[8.5px] font-bold tabular-nums sm:text-[10px] ${filledInGroup === 3 ? "text-emerald-300" : "text-slate-400"}">
                   ${filledInGroup}/3
                 </span>
               </div>
@@ -12318,17 +12365,9 @@
           .join("");
       }
 
-      const sortBar = document.getElementById("draw-schedule-sort-bar");
-      if (sortBar) {
-        sortBar.innerHTML = `
-          <button type="button" onclick="setDrawScheduleSortMode('match')" class="min-h-[34px] whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${drawScheduleSortMode === "match" ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:text-white"}">Match #</button>
-          <button type="button" onclick="setDrawScheduleSortMode('group')" class="min-h-[34px] whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${drawScheduleSortMode === "group" ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:text-white"}">By Group</button>
-        `;
-      }
-
       const matchesGrid = document.getElementById("draw-league-matches-grid");
       if (matchesGrid) {
-        matchesGrid.innerHTML = buildLeagueMatchesCardsHtml(allLeagueMatches, drawScheduleGroupFilter, drawScheduleSortMode);
+        matchesGrid.innerHTML = buildLeagueMatchesCardsHtml(allLeagueMatches, drawScheduleGroupFilter, "match");
       }
 
       // Steps 5–8: Pre-Quarter Finals, Quarter Finals, Semi Finals & Grand Finale

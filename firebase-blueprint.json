@@ -341,12 +341,12 @@
     },
     "KnockoutMatches": {
       "title": "KnockoutMatches",
-      "description": "Publicly readable, admin-editable knockout team assignments for Quarter Finals (M33–M36), Semi Finals (M37–M38), and Grand Finale (M39), selected from the 24 participating teams.",
+      "description": "Publicly readable, admin-editable knockout team assignments for Pre-Quarter Finals (M25–M32), Quarter Finals (M33–M36), Semi Finals (M37–M38), and Grand Finale (M39), selected from the 24 participating teams.",
       "type": "object",
       "properties": {
         "slots": {
           "type": "object",
-          "description": "Map of knockout slot keys (M33_A..M39_B) to participating team names (max 60 characters each)."
+          "description": "Map of knockout slot keys (M25_A..M39_B) to participating team names (max 60 characters each)."
         },
         "updatedAt": {
           "type": "string",
@@ -394,7 +394,7 @@
     },
     "/knockoutMatches/{docId}": {
       "schema": { "$ref": "#/entities/KnockoutMatches" },
-      "description": "Publicly readable official knockout bracket team assignments (doc ID: current) for Quarter Finals (M33–M36), Semi Finals (M37–M38), and Grand Finale (M39), updated by verified admins."
+      "description": "Publicly readable official knockout bracket team assignments (doc ID: current) for Pre-Quarter Finals (M25–M32), Quarter Finals (M33–M36), Semi Finals (M37–M38), and Grand Finale (M39), updated by verified admins."
     }
   }
 }

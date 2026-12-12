@@ -324,8 +324,16 @@ service cloud.firestore {
       return data.keys().hasAll(['slots', 'updatedAt', 'updatedByUid'])
         && data.keys().hasOnly(['slots', 'updatedAt', 'updatedByUid'])
         && data.slots is map
-        && data.slots.size() <= 14
+        && data.slots.size() <= 30
         && data.slots.keys().hasOnly([
+          'M25_A', 'M25_B',
+          'M26_A', 'M26_B',
+          'M27_A', 'M27_B',
+          'M28_A', 'M28_B',
+          'M29_A', 'M29_B',
+          'M30_A', 'M30_B',
+          'M31_A', 'M31_B',
+          'M32_A', 'M32_B',
           'M33_A', 'M33_B',
           'M34_A', 'M34_B',
           'M35_A', 'M35_B',
@@ -334,6 +342,22 @@ service cloud.firestore {
           'M38_A', 'M38_B',
           'M39_A', 'M39_B'
         ])
+        && isValidKnockoutSlotValue(data.slots, 'M25_A')
+        && isValidKnockoutSlotValue(data.slots, 'M25_B')
+        && isValidKnockoutSlotValue(data.slots, 'M26_A')
+        && isValidKnockoutSlotValue(data.slots, 'M26_B')
+        && isValidKnockoutSlotValue(data.slots, 'M27_A')
+        && isValidKnockoutSlotValue(data.slots, 'M27_B')
+        && isValidKnockoutSlotValue(data.slots, 'M28_A')
+        && isValidKnockoutSlotValue(data.slots, 'M28_B')
+        && isValidKnockoutSlotValue(data.slots, 'M29_A')
+        && isValidKnockoutSlotValue(data.slots, 'M29_B')
+        && isValidKnockoutSlotValue(data.slots, 'M30_A')
+        && isValidKnockoutSlotValue(data.slots, 'M30_B')
+        && isValidKnockoutSlotValue(data.slots, 'M31_A')
+        && isValidKnockoutSlotValue(data.slots, 'M31_B')
+        && isValidKnockoutSlotValue(data.slots, 'M32_A')
+        && isValidKnockoutSlotValue(data.slots, 'M32_B')
         && isValidKnockoutSlotValue(data.slots, 'M33_A')
         && isValidKnockoutSlotValue(data.slots, 'M33_B')
         && isValidKnockoutSlotValue(data.slots, 'M34_A')
@@ -525,9 +549,21 @@ service cloud.firestore {
         );
       allow delete: if isSignedIn()
         && docId == 'current'
-        && existing().publishedAt is timestamp
-        && request.time <= existing().publishedAt + duration.value(1, 'h')
-        && isPrimaryAdmin();
+        && (
+          (resource == null && isAdmin())
+          || (
+            resource != null
+            && existing().isPublished == false
+            && isAdmin()
+          )
+          || (
+            resource != null
+            && existing().isPublished == true
+            && existing().publishedAt is timestamp
+            && request.time <= existing().publishedAt + duration.value(1, 'h')
+            && isPrimaryAdmin()
+          )
+        );
     }
 
     match /knockoutMatches/{docId} {
