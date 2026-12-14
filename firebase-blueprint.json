@@ -361,6 +361,138 @@
         }
       },
       "required": ["slots", "updatedAt", "updatedByUid"]
+    },
+    "GalleryMediaItem": {
+      "title": "GalleryMediaItem",
+      "description": "Publicly readable tournament gallery photo, uploaded short video, or YouTube video link managed exclusively by verified CKS Super Admins and Co-Admins.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Short display title for the tournament photo or video."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional short caption describing the match, ceremony, or highlight."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video", "youtube"],
+          "description": "Type of media item: image photo, uploaded video file, or YouTube embed link."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["posters", "ground", "awards", "videos"],
+          "description": "Gallery category: posters, ground, or awards for photos (image); videos for short videos and YouTube links."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000,
+          "description": "HTTPS Cloud Storage download URL, canonical YouTube watch URL, or compressed fallback data:image URL when Storage is not yet active."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional HTTPS thumbnail image URL (e.g., YouTube thumbnail) or empty string."
+        },
+        "youtubeId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(|[A-Za-z0-9_\\-]{11})$",
+          "description": "Strict 11-character YouTube video ID when mediaType is youtube, otherwise empty string."
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^(|gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+)$",
+          "description": "Optional Firebase Cloud Storage object path for cleanup when deleting uploaded files."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the media item was published."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest metadata update."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who uploaded this media item."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who last edited this media item."
+        }
+      },
+      "required": [
+        "title",
+        "caption",
+        "mediaType",
+        "category",
+        "mediaUrl",
+        "thumbnailUrl",
+        "youtubeId",
+        "storagePath",
+        "createdAt",
+        "updatedAt",
+        "createdByUid",
+        "updatedByUid"
+      ]
+    },
+    "MatchScheduleOverride": {
+      "title": "MatchScheduleOverride",
+      "description": "Publicly readable, admin-editable date and time override for any scheduled tournament match (M1 through M39: League, Pre-Quarters, Quarter Finals, Semi Finals, and Grand Finale) to handle weather or process delays.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 3,
+          "pattern": "^M([1-9]|[12][0-9]|3[0-9])$",
+          "description": "Match identifier from M1 to M39 matching the document ID."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.20[2-9][0-9]$",
+          "description": "Scheduled match date formatted as DD.MM.YYYY (e.g., 16.01.2027)."
+        },
+        "time": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 8,
+          "pattern": "^(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)$",
+          "description": "Scheduled match start time formatted as hh:mm AM/PM (e.g., 09:30 AM)."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional short delay or rescheduling note (e.g., Delayed 30 mins due to fog)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest date/time update."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who updated this match schedule."
+        }
+      },
+      "required": ["matchId", "date", "time", "note", "updatedAt", "updatedByUid"]
     }
   },
   "firestore": {
@@ -395,6 +527,14 @@
     "/knockoutMatches/{docId}": {
       "schema": { "$ref": "#/entities/KnockoutMatches" },
       "description": "Publicly readable official knockout bracket team assignments (doc ID: current) for Pre-Quarter Finals (M25–M32), Quarter Finals (M33–M36), Semi Finals (M37–M38), and Grand Finale (M39), updated by verified admins."
+    },
+    "/galleryMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/GalleryMediaItem" },
+      "description": "Publicly readable Tournament Gallery media items (photos, short videos, and YouTube links) uploaded, edited, and deleted exclusively by verified CKS Super Admins and Co-Admins."
+    },
+    "/matchScheduleOverrides/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchScheduleOverride" },
+      "description": "Publicly readable, admin-editable date and time overrides for scheduled matches M1 through M39 (League Matches, Pre-Quarter Finals, Quarter Finals, Semi Finals, and Grand Finale)."
     }
   }
 }

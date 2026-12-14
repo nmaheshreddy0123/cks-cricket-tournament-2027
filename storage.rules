@@ -23,5 +23,29 @@ service firebase.storage {
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
       allow update, delete: if false;
     }
+
+    match /gallery-media/{mediaId}/{fileName} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && mediaId.matches('^[a-zA-Z0-9_\\-]{1,128}$')
+        && fileName.matches('^[A-Za-z0-9_.\\-]+\\.(jpg|jpeg|png|webp|mp4|webm|mov)$')
+        && request.resource.metadata.ownerUid == request.auth.uid
+        && (
+          (request.resource.contentType.matches('image/(jpeg|png|webp)') && request.resource.size <= 10 * 1024 * 1024)
+          || (request.resource.contentType.matches('video/(mp4|webm|quicktime)') && request.resource.size <= 25 * 1024 * 1024)
+        );
+      allow update: if false;
+      allow delete: if request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          resource.metadata.ownerUid == request.auth.uid
+          || request.auth.token.email.lower() in [
+            'nmaheshreddy0123@gmail.com',
+            'bhupathi0822@gmail.com',
+            'chandu1229n@gmail.com'
+          ]
+        );
+    }
   }
 }

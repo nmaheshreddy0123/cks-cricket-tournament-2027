@@ -33,6 +33,13 @@ service cloud.firestore {
         && yearId.matches('^20[2-9][0-9]$');
     }
 
+    function isValidMatchId(matchId) {
+      return matchId is string
+        && matchId.size() >= 2
+        && matchId.size() <= 3
+        && matchId.matches('^M([1-9]|[12][0-9]|3[0-9])$');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -582,6 +589,148 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if isSignedIn()
         && docId == 'current'
+        && isAdmin();
+    }
+
+    function isValidGalleryMediaUrl(mediaType, mediaUrl) {
+      return mediaUrl is string
+        && (
+          (
+            mediaType == 'image'
+            && mediaUrl.size() >= 1
+            && mediaUrl.size() <= 350000
+            && (
+              mediaUrl.matches('^https://.+')
+              || mediaUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+            )
+          )
+          || (
+            mediaType == 'video'
+            && mediaUrl.size() >= 10
+            && mediaUrl.size() <= 2000
+            && mediaUrl.matches('^https://.+')
+          )
+          || (
+            mediaType == 'youtube'
+            && mediaUrl.size() >= 20
+            && mediaUrl.size() <= 200
+            && mediaUrl.matches('^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_\\-]{11}$')
+          )
+        );
+    }
+
+    function isValidGalleryMedia(data) {
+      return data.keys().hasAll([
+          'title', 'caption', 'mediaType', 'category', 'mediaUrl', 'thumbnailUrl', 'youtubeId', 'storagePath', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'title', 'caption', 'mediaType', 'category', 'mediaUrl', 'thumbnailUrl', 'youtubeId', 'storagePath', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.caption is string
+        && data.caption.size() <= 240
+        && data.mediaType is string
+        && data.mediaType.size() >= 5
+        && data.mediaType.size() <= 7
+        && data.mediaType in ['image', 'video', 'youtube']
+        && data.category is string
+        && data.category.size() >= 6
+        && data.category.size() <= 7
+        && data.category in ['posters', 'ground', 'awards', 'videos']
+        && (
+          (data.mediaType == 'image' && data.category in ['posters', 'ground', 'awards'])
+          || (data.mediaType in ['video', 'youtube'] && data.category == 'videos')
+        )
+        && isValidGalleryMediaUrl(data.mediaType, data.mediaUrl)
+        && data.thumbnailUrl is string
+        && data.thumbnailUrl.size() <= 1000
+        && (data.thumbnailUrl == '' || data.thumbnailUrl.matches('^https://.+'))
+        && data.youtubeId is string
+        && data.youtubeId.size() <= 16
+        && (
+          (data.mediaType == 'youtube' && data.youtubeId.matches('^[A-Za-z0-9_\\-]{11}$'))
+          || (data.mediaType != 'youtube' && data.youtubeId == '')
+        )
+        && data.storagePath is string
+        && data.storagePath.size() <= 240
+        && (
+          data.storagePath == ''
+          || data.storagePath.matches('^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+        )
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.createdByUid is string
+        && data.createdByUid.size() >= 1
+        && data.createdByUid.size() <= 128
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /galleryMedia/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(mediaId)
+        && isValidGalleryMedia(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(mediaId)
+        && isValidGalleryMedia(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().mediaType == existing().mediaType
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'caption', 'category', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidId(mediaId)
+        && isAdmin();
+    }
+
+    function isValidMatchScheduleOverride(data, matchId) {
+      return data.keys().hasAll([
+          'matchId', 'date', 'time', 'note', 'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'matchId', 'date', 'time', 'note', 'updatedAt', 'updatedByUid'
+        ])
+        && data.matchId is string
+        && data.matchId == matchId
+        && isValidMatchId(data.matchId)
+        && data.date is string
+        && data.date.size() == 10
+        && data.date.matches('^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.20[2-9][0-9]$')
+        && data.time is string
+        && data.time.size() == 8
+        && data.time.matches('^(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)$')
+        && data.note is string
+        && data.note.size() <= 80
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /matchScheduleOverrides/{matchId} {
+      allow get: if isValidMatchId(matchId);
+      allow list: if true;
+      allow create, update: if isSignedIn()
+        && isValidMatchId(matchId)
+        && isValidMatchScheduleOverride(incoming(), matchId)
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidMatchId(matchId)
         && isAdmin();
     }
 

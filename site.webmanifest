@@ -1,0 +1,24 @@
+{
+  "name": "CKS Cricket Tournament 2027 | CKS Cricket Fever",
+  "short_name": "CKS Cricket",
+  "description": "Official Tournament Hub for CKS Cricket Tournament 2027 (CKS Cricket Fever) by Sri Chenna Kesava Swamy Association.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": [
+    {
+      "src": "images/cks_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/cks_og_logo.jpg",
+      "sizes": "600x600",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

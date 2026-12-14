@@ -5,7 +5,6 @@ const root = __dirname;
 const dist = path.join(root, 'dist');
 const sourceImages = path.join(root, 'images');
 const distImages = path.join(dist, 'images');
-const imageExtensions = new Set(['.avif', '.bmp', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
 
 if (!fs.existsSync(path.join(root, 'index.html'))) {
   throw new Error('Cannot build: index.html was not found.');
@@ -20,15 +19,30 @@ fs.cpSync(sourceImages, distImages, {
   recursive: true,
   filter: (sourcePath) => path.basename(sourcePath) !== 'README.md',
 });
+
 const sourcePublicAssets = path.join(root, 'public', 'assets');
 if (fs.existsSync(sourcePublicAssets)) {
   fs.cpSync(sourcePublicAssets, path.join(dist, 'public', 'assets'), { recursive: true });
   fs.cpSync(sourcePublicAssets, path.join(dist, 'assets'), { recursive: true });
 }
-fs.copyFileSync(path.join(root, 'firebase-applet-config.json'), path.join(dist, 'firebase-applet-config.json'));
+
+// Copy Firebase config, SEO crawler files, manifest, and favicon into dist/
+const rootStaticFiles = [
+  'firebase-applet-config.json',
+  'robots.txt',
+  'sitemap.xml',
+  'site.webmanifest',
+  'favicon.ico',
+];
+for (const filename of rootStaticFiles) {
+  const srcPath = path.join(root, filename);
+  if (fs.existsSync(srcPath)) {
+    fs.copyFileSync(srcPath, path.join(dist, filename));
+  }
+}
 
 // Keep source URLs rooted at /images locally while making them deploy-safe.
-let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
   .replace(/(["'])\/images\//g, '$1./images/');
 fs.writeFileSync(path.join(dist, 'index.html'), html);
 
