@@ -734,6 +734,145 @@ service cloud.firestore {
         && isAdmin();
     }
 
+    function isValidCricHeroesUrl(url, maxLen) {
+      return url is string
+        && url.size() <= maxLen
+        && (
+          url == ''
+          || url.matches('^https://([a-z0-9\\-]+\\.)?cricheroes\\.(in|com)/.+')
+        );
+    }
+
+    function isValidOversString(overs) {
+      return overs is string
+        && overs.size() <= 4
+        && overs.matches('^(|([0-9]|1[0-9])(\\.[0-5])?|20(\\.0)?)$');
+    }
+
+    function isValidMatchLiveScore(data, matchId) {
+      return data.keys().hasAll([
+          'matchId', 'statusMode', 'battingSide', 'innings', 'maxOvers',
+          'teamARuns', 'teamAWickets', 'teamAOvers',
+          'teamBRuns', 'teamBWickets', 'teamBOvers',
+          'target', 'winnerSide', 'resultText', 'cricheroesUrl',
+          'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'matchId', 'statusMode', 'battingSide', 'innings', 'maxOvers',
+          'teamARuns', 'teamAWickets', 'teamAOvers',
+          'teamBRuns', 'teamBWickets', 'teamBOvers',
+          'target', 'winnerSide', 'resultText', 'cricheroesUrl',
+          'updatedAt', 'updatedByUid'
+        ])
+        && data.matchId is string
+        && data.matchId == matchId
+        && isValidMatchId(data.matchId)
+        && data.statusMode is string
+        && data.statusMode.size() >= 4
+        && data.statusMode.size() <= 9
+        && data.statusMode in ['auto', 'live', 'completed']
+        && data.battingSide is string
+        && data.battingSide.size() <= 1
+        && data.battingSide in ['', 'A', 'B']
+        && data.innings is int
+        && data.innings >= 1
+        && data.innings <= 2
+        && data.maxOvers is int
+        && data.maxOvers >= 1
+        && data.maxOvers <= 20
+        && data.teamARuns is int
+        && data.teamARuns >= 0
+        && data.teamARuns <= 999
+        && data.teamAWickets is int
+        && data.teamAWickets >= 0
+        && data.teamAWickets <= 10
+        && isValidOversString(data.teamAOvers)
+        && data.teamBRuns is int
+        && data.teamBRuns >= 0
+        && data.teamBRuns <= 999
+        && data.teamBWickets is int
+        && data.teamBWickets >= 0
+        && data.teamBWickets <= 10
+        && isValidOversString(data.teamBOvers)
+        && data.target is int
+        && data.target >= 0
+        && data.target <= 1000
+        && data.winnerSide is string
+        && data.winnerSide.size() <= 3
+        && data.winnerSide in ['', 'A', 'B', 'TIE']
+        && data.resultText is string
+        && data.resultText.size() <= 80
+        && isValidCricHeroesUrl(data.cricheroesUrl, 260)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /matchLiveScores/{matchId} {
+      allow get: if isValidMatchId(matchId);
+      allow list: if true;
+      allow create, update: if isSignedIn()
+        && isValidMatchId(matchId)
+        && isValidMatchLiveScore(incoming(), matchId)
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidMatchId(matchId)
+        && isAdmin();
+    }
+
+    function isValidLiveBroadcast(data) {
+      return data.keys().hasAll([
+          'isActive', 'matchId', 'headline', 'youtubeVideoId',
+          'tickerUrl', 'cricheroesMatchUrl', 'defaultView',
+          'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'isActive', 'matchId', 'headline', 'youtubeVideoId',
+          'tickerUrl', 'cricheroesMatchUrl', 'defaultView',
+          'updatedAt', 'updatedByUid'
+        ])
+        && data.isActive is bool
+        && data.matchId is string
+        && data.matchId.size() <= 3
+        && (data.matchId == '' || isValidMatchId(data.matchId))
+        && data.headline is string
+        && data.headline.size() <= 80
+        && data.youtubeVideoId is string
+        && data.youtubeVideoId.size() <= 16
+        && (
+          data.youtubeVideoId == ''
+          || data.youtubeVideoId.matches('^[A-Za-z0-9_\\-]{11}$')
+        )
+        && isValidCricHeroesUrl(data.tickerUrl, 400)
+        && isValidCricHeroesUrl(data.cricheroesMatchUrl, 260)
+        && (!data.isActive || data.youtubeVideoId != '' || data.tickerUrl != '')
+        && data.defaultView is string
+        && data.defaultView.size() >= 6
+        && data.defaultView.size() <= 7
+        && data.defaultView in ['youtube', 'ticker']
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /liveBroadcast/{docId} {
+      allow get: if docId == 'current';
+      allow list: if false;
+      allow create, update: if isSignedIn()
+        && docId == 'current'
+        && isValidLiveBroadcast(incoming())
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && docId == 'current'
+        && isAdmin();
+    }
+
     match /cksHistory/{yearId} {
       allow get: if isValidHistoryYearId(yearId);
       allow list: if true;
