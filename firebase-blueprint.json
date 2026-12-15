@@ -494,9 +494,9 @@
       },
       "required": ["matchId", "date", "time", "note", "updatedAt", "updatedByUid"]
     },
-    "MatchLiveScore": {
-      "title": "MatchLiveScore",
-      "description": "Publicly readable, admin-editable real-time live cricket scoreboard, chase equation, winning margin, manual live/completed status override, and optional per-match CricHeroes link for matches M1 through M39.",
+    "MatchDetails": {
+      "title": "MatchDetails",
+      "description": "Publicly readable, admin-editable match details for any tournament match (M1 through M39) including team overrides, manual match status (upcoming/live/completed), toss winner, both teams' scorecards, match winner, and Player of the Match.",
       "type": "object",
       "properties": {
         "matchId": {
@@ -506,173 +506,91 @@
           "pattern": "^M([1-9]|[12][0-9]|3[0-9])$",
           "description": "Match identifier from M1 to M39 matching the document ID."
         },
-        "statusMode": {
+        "teamAOverride": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional overridden Team A name to resolve tournament conflicts, or empty string to use default draw/knockout team."
+        },
+        "teamACodeOverride": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Optional overridden Team A group slot code (e.g., A1..H3), or empty string."
+        },
+        "teamBOverride": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional overridden Team B name to resolve tournament conflicts, or empty string to use default draw/knockout team."
+        },
+        "teamBCodeOverride": {
+          "type": "string",
+          "maxLength": 8,
+          "description": "Optional overridden Team B group slot code (e.g., A1..H3), or empty string."
+        },
+        "status": {
           "type": "string",
           "minLength": 4,
           "maxLength": 9,
-          "enum": ["auto", "live", "completed"],
-          "description": "Match status override mode: auto (schedule-driven), live (force LIVE), or completed (force COMPLETED)."
+          "enum": ["upcoming", "live", "completed"],
+          "description": "Admin-selected match status overriding time-based schedule state."
         },
-        "battingSide": {
+        "tossWinner": {
           "type": "string",
           "maxLength": 1,
           "enum": ["", "A", "B"],
-          "description": "Currently batting side (A, B, or empty string when not batting)."
+          "description": "Side that won the toss when match status is live (A, B, or empty string)."
         },
-        "innings": {
-          "type": "integer",
-          "description": "Active or last completed innings number (1 or 2)."
-        },
-        "maxOvers": {
-          "type": "integer",
-          "description": "Scheduled overs per innings (1 to 20, default 10)."
-        },
-        "teamARuns": {
-          "type": "integer",
-          "description": "Team A runs scored (0 to 999)."
-        },
-        "teamAWickets": {
-          "type": "integer",
-          "description": "Team A wickets lost (0 to 10)."
-        },
-        "teamAOvers": {
+        "tossDecision": {
           "type": "string",
           "maxLength": 4,
-          "pattern": "^(|([0-9]|1[0-9])(\\.[0-5])?|20(\\.0)?)$",
-          "description": "Team A overs bowled formatted as O.B (e.g., 8.4) or empty string if yet to bat."
+          "enum": ["", "bat", "bowl"],
+          "description": "Optional toss decision (bat, bowl, or empty string)."
         },
-        "teamBRuns": {
-          "type": "integer",
-          "description": "Team B runs scored (0 to 999)."
-        },
-        "teamBWickets": {
-          "type": "integer",
-          "description": "Team B wickets lost (0 to 10)."
-        },
-        "teamBOvers": {
+        "scoreA": {
           "type": "string",
-          "maxLength": 4,
-          "pattern": "^(|([0-9]|1[0-9])(\\.[0-5])?|20(\\.0)?)$",
-          "description": "Team B overs bowled formatted as O.B (e.g., 6.2) or empty string if yet to bat."
+          "maxLength": 32,
+          "description": "Team A formatted scorecard (e.g., 112/4 (10.0)) displayed beside slot code when completed."
         },
-        "target": {
-          "type": "integer",
-          "description": "2nd innings chase target runs (0 when not set, up to 1000)."
+        "scoreB": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Team B formatted scorecard (e.g., 108/7 (10.0)) displayed beside slot code when completed."
         },
         "winnerSide": {
           "type": "string",
           "maxLength": 3,
-          "enum": ["", "A", "B", "TIE"],
-          "description": "Winning side for completed matches (A, B, TIE, or empty string)."
+          "enum": ["", "A", "B", "tie"],
+          "description": "Winning side of a completed match (A, B, tie, or empty string)."
         },
-        "resultText": {
+        "playerOfTheMatch": {
           "type": "string",
-          "maxLength": 80,
-          "description": "Winning margin or result summary text (e.g., Team A won by 18 runs)."
-        },
-        "cricheroesUrl": {
-          "type": "string",
-          "maxLength": 260,
-          "pattern": "^(|https://([a-z0-9\\-]+\\.)?cricheroes\\.(in|com)/.+)$",
-          "description": "Optional direct CricHeroes match scorecard URL on cricheroes.com or cricheroes.in (falls back to tournament live matches hub when empty)."
+          "maxLength": 60,
+          "description": "Player of the Match name displayed on completed match card footer."
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp of the latest live score save."
+          "description": "Server timestamp of the latest match details update."
         },
         "updatedByUid": {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "description": "Firebase Auth UID of the verified admin or co-admin who saved this score."
+          "description": "Firebase Auth UID of the verified admin who updated these match details."
         }
       },
       "required": [
         "matchId",
-        "statusMode",
-        "battingSide",
-        "innings",
-        "maxOvers",
-        "teamARuns",
-        "teamAWickets",
-        "teamAOvers",
-        "teamBRuns",
-        "teamBWickets",
-        "teamBOvers",
-        "target",
+        "teamAOverride",
+        "teamACodeOverride",
+        "teamBOverride",
+        "teamBCodeOverride",
+        "status",
+        "tossWinner",
+        "tossDecision",
+        "scoreA",
+        "scoreB",
         "winnerSide",
-        "resultText",
-        "cricheroesUrl",
-        "updatedAt",
-        "updatedByUid"
-      ]
-    },
-    "LiveBroadcastConfig": {
-      "title": "LiveBroadcastConfig",
-      "description": "Publicly readable singleton document (doc ID: current) storing the active YouTube Live stream and/or official CricHeroes Score Ticker Overlay URL managed exclusively by verified Super Admins and Co-Admins.",
-      "type": "object",
-      "properties": {
-        "isActive": {
-          "type": "boolean",
-          "description": "Whether the Live Broadcast & CricHeroes Ticker stage is currently visible on the tournament page."
-        },
-        "matchId": {
-          "type": "string",
-          "maxLength": 3,
-          "pattern": "^(|M([1-9]|[12][0-9]|3[0-9]))$",
-          "description": "Optional linked match ID from M1 to M39, or empty string for general tournament coverage."
-        },
-        "headline": {
-          "type": "string",
-          "maxLength": 80,
-          "description": "Optional short live broadcast title (e.g., M1 · Royal Strikers vs Coastal Kings)."
-        },
-        "youtubeVideoId": {
-          "type": "string",
-          "maxLength": 16,
-          "pattern": "^(|[A-Za-z0-9_\\-]{11})$",
-          "description": "Strict 11-character YouTube Live video ID for embedded stream, or empty string."
-        },
-        "tickerUrl": {
-          "type": "string",
-          "maxLength": 400,
-          "pattern": "^(|https://([a-z0-9\\-]+\\.)?cricheroes\\.(in|com)/.+)$",
-          "description": "Optional official CricHeroes Score Ticker Overlay URL (e.g., https://ticker.cricheroes.in/...)."
-        },
-        "cricheroesMatchUrl": {
-          "type": "string",
-          "maxLength": 260,
-          "pattern": "^(|https://([a-z0-9\\-]+\\.)?cricheroes\\.(in|com)/.+)$",
-          "description": "Optional direct CricHeroes match scorecard URL shown as the external link."
-        },
-        "defaultView": {
-          "type": "string",
-          "minLength": 6,
-          "maxLength": 7,
-          "enum": ["youtube", "ticker"],
-          "description": "Default broadcast tab shown first when both YouTube Live and CricHeroes Ticker URLs are configured."
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp of the latest broadcast update."
-        },
-        "updatedByUid": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128,
-          "description": "Firebase Auth UID of the verified admin or co-admin who updated the live broadcast."
-        }
-      },
-      "required": [
-        "isActive",
-        "matchId",
-        "headline",
-        "youtubeVideoId",
-        "tickerUrl",
-        "cricheroesMatchUrl",
-        "defaultView",
+        "playerOfTheMatch",
         "updatedAt",
         "updatedByUid"
       ]
@@ -719,13 +637,9 @@
       "schema": { "$ref": "#/entities/MatchScheduleOverride" },
       "description": "Publicly readable, admin-editable date and time overrides for scheduled matches M1 through M39 (League Matches, Pre-Quarter Finals, Quarter Finals, Semi Finals, and Grand Finale)."
     },
-    "/matchLiveScores/{matchId}": {
-      "schema": { "$ref": "#/entities/MatchLiveScore" },
-      "description": "Publicly readable, admin-editable live cricket scoreboard, chase target, winning margin, status override, and optional per-match CricHeroes URL for matches M1 through M39."
-    },
-    "/liveBroadcast/{docId}": {
-      "schema": { "$ref": "#/entities/LiveBroadcastConfig" },
-      "description": "Publicly readable singleton live broadcast config (doc ID: current) storing YouTube Live stream ID and official CricHeroes Score Ticker Overlay URL managed by verified Super Admins and Co-Admins."
+    "/matchDetails/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchDetails" },
+      "description": "Publicly readable, admin-editable match details (team overrides, status, toss winner, team scorecards, match winner, and Player of the Match) for scheduled matches M1 through M39."
     }
   }
 }
