@@ -871,6 +871,218 @@
       box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25), 0 10px 28px rgba(127, 29, 29, 0.24);
     }
 
+    /* Cricket-Symbolic Initial Loading Mask */
+    html.cks-loading,
+    html.cks-loading body {
+      overflow: hidden !important;
+    }
+    #cks-initial-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(ellipse 68% 46% at 50% 18%, rgba(245, 158, 11, 0.14), transparent 68%),
+        radial-gradient(ellipse 72% 48% at 50% 88%, rgba(16, 185, 129, 0.14), transparent 70%),
+        linear-gradient(180deg, #090f1d 0%, #070b14 55%, #050810 100%);
+      color: #f8fafc;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    #cks-initial-loader.is-leaving {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    #cks-initial-loader.is-gone {
+      display: none !important;
+    }
+    .cks-loader-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+    }
+    .cks-loader-stage {
+      width: 216px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
+    }
+    .cks-loader-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .cks-loader-title {
+      margin: 8px 0 0;
+      font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+    .cks-loader-subtitle {
+      margin: 6px 0 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+    .cks-loader-pitch-wrap {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 220px;
+    }
+    .cks-loader-crease-mark {
+      width: 2px;
+      height: 12px;
+      border-radius: 9999px;
+      background: rgba(248, 250, 252, 0.45);
+      flex-shrink: 0;
+    }
+    .cks-loader-pitch-track {
+      position: relative;
+      flex: 1;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+    .cks-loader-pitch-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 46%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #10b981 0%, #fbbf24 55%, #fef08a 100%);
+      animation: cks-loader-pitch-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      will-change: transform;
+    }
+    .cks-loader-caption {
+      margin: 10px 0 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+      opacity: 0.85;
+    }
+    @keyframes cks-loader-ring-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes cks-loader-ball-arc {
+      0% {
+        transform: translate(32px, 82px) scale(0.84);
+        opacity: 0;
+      }
+      12% {
+        transform: translate(48px, 68px) scale(0.95);
+        opacity: 1;
+      }
+      44% {
+        transform: translate(86px, 128px) scale(1.04);
+        opacity: 1;
+      }
+      50% {
+        transform: translate(94px, 134px) scale(1.06, 0.92);
+        opacity: 1;
+      }
+      76% {
+        transform: translate(148px, 76px) scale(1);
+        opacity: 1;
+      }
+      92% {
+        transform: translate(180px, 60px) scale(0.9);
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate(194px, 56px) scale(0.82);
+        opacity: 0;
+      }
+    }
+    @keyframes cks-loader-ball-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(540deg); }
+    }
+    @keyframes cks-loader-ball-shadow {
+      0%, 100% {
+        transform: translate(36px, 144px) scale(0.55);
+        opacity: 0;
+      }
+      14% {
+        transform: translate(52px, 144px) scale(0.65);
+        opacity: 0.28;
+      }
+      48% {
+        transform: translate(94px, 144px) scale(1.15);
+        opacity: 0.72;
+      }
+      78% {
+        transform: translate(148px, 144px) scale(0.62);
+        opacity: 0.25;
+      }
+      94% {
+        transform: translate(184px, 144px) scale(0.45);
+        opacity: 0;
+      }
+    }
+    @keyframes cks-loader-bail-left {
+      0%, 54%, 100% { transform: translate(0, 0) rotate(0deg); }
+      66% { transform: translate(-4px, -6px) rotate(-14deg); }
+      80% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes cks-loader-bail-right {
+      0%, 54%, 100% { transform: translate(0, 0) rotate(0deg); }
+      66% { transform: translate(4px, -6px) rotate(14deg); }
+      80% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes cks-loader-pitch-sweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(245%); }
+    }
+    .cks-loader-ring {
+      transform-box: view-box;
+      transform-origin: 110px 96px;
+      animation: cks-loader-ring-spin 18s linear infinite;
+    }
+    .cks-loader-ball-arc {
+      animation: cks-loader-ball-arc 1.55s cubic-bezier(0.28, 0.08, 0.32, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .cks-loader-ball-spin {
+      animation: cks-loader-ball-spin 1.55s linear infinite;
+      will-change: transform;
+    }
+    .cks-loader-ball-shadow {
+      animation: cks-loader-ball-shadow 1.55s cubic-bezier(0.28, 0.08, 0.32, 1) infinite;
+      will-change: transform, opacity;
+    }
+    .cks-loader-bail-left {
+      transform-box: view-box;
+      transform-origin: 99px 56px;
+      animation: cks-loader-bail-left 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .cks-loader-bail-right {
+      transform-box: view-box;
+      transform-origin: 121px 56px;
+      animation: cks-loader-bail-right 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .cks-finale-trophy,
       .cks-schedule-card,
@@ -886,13 +1098,29 @@
       .cks-live-beacon-dot,
       .cks-live-beacon-ring,
       .cks-live-text-blink,
-      .cks-schedule-card-live {
+      .cks-schedule-card-live,
+      .cks-loader-ring,
+      .cks-loader-ball-arc,
+      .cks-loader-ball-spin,
+      .cks-loader-ball-shadow,
+      .cks-loader-bail-left,
+      .cks-loader-bail-right,
+      .cks-loader-pitch-bar {
         animation: none !important;
         transition: none !important;
         transform: none !important;
       }
+      .cks-loader-ball-arc {
+        transform: translate(152px, 92px) !important;
+        opacity: 1 !important;
+      }
+      .cks-loader-pitch-bar {
+        width: 100% !important;
+      }
     }
   </style>
+  <noscript><style>#cks-initial-loader { display: none !important; }</style></noscript>
+  <script>document.documentElement.classList.add("cks-loading");</script>
 
   <!-- Smart Media Auto-Loaders + Persistent Browser Video Cache + Static Fallbacks -->
   <script>
@@ -1042,6 +1270,150 @@
   </script>
 </head>
 <body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- ==================== 1. CRICKET-SYMBOLIC INITIAL LOADING MASK ==================== -->
+  <div id="cks-initial-loader" role="status" aria-live="polite" aria-label="Loading CKS Cricket Fever 2027">
+    <div class="cks-loader-inner">
+      <div class="cks-loader-stage" aria-hidden="true">
+        <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cksLoaderTurfGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
+              <stop offset="65%" stop-color="#059669" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="cksLoaderWillowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="48%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+            <linearGradient id="cksLoaderStumpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#b45309" />
+            </linearGradient>
+            <radialGradient id="cksLoaderBallGrad" cx="34%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#fca5a5" />
+              <stop offset="32%" stop-color="#dc2626" />
+              <stop offset="82%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </radialGradient>
+          </defs>
+
+          <!-- Stadium Boundary Rope Ring -->
+          <circle cx="110" cy="96" r="76" stroke="rgba(251, 191, 36, 0.16)" stroke-width="1.2" />
+          <circle class="cks-loader-ring" cx="110" cy="96" r="70" stroke="rgba(251, 191, 36, 0.34)" stroke-width="1.6" stroke-dasharray="6 9" stroke-linecap="round" />
+
+          <!-- Pitch Turf Halo & Popping Crease -->
+          <ellipse cx="110" cy="144" rx="76" ry="15" fill="url(#cksLoaderTurfGlow)" />
+          <line x1="54" y1="142" x2="166" y2="142" stroke="rgba(248, 250, 252, 0.58)" stroke-width="2" stroke-linecap="round" />
+          <line x1="64" y1="138" x2="64" y2="147" stroke="rgba(248, 250, 252, 0.42)" stroke-width="1.6" stroke-linecap="round" />
+          <line x1="156" y1="138" x2="156" y2="147" stroke="rgba(248, 250, 252, 0.42)" stroke-width="1.6" stroke-linecap="round" />
+
+          <!-- Crossed Cricket Bats (Heritage Framing Crest) -->
+          <g opacity="0.88">
+            <!-- Left Bat -->
+            <g transform="rotate(-34 110 98)">
+              <rect x="107.2" y="28" width="5.6" height="30" rx="2.6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.1" />
+              <line x1="107.5" y1="36" x2="112.5" y2="36" stroke="#10b981" stroke-width="1.6" />
+              <line x1="107.5" y1="43" x2="112.5" y2="43" stroke="#10b981" stroke-width="1.6" />
+              <path d="M106 58 L114 58 L119.5 72 L118.5 142 C118.5 146 115 149 110 149 C105 149 101.5 146 101.5 142 L100.5 72 Z" fill="url(#cksLoaderWillowGrad)" stroke="#fef3c7" stroke-opacity="0.5" stroke-width="1" />
+              <line x1="110" y1="64" x2="110" y2="144" stroke="#78350f" stroke-opacity="0.45" stroke-width="1.2" />
+            </g>
+            <!-- Right Bat -->
+            <g transform="rotate(34 110 98)">
+              <rect x="107.2" y="28" width="5.6" height="30" rx="2.6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.1" />
+              <line x1="107.5" y1="36" x2="112.5" y2="36" stroke="#10b981" stroke-width="1.6" />
+              <line x1="107.5" y1="43" x2="112.5" y2="43" stroke="#10b981" stroke-width="1.6" />
+              <path d="M106 58 L114 58 L119.5 72 L118.5 142 C118.5 146 115 149 110 149 C105 149 101.5 146 101.5 142 L100.5 72 Z" fill="url(#cksLoaderWillowGrad)" stroke="#fef3c7" stroke-opacity="0.5" stroke-width="1" />
+              <line x1="110" y1="64" x2="110" y2="144" stroke="#78350f" stroke-opacity="0.45" stroke-width="1.2" />
+            </g>
+          </g>
+
+          <!-- Three Championship Cricket Stumps -->
+          <g>
+            <rect x="88" y="59" width="6.5" height="83" rx="3.25" fill="url(#cksLoaderStumpGrad)" stroke="#070b14" stroke-width="1" />
+            <rect x="106.75" y="59" width="6.5" height="83" rx="3.25" fill="url(#cksLoaderStumpGrad)" stroke="#070b14" stroke-width="1" />
+            <rect x="125.5" y="59" width="6.5" height="83" rx="3.25" fill="url(#cksLoaderStumpGrad)" stroke="#070b14" stroke-width="1" />
+            <!-- Specular stump highlights -->
+            <line x1="90.2" y1="63" x2="90.2" y2="138" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" />
+            <line x1="109" y1="63" x2="109" y2="138" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" />
+            <line x1="127.7" y1="63" x2="127.7" y2="138" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" />
+          </g>
+
+          <!-- Two Animated Bails -->
+          <g class="cks-loader-bail-left">
+            <rect x="89.5" y="53.5" width="19" height="4.8" rx="2.4" fill="#fde68a" stroke="#78350f" stroke-width="1" />
+          </g>
+          <g class="cks-loader-bail-right">
+            <rect x="111.5" y="53.5" width="19" height="4.8" rx="2.4" fill="#fde68a" stroke="#78350f" stroke-width="1" />
+          </g>
+
+          <!-- Pitch Delivery Shadow -->
+          <ellipse class="cks-loader-ball-shadow" cx="0" cy="0" rx="13" ry="3.6" fill="#020617" />
+
+          <!-- Spinning Crimson Leather Cricket Ball with Stitched White Seam -->
+          <g class="cks-loader-ball-arc">
+            <g class="cks-loader-ball-spin">
+              <circle cx="0" cy="0" r="13.5" fill="url(#cksLoaderBallGrad)" stroke="#fecaca" stroke-opacity="0.5" stroke-width="1" />
+              <path d="M-9.5 -9.2 C-3 -3.5 3 3.5 9.5 9.2" stroke="#fff7ed" stroke-width="1.5" stroke-dasharray="2.4 2" stroke-linecap="round" />
+              <path d="M-7.2 -11 C-0.8 -5.3 5.2 1.7 11.2 7.4" stroke="#fff7ed" stroke-opacity="0.88" stroke-width="1.1" stroke-dasharray="2.4 2" stroke-linecap="round" />
+              <ellipse cx="-4.5" cy="-5" rx="3.2" ry="1.8" transform="rotate(-35 -4.5 -5)" fill="#ffffff" fill-opacity="0.38" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="cks-loader-title">
+        CKS CRICKET FEVER <span class="gold-text">2027</span>
+      </p>
+      <p class="cks-loader-subtitle">Sri Chenna Kesava Swamy Association · 10–16 Jan 2027</p>
+
+      <div class="cks-loader-pitch-wrap" aria-hidden="true">
+        <span class="cks-loader-crease-mark"></span>
+        <div class="cks-loader-pitch-track">
+          <div class="cks-loader-pitch-bar"></div>
+        </div>
+        <span class="cks-loader-crease-mark"></span>
+      </div>
+      <p class="cks-loader-caption">Preparing Pitch &amp; Match Fixtures…</p>
+    </div>
+  </div>
+  <script>
+    (function initCksCricketLoader() {
+      const loader = document.getElementById("cks-initial-loader");
+      if (!loader) {
+        document.documentElement.classList.remove("cks-loading");
+        return;
+      }
+      const startedAt = performance.now();
+      const MIN_SHOW_MS = 700;
+      const MAX_WAIT_MS = 2400;
+      let dismissed = false;
+
+      function hideLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        const elapsed = performance.now() - startedAt;
+        const waitMs = Math.max(0, MIN_SHOW_MS - elapsed);
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("cks-loading");
+          loader.classList.add("is-leaving");
+          window.setTimeout(() => {
+            loader.classList.add("is-gone");
+            loader.setAttribute("aria-hidden", "true");
+          }, 440);
+        }, waitMs);
+      }
+
+      if (document.readyState === "complete") {
+        hideLoader();
+      } else {
+        window.addEventListener("load", hideLoader, { once: true });
+      }
+      window.setTimeout(hideLoader, MAX_WAIT_MS);
+    })();
+  </script>
 
   <!-- ==================== 2. NAVBAR ==================== -->
   <nav id="top-navbar" class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
