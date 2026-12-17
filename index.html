@@ -150,6 +150,144 @@
     })();
   </script>
 
+  <!-- Fast-Load Resource Hints (Preconnect + Firebase SDK Preload) -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js" crossorigin />
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js" crossorigin />
+
+  <!-- Early Parallel Config & Core Teams/Schedule Prefetch (Runs while HTML & Firebase SDK load) -->
+  <script>
+    (function startEarlyCksDataBootstrap() {
+      const CACHE_KEY = "cks_2027_fast_cache_v1";
+      const FRESH_CACHE_TTL_MS = 120000;
+
+      let cachedSnapshot = null;
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(CACHE_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.v === 1) {
+            cachedSnapshot = parsed;
+          }
+        }
+      } catch {
+        cachedSnapshot = null;
+      }
+      window.__cksWarmCacheSnapshot = cachedSnapshot;
+
+      const configPromise = fetch("./firebase-applet-config.json", { cache: "default" })
+        .then((res) => {
+          if (!res.ok) throw new Error("Failed to load firebase-applet-config.json");
+          return res.json();
+        });
+      window.__cksFirebaseConfigPromise = configPromise;
+
+      const isCacheFresh = Boolean(
+        cachedSnapshot &&
+        typeof cachedSnapshot.savedAt === "number" &&
+        (Date.now() - cachedSnapshot.savedAt) < FRESH_CACHE_TTL_MS &&
+        Array.isArray(cachedSnapshot.teams) &&
+        cachedSnapshot.teams.length > 0
+      );
+      if (isCacheFresh) {
+        window.__cksColdStartPrefetchPromise = Promise.resolve(null);
+        return;
+      }
+
+      function decodeRestValue(val) {
+        if (!val || typeof val !== "object") return undefined;
+        if ("stringValue" in val) return String(val.stringValue);
+        if ("integerValue" in val) return Number(val.integerValue);
+        if ("doubleValue" in val) return Number(val.doubleValue);
+        if ("booleanValue" in val) return Boolean(val.booleanValue);
+        if ("nullValue" in val) return null;
+        if ("timestampValue" in val) {
+          const ms = Date.parse(val.timestampValue);
+          return Number.isFinite(ms) ? ms : 0;
+        }
+        if ("mapValue" in val) {
+          return decodeRestFields(val.mapValue && val.mapValue.fields);
+        }
+        if ("arrayValue" in val) {
+          const list = (val.arrayValue && val.arrayValue.values) || [];
+          return list.map(decodeRestValue);
+        }
+        return undefined;
+      }
+
+      function decodeRestFields(fields) {
+        const out = {};
+        if (!fields || typeof fields !== "object") return out;
+        for (const key of Object.keys(fields)) {
+          out[key] = decodeRestValue(fields[key]);
+        }
+        return out;
+      }
+
+      function extractDocId(name) {
+        if (typeof name !== "string") return "";
+        const idx = name.lastIndexOf("/");
+        return idx >= 0 ? name.slice(idx + 1) : name;
+      }
+
+      window.__cksColdStartPrefetchPromise = configPromise
+        .then((cfg) => {
+          if (!cfg || !cfg.projectId || !cfg.apiKey) return null;
+          const dbId = cfg.firestoreDatabaseId || "(default)";
+          const base =
+            "https://firestore.googleapis.com/v1/projects/" +
+            encodeURIComponent(cfg.projectId) +
+            "/databases/" +
+            encodeURIComponent(dbId) +
+            "/documents/";
+          const qsKey = "key=" + encodeURIComponent(cfg.apiKey);
+
+          const fetchRest = (url) =>
+            fetch(url, { mode: "cors", credentials: "omit" })
+              .then((r) => {
+                if (r.status === 404) return { __notFound: true };
+                return r.ok ? r.json() : null;
+              })
+              .catch(() => null);
+
+          return Promise.all([
+            fetchRest(base + "cksTeams?pageSize=24&" + qsKey),
+            fetchRest(base + "publishedFixtures/current?" + qsKey),
+            fetchRest(base + "knockoutMatches/current?" + qsKey),
+            fetchRest(base + "matchScheduleOverrides?pageSize=40&" + qsKey),
+            fetchRest(base + "matchDetails?pageSize=40&" + qsKey)
+          ]).then(([teamsRes, pubRes, koRes, overridesRes, detailsRes]) => {
+            const teams = Array.isArray(teamsRes?.documents)
+              ? teamsRes.documents.map((d) => decodeRestFields(d.fields))
+              : null;
+            const hasPublishedFixtures = Boolean(pubRes && (pubRes.__notFound || pubRes.fields));
+            const publishedFixtures = pubRes && pubRes.fields ? decodeRestFields(pubRes.fields) : null;
+            const knockoutMatches = koRes && koRes.fields ? decodeRestFields(koRes.fields) : null;
+            const scheduleOverrides = Array.isArray(overridesRes?.documents)
+              ? overridesRes.documents.map((d) => ({ id: extractDocId(d.name), ...decodeRestFields(d.fields) }))
+              : null;
+            const matchDetails = Array.isArray(detailsRes?.documents)
+              ? detailsRes.documents.map((d) => ({ id: extractDocId(d.name), ...decodeRestFields(d.fields) }))
+              : null;
+            return {
+              hasTeams: Boolean(teamsRes && !teamsRes.__notFound),
+              hasPublishedFixtures,
+              teams,
+              publishedFixtures,
+              knockoutMatches,
+              scheduleOverrides,
+              matchDetails
+            };
+          });
+        })
+        .catch(() => null);
+    })();
+  </script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -3102,14 +3240,6 @@
            class="mb-3 h-16 w-16 rounded-full border-2 border-emerald-500 bg-white p-0.5" />
       <p class="font-display text-xl tracking-wider text-white sm:text-2xl">CKS CRICKET TOURNAMENT • SRI CHENNA KESAVA SWAMY ASSOCIATION</p>
       <p class="mt-1 text-xs italic text-emerald-400">"United we play!! United we win!!"</p>
-      <nav aria-label="Footer quick links" class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-semibold text-slate-400">
-        <a href="#dates" class="transition hover:text-amber-300">Dates</a>
-        <a href="#prizes" class="transition hover:text-amber-300">Prizes</a>
-        <a href="#teams" class="transition hover:text-amber-300">24 Teams</a>
-        <a href="#rules" class="transition hover:text-amber-300">Fixtures &amp; Rules</a>
-        <a href="#venue" class="transition hover:text-amber-300">CKS Cricket Ground</a>
-        <a href="#history" class="transition hover:text-amber-300">History</a>
-      </nav>
     </div>
   </footer>
 
@@ -5593,6 +5723,9 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
       getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       collection,
       doc,
       getDoc,
@@ -5608,13 +5741,27 @@
       limit,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import {
-      getStorage,
-      ref as storageRef,
-      uploadBytesResumable,
-      getDownloadURL,
-      deleteObject
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js";
+
+    let lazyStorageSdkPromise = null;
+    async function getLazyStorageSdk() {
+      if (!app) {
+        throw new Error("Firebase App is not initialized.");
+      }
+      if (!lazyStorageSdkPromise) {
+        lazyStorageSdkPromise = import("https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js").then((mod) => {
+          storage = mod.getStorage(app);
+          return mod;
+        });
+      }
+      return lazyStorageSdkPromise;
+    }
+
+    let hasFastTeamsData = false;
+    let hasFastPublishedFixturesData = false;
+    let hasLiveMatchOverridesSnapshot = false;
+    let hasLiveMatchDetailsSnapshot = false;
+    let publicFixturesRenderRaf = null;
+    let persistWarmCacheTimer = null;
 
     const DEFAULT_TEAMS = [
       "Chennareddy Palli-A",
@@ -6111,6 +6258,7 @@
 
     function updateCountersAndAdminSync(teams) {
       const total = teams.length;
+      const isHydrated = hasInitialTeamsSnapshot || hasFastTeamsData;
       const paidCount = teams.filter((t) => t.paymentStatus === "paid").length;
       const pendingCount = total - paidCount;
       const syncedCount = teams.filter((t) => t.inFirestore).length;
@@ -6119,8 +6267,8 @@
       const pendingEl = document.getElementById("count-pending");
       const paidEl = document.getElementById("count-paid");
       if (allEl) allEl.textContent = String(total);
-      if (pendingEl) pendingEl.textContent = String(pendingCount);
-      if (paidEl) paidEl.textContent = String(paidCount);
+      if (pendingEl) pendingEl.textContent = isHydrated ? String(pendingCount) : "…";
+      if (paidEl) paidEl.textContent = isHydrated ? String(paidCount) : "…";
 
       const seedBtn = document.getElementById("seed-teams-btn");
       if (seedBtn) {
@@ -6205,12 +6353,15 @@
       teamsGrid.innerHTML = filtered
         .map((team) => {
           const num = String(team.slot).padStart(2, "0");
+          const isTeamsHydrated = hasInitialTeamsSnapshot || hasFastTeamsData;
           const isPaid = team.paymentStatus === "paid";
           const isBusy = updatingSlots.has(team.slot);
 
-          const cardTheme = isPaid
-            ? "border-2 border-emerald-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-emerald-500/10"
-            : "border-2 border-red-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-red-500/10";
+          const cardTheme = !isTeamsHydrated
+            ? "border-2 border-slate-700/90 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-slate-950/30"
+            : isPaid
+              ? "border-2 border-emerald-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-emerald-500/10"
+              : "border-2 border-red-500 bg-gradient-to-br from-[#0f172a] via-[#121e36] to-[#090f1d] shadow-md shadow-red-500/10";
 
           const hasCaptainPhone = Boolean(team.captainMobile && team.captainMobile !== "N/A");
           const isCardLocked = TEAM_CARDS_LOCKED;
@@ -6244,7 +6395,17 @@
                  </button>`
               : "";
 
-          const paymentStatusRowHtml = `
+          const paymentStatusRowHtml = !isTeamsHydrated
+            ? `
+            <div class="mt-1.5 flex items-center justify-between gap-1">
+              <span class="inline-flex items-center gap-1 rounded-md border border-slate-700/80 bg-slate-800/70 px-1.5 py-0.5 text-[8px] font-bold text-slate-300 sm:text-[9px]">
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
+                <span>Loading status…</span>
+              </span>
+              ${paymentAdminControlsHtml}
+            </div>
+          `
+            : `
             <div class="mt-1.5 flex items-center justify-between gap-1">
               <span class="inline-flex items-center gap-1 rounded-md border ${
                 isPaid
@@ -6258,31 +6419,35 @@
             </div>
           `;
 
-          const cardBottomHtml = isPaid
-            ? `<div class="mt-2 border-t border-emerald-500/25 pt-2">
-                 <div class="paid-ready-banner relative flex w-full items-center justify-center gap-1 overflow-hidden rounded-lg border border-emerald-400/70 px-1.5 py-1.5 text-center sm:gap-1.5 sm:px-2">
-                   <span class="paid-ready-ball relative z-10 inline-flex shrink-0 items-center justify-center text-[10px] sm:text-xs" aria-hidden="true">🏏</span>
-                   <span class="paid-ready-text relative z-10 truncate text-[8.5px] font-black text-emerald-100 sm:text-[10.5px]">Get Ready to Play</span>
-                   <span class="paid-ready-spark relative z-10 inline-flex shrink-0 text-[9px] sm:text-[11px]" aria-hidden="true">⚡</span>
-                 </div>
+          const cardBottomHtml = !isTeamsHydrated
+            ? `<div class="mt-2 border-t border-slate-800/80 pt-2">
+                 <div class="h-6 w-full animate-pulse rounded-lg bg-slate-800/70"></div>
                </div>`
-            : `<div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
-                 <button type="button"
-                         onclick="openUpiModal(${team.slot})"
-                         title="Open PhonePe / UPI QR Scanner"
-                         class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
-                   ${getPhonePeSvgIcon()}
-                   <span>UPI</span>
-                 </button>
+            : isPaid
+              ? `<div class="mt-2 border-t border-emerald-500/25 pt-2">
+                   <div class="paid-ready-banner relative flex w-full items-center justify-center gap-1 overflow-hidden rounded-lg border border-emerald-400/70 px-1.5 py-1.5 text-center sm:gap-1.5 sm:px-2">
+                     <span class="paid-ready-ball relative z-10 inline-flex shrink-0 items-center justify-center text-[10px] sm:text-xs" aria-hidden="true">🏏</span>
+                     <span class="paid-ready-text relative z-10 truncate text-[8.5px] font-black text-emerald-100 sm:text-[10.5px]">Get Ready to Play</span>
+                     <span class="paid-ready-spark relative z-10 inline-flex shrink-0 text-[9px] sm:text-[11px]" aria-hidden="true">⚡</span>
+                   </div>
+                 </div>`
+              : `<div class="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
+                   <button type="button"
+                           onclick="openUpiModal(${team.slot})"
+                           title="Open PhonePe / UPI QR Scanner"
+                           class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg border border-purple-400/60 bg-[#5f259f] px-2 py-1 text-[9px] font-extrabold text-white shadow-sm transition hover:bg-[#712eb9] sm:px-2.5 sm:py-1.5 sm:text-[10px]">
+                     ${getPhonePeSvgIcon()}
+                     <span>UPI</span>
+                   </button>
 
-                 <button type="button"
-                         onclick="openWhatsAppNotifyModal(${team.slot})"
-                         title="Notify Organisers on WhatsApp with Screenshot"
-                         class="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-[#25D366] px-1.5 py-1 text-[8.5px] font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:px-2 sm:py-1.5 sm:text-[10px]">
-                   ${getWhatsAppSvgIcon("h-3.5 w-3.5")}
-                   <span class="truncate">Notify Organisers</span>
-                 </button>
-               </div>`;
+                   <button type="button"
+                           onclick="openWhatsAppNotifyModal(${team.slot})"
+                           title="Notify Organisers on WhatsApp with Screenshot"
+                           class="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg bg-[#25D366] px-1.5 py-1 text-[8.5px] font-extrabold text-slate-950 shadow-sm transition hover:brightness-110 sm:px-2 sm:py-1.5 sm:text-[10px]">
+                     ${getWhatsAppSvgIcon("h-3.5 w-3.5")}
+                     <span class="truncate">Notify Organisers</span>
+                   </button>
+                 </div>`;
 
           return `
             <div class="flex flex-col justify-between rounded-xl ${cardTheme} p-2.5 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 sm:p-3">
@@ -12062,6 +12227,17 @@
       }
     }
 
+    function schedulePublicFixturesRender() {
+      if (publicFixturesRenderRaf !== null) return;
+      publicFixturesRenderRaf = window.requestAnimationFrame(() => {
+        publicFixturesRenderRaf = null;
+        renderPublicPublishedFixtures();
+        if (isAdminUser) {
+          renderCaptainsDrawStudio();
+        }
+      });
+    }
+
     function renderPublicPublishedFixtures() {
       const liveSnap = refreshLiveMatchStatesSnapshot();
       lastRenderedLiveSignature = liveSnap.signature;
@@ -12074,6 +12250,24 @@
       if (!wrapper || !content) return;
 
       if (!publishedFixturesData || !publishedFixturesData.isPublished) {
+        if (!hasInitialPublishedFixturesSnapshot && !hasFastPublishedFixturesData) {
+          content.innerHTML = `
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6">
+              <div class="flex items-center gap-3">
+                <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-400"></span>
+                <p class="text-xs font-bold tracking-wide text-slate-300 sm:text-sm">Loading official Groups &amp; Match Schedule…</p>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="h-20 animate-pulse rounded-xl bg-slate-800/70"></div>
+                <div class="h-20 animate-pulse rounded-xl bg-slate-800/70"></div>
+                <div class="h-20 animate-pulse rounded-xl bg-slate-800/70"></div>
+                <div class="h-20 animate-pulse rounded-xl bg-slate-800/70"></div>
+              </div>
+            </div>
+          `;
+          wrapper.classList.remove("hidden");
+          return;
+        }
         wrapper.classList.add("hidden");
         content.innerHTML = "";
         return;
@@ -16109,7 +16303,11 @@
       throw new Error("Could not compress photo small enough for fallback storage.");
     }
 
-    function uploadBlobToFirebaseStorage(blobOrFile, storagePath, contentType, label) {
+    async function uploadBlobToFirebaseStorage(blobOrFile, storagePath, contentType, label) {
+      if (!currentUser) {
+        throw new Error("Please sign in first to upload media.");
+      }
+      const { ref: storageRef, uploadBytesResumable, getDownloadURL } = await getLazyStorageSdk();
       return new Promise((resolve, reject) => {
         if (!storage || !currentUser) {
           reject(new Error("Firebase Storage is not initialized."));
@@ -16391,8 +16589,9 @@
           handleFirestoreError(error, OperationType.DELETE, docPath);
         }
 
-        if (item?.storagePath && storage) {
+        if (item?.storagePath) {
           try {
+            const { ref: storageRef, deleteObject } = await getLazyStorageSdk();
             await deleteObject(storageRef(storage, item.storagePath));
           } catch (storageErr) {
             if (storageErr?.code !== "storage/object-not-found") {
@@ -16551,7 +16750,11 @@
         return null;
       }
     }
-    preloadCksOgLogoFile();
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(() => preloadCksOgLogoFile(), { timeout: 4000 });
+    } else {
+      window.setTimeout(() => preloadCksOgLogoFile(), 2500);
+    }
 
     function getWebsiteSharePayload() {
       const shareTitle = "🏏 CKS Cricket Fever 2027 | Sri Chenna Kesava Swamy Association";
@@ -16682,10 +16885,246 @@
     window.openAdminPrompt = openAdminPrompt;
     window.closeAdminPrompt = closeAdminPrompt;
 
-    // Initial instant render before Firebase completes handshake
+    // ==================== FAST WARM CACHE & COLD-START HYDRATION ====================
+    const CKS_FAST_CACHE_KEY = "cks_2027_fast_cache_v1";
+
+    function sanitizeKnockoutSlotsObj(rawSlots) {
+      const sanitized = {};
+      if (!rawSlots || typeof rawSlots !== "object") return sanitized;
+      KNOCKOUT_VALID_SLOT_KEYS.forEach((k) => {
+        if (typeof rawSlots[k] === "string" && rawSlots[k].trim()) {
+          sanitized[k] = rawSlots[k].trim().slice(0, 60);
+        }
+      });
+      return sanitized;
+    }
+
+    function sanitizeScheduleOverrideEntry(id, data) {
+      const matchId = String(id || data?.matchId || "").trim().toUpperCase();
+      if (
+        MATCH_ID_REGEX.test(matchId) &&
+        MATCH_DATE_DMY_REGEX.test(String(data?.date || "")) &&
+        MATCH_TIME_12H_REGEX.test(String(data?.time || ""))
+      ) {
+        return {
+          matchId,
+          date: String(data.date),
+          time: String(data.time),
+          note: typeof data.note === "string" ? data.note.trim().slice(0, 80) : ""
+        };
+      }
+      return null;
+    }
+
+    function sanitizeMatchDetailsEntry(id, data) {
+      const matchId = String(id || data?.matchId || "").trim().toUpperCase();
+      if (
+        MATCH_ID_REGEX.test(matchId) &&
+        ["upcoming", "live", "completed"].includes(String(data?.status || ""))
+      ) {
+        return {
+          matchId,
+          teamAOverride: typeof data.teamAOverride === "string" ? data.teamAOverride.trim().slice(0, 60) : "",
+          teamACodeOverride: typeof data.teamACodeOverride === "string" ? data.teamACodeOverride.trim().slice(0, 8) : "",
+          teamBOverride: typeof data.teamBOverride === "string" ? data.teamBOverride.trim().slice(0, 60) : "",
+          teamBCodeOverride: typeof data.teamBCodeOverride === "string" ? data.teamBCodeOverride.trim().slice(0, 8) : "",
+          status: String(data.status),
+          tossWinner: ["", "A", "B"].includes(String(data.tossWinner || "")) ? String(data.tossWinner || "") : "",
+          tossDecision: ["", "bat", "bowl"].includes(String(data.tossDecision || "")) ? String(data.tossDecision || "") : "",
+          scoreA: typeof data.scoreA === "string" ? data.scoreA.trim().slice(0, 32) : "",
+          scoreB: typeof data.scoreB === "string" ? data.scoreB.trim().slice(0, 32) : "",
+          winnerSide: ["", "A", "B", "tie"].includes(String(data.winnerSide || "")) ? String(data.winnerSide || "") : "",
+          playerOfTheMatch: typeof data.playerOfTheMatch === "string" ? data.playerOfTheMatch.trim().slice(0, 60) : ""
+        };
+      }
+      return null;
+    }
+
+    function schedulePersistWarmCache() {
+      if (persistWarmCacheTimer) return;
+      persistWarmCacheTimer = window.setTimeout(() => {
+        persistWarmCacheTimer = null;
+        try {
+          if (!window.localStorage) return;
+          const teamsArr = [];
+          firestoreDocsBySlot.forEach((data, slot) => {
+            teamsArr.push({
+              slot,
+              teamName: data.teamName || "",
+              registrationStatus: data.registrationStatus || "registered",
+              paymentStatus: data.paymentStatus === "paid" ? "paid" : "pending",
+              upiMethod: data.upiMethod || ""
+            });
+          });
+          const publishedCompact = publishedFixturesData
+            ? {
+                isPublished: Boolean(publishedFixturesData.isPublished),
+                drawnCount: typeof publishedFixturesData.drawnCount === "number"
+                  ? publishedFixturesData.drawnCount
+                  : Object.keys(publishedFixturesData.slots || {}).length,
+                slots: publishedFixturesData.slots || {},
+                captains: publishedFixturesData.captains || {},
+                publishedAt: getPublishedAtMs(publishedFixturesData) || 0
+              }
+            : null;
+          const historyArr = [];
+          firestoreHistoryByYear.forEach((data, year) => {
+            historyArr.push({
+              year,
+              winners: data.winners || "",
+              runners: data.runners || "",
+              badgeLabel: data.badgeLabel || ""
+            });
+          });
+          const payload = {
+            v: 1,
+            savedAt: Date.now(),
+            teams: teamsArr,
+            publishedFixtures: publishedCompact,
+            hasPublishedRecord: hasInitialPublishedFixturesSnapshot || hasFastPublishedFixturesData,
+            knockoutSlots: knockoutMatchSlots || {},
+            scheduleOverrides: Array.from(matchScheduleOverridesById.values()),
+            matchDetails: Array.from(matchDetailsById.values()),
+            history: historyArr
+          };
+          window.localStorage.setItem(CKS_FAST_CACHE_KEY, JSON.stringify(payload));
+        } catch {
+          // Ignore storage quota or private browsing errors
+        }
+      }, 250);
+    }
+
+    function hydrateFromWarmCache() {
+      const cached = window.__cksWarmCacheSnapshot;
+      if (!cached || typeof cached !== "object") return;
+
+      if (Array.isArray(cached.teams) && cached.teams.length > 0 && !hasInitialTeamsSnapshot) {
+        const nextMap = new Map();
+        cached.teams.forEach((item) => {
+          if (item && typeof item.slot === "number") {
+            nextMap.set(item.slot, item);
+          }
+        });
+        if (nextMap.size > 0) {
+          firestoreDocsBySlot = nextMap;
+          hasFastTeamsData = true;
+        }
+      }
+
+      if (cached.hasPublishedRecord && !hasInitialPublishedFixturesSnapshot) {
+        publishedFixturesData = cached.publishedFixtures || null;
+        hasFastPublishedFixturesData = true;
+      }
+
+      if (cached.knockoutSlots && typeof cached.knockoutSlots === "object" && !hasInitialKnockoutMatchesSnapshot) {
+        knockoutMatchSlots = sanitizeKnockoutSlotsObj(cached.knockoutSlots);
+      }
+
+      if (Array.isArray(cached.scheduleOverrides) && !hasLiveMatchOverridesSnapshot) {
+        const nextOverrides = new Map();
+        cached.scheduleOverrides.forEach((item) => {
+          const entry = sanitizeScheduleOverrideEntry(item?.matchId, item);
+          if (entry) nextOverrides.set(entry.matchId, entry);
+        });
+        matchScheduleOverridesById = nextOverrides;
+      }
+
+      if (Array.isArray(cached.matchDetails) && !hasLiveMatchDetailsSnapshot) {
+        const nextDetails = new Map();
+        cached.matchDetails.forEach((item) => {
+          const entry = sanitizeMatchDetailsEntry(item?.matchId, item);
+          if (entry) nextDetails.set(entry.matchId, entry);
+        });
+        matchDetailsById = nextDetails;
+      }
+
+      if (Array.isArray(cached.history) && cached.history.length > 0 && !hasInitialHistorySnapshot) {
+        const nextHistory = new Map();
+        cached.history.forEach((item) => {
+          const yearNum = Number(item?.year);
+          if (Number.isInteger(yearNum) && yearNum >= 2020 && yearNum <= 2099) {
+            nextHistory.set(yearNum, item);
+          }
+        });
+        if (nextHistory.size > 0) {
+          firestoreHistoryByYear = nextHistory;
+        }
+      }
+    }
+
+    function applyColdStartPrefetch(prefetched) {
+      if (!prefetched || typeof prefetched !== "object") return;
+      let shouldRenderTeams = false;
+      let shouldRenderFixtures = false;
+
+      if (Array.isArray(prefetched.teams) && !hasInitialTeamsSnapshot) {
+        const nextMap = new Map();
+        prefetched.teams.forEach((data) => {
+          if (data && typeof data.slot === "number") {
+            nextMap.set(data.slot, data);
+          }
+        });
+        if (nextMap.size > 0 || prefetched.hasTeams) {
+          firestoreDocsBySlot = nextMap;
+          hasFastTeamsData = true;
+          shouldRenderTeams = true;
+        }
+      }
+
+      if (prefetched.hasPublishedFixtures && !hasInitialPublishedFixturesSnapshot) {
+        publishedFixturesData = prefetched.publishedFixtures || null;
+        hasFastPublishedFixturesData = true;
+        shouldRenderFixtures = true;
+      }
+
+      if (prefetched.knockoutMatches && !hasInitialKnockoutMatchesSnapshot) {
+        knockoutMatchSlots = sanitizeKnockoutSlotsObj(prefetched.knockoutMatches.slots);
+        shouldRenderFixtures = true;
+      }
+
+      if (Array.isArray(prefetched.scheduleOverrides) && !hasLiveMatchOverridesSnapshot) {
+        const nextOverrides = new Map();
+        prefetched.scheduleOverrides.forEach((item) => {
+          const entry = sanitizeScheduleOverrideEntry(item?.id || item?.matchId, item);
+          if (entry) nextOverrides.set(entry.matchId, entry);
+        });
+        matchScheduleOverridesById = nextOverrides;
+        shouldRenderFixtures = true;
+      }
+
+      if (Array.isArray(prefetched.matchDetails) && !hasLiveMatchDetailsSnapshot) {
+        const nextDetails = new Map();
+        prefetched.matchDetails.forEach((item) => {
+          const entry = sanitizeMatchDetailsEntry(item?.id || item?.matchId, item);
+          if (entry) nextDetails.set(entry.matchId, entry);
+        });
+        matchDetailsById = nextDetails;
+        shouldRenderFixtures = true;
+      }
+
+      if (shouldRenderTeams) {
+        renderTeams();
+      }
+      if (shouldRenderFixtures) {
+        schedulePublishedResetExpiryCheck();
+        schedulePublicFixturesRender();
+      }
+      if (shouldRenderTeams || shouldRenderFixtures) {
+        schedulePersistWarmCache();
+      }
+    }
+
+    // Hydrate synchronously from warm local cache for 0ms instant Teams & Schedule render
+    hydrateFromWarmCache();
     renderTeams();
+    renderPublicPublishedFixtures();
     renderOrganisers();
     renderTournamentHistory();
+
+    // Apply parallel head REST prefetch as soon as it resolves (speeds up brand-new cold visits)
+    if (window.__cksColdStartPrefetchPromise) {
+      window.__cksColdStartPrefetchPromise.then(applyColdStartPrefetch).catch(() => {});
+    }
 
     async function testConnection() {
       try {
@@ -16699,91 +17138,31 @@
 
     async function initFirebase() {
       try {
-        const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("Failed to load firebase-applet-config.json");
-        const firebaseConfig = await res.json();
-
-        app = initializeApp(firebaseConfig);
-        db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-        auth = getAuth(app);
-        storage = getStorage(app);
-
-        testConnection();
-
-        getRedirectResult(auth)
-          .then(async (result) => {
-            if (result?.user) {
-              const adminOk = await checkAdminStatus(result.user);
-              currentUser = result.user;
-              isAdminUser = adminOk;
-              updateAdminAuthUI();
-              renderTeams();
-              renderOrganisers();
-              renderTournamentHistory();
-              renderGalleryMedia();
-              syncCoAdminLiveListener(result.user);
-              syncCaptainsDrawListeners(result.user);
-              showToast(
-                adminOk
-                  ? isPrimaryAdminUser
-                    ? "Signed in as Super Admin."
-                    : "Signed in as Co-Admin."
-                  : `Signed in as ${result.user.email} (View-only).`,
-                adminOk ? "success" : "info"
-              );
-            }
+        const firebaseConfig = await (
+          window.__cksFirebaseConfigPromise ||
+          fetch("./firebase-applet-config.json", { cache: "default" }).then((res) => {
+            if (!res.ok) throw new Error("Failed to load firebase-applet-config.json");
+            return res.json();
           })
-          .catch((error) => {
-            console.error("Redirect sign-in error:", error);
-          });
-
-        onAuthStateChanged(auth, async (user) => {
-          currentUser = user;
-          isAdminUser = await checkAdminStatus(user);
-          updateAdminAuthUI();
-          renderTeams();
-          renderOrganisers();
-          renderTournamentHistory();
-          renderGalleryMedia();
-          syncCoAdminLiveListener(user);
-          syncCaptainsDrawListeners(user);
-          if (isPrimaryAdminUser) {
-            loadCoAdminEmails(true).catch(() => {});
-          } else {
-            coAdminEmails = [];
-            firestoreAdminEmailDocs = new Map();
-            hasLoadedAdminEmailDocs = false;
-            hasAutoSyncedAdminRoles = false;
-          }
-          if (isAdminUser && user) {
-            syncRenamedTeamSlotToFirestore(user);
-          }
-        });
-
-        const teamsQuery = query(collection(db, "cksTeams"), orderBy("slot", "asc"), limit(24));
-        onSnapshot(
-          teamsQuery,
-          (snapshot) => {
-            const nextMap = new Map();
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data();
-              if (typeof data.slot === "number") {
-                nextMap.set(data.slot, data);
-              }
-            });
-            firestoreDocsBySlot = nextMap;
-            hasInitialTeamsSnapshot = true;
-            renderTeams();
-            updateAdminAuthUI();
-            if (isAdminUser) {
-              renderCaptainsDrawStudio();
-            }
-          },
-          (error) => {
-            handleFirestoreError(error, OperationType.LIST, "cksTeams");
-          }
         );
 
+        app = initializeApp(firebaseConfig);
+        try {
+          db = initializeFirestore(
+            app,
+            {
+              localCache: persistentLocalCache({
+                tabManager: persistentMultipleTabManager()
+              })
+            },
+            firebaseConfig.firestoreDatabaseId
+          );
+        } catch {
+          db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+        }
+        auth = getAuth(app);
+
+        // ==================== PRIORITY 2 & 3 DEFINITIONS (STARTED AFTER PRIORITY 1) ====================
         const organisersQuery = query(collection(db, "organisers"), orderBy("displayOrder", "asc"), limit(50));
         let organisersRetryCount = 0;
         const subscribeOrganisers = () => {
@@ -16818,7 +17197,6 @@
             }
           );
         };
-        subscribeOrganisers();
 
         const historyQuery = query(collection(db, "cksHistory"), orderBy("year", "desc"), limit(30));
         let historyRetryCount = 0;
@@ -16839,6 +17217,7 @@
               hasInitialHistorySnapshot = true;
               renderTournamentHistory();
               updateAdminAuthUI();
+              schedulePersistWarmCache();
             },
             (error) => {
               if (error?.code === "permission-denied" && historyRetryCount < 2) {
@@ -16850,162 +17229,6 @@
             }
           );
         };
-        subscribeCksHistory();
-
-        let publishedRetryCount = 0;
-        const subscribePublishedFixtures = () => {
-          onSnapshot(
-            doc(db, "publishedFixtures", "current"),
-            (docSnap) => {
-              publishedRetryCount = 0;
-              hasInitialPublishedFixturesSnapshot = true;
-              publishedFixturesData = docSnap.exists() ? docSnap.data() : null;
-              schedulePublishedResetExpiryCheck();
-              renderPublicPublishedFixtures();
-              renderCaptainsDrawStudio();
-              updateAdminAuthUI();
-              maybeSyncDeletedDrawDeckCleanup();
-            },
-            (error) => {
-              if (error?.code === "permission-denied" && publishedRetryCount < 2) {
-                publishedRetryCount += 1;
-                setTimeout(subscribePublishedFixtures, 2500);
-                return;
-              }
-              hasInitialPublishedFixturesSnapshot = true;
-              syncCaptainsDrawStudioVisibility();
-              handleFirestoreError(error, OperationType.GET, "publishedFixtures/current");
-            }
-          );
-        };
-        subscribePublishedFixtures();
-
-        let knockoutRetryCount = 0;
-        const subscribeKnockoutMatches = () => {
-          onSnapshot(
-            doc(db, "knockoutMatches", "current"),
-            (docSnap) => {
-              knockoutRetryCount = 0;
-              hasInitialKnockoutMatchesSnapshot = true;
-              const rawSlots = docSnap.exists() && docSnap.data()?.slots && typeof docSnap.data().slots === "object"
-                ? docSnap.data().slots
-                : {};
-              const sanitized = {};
-              KNOCKOUT_VALID_SLOT_KEYS.forEach((k) => {
-                if (typeof rawSlots[k] === "string" && rawSlots[k].trim()) {
-                  sanitized[k] = rawSlots[k].trim().slice(0, 60);
-                }
-              });
-              knockoutMatchSlots = sanitized;
-              renderPublicPublishedFixtures();
-              renderCaptainsDrawStudio();
-            },
-            (error) => {
-              if (error?.code === "permission-denied" && knockoutRetryCount < 2) {
-                knockoutRetryCount += 1;
-                setTimeout(subscribeKnockoutMatches, 2500);
-                return;
-              }
-              hasInitialKnockoutMatchesSnapshot = true;
-              handleFirestoreError(error, OperationType.GET, "knockoutMatches/current");
-            }
-          );
-        };
-        subscribeKnockoutMatches();
-
-        const scheduleOverridesQuery = query(collection(db, "matchScheduleOverrides"), limit(40));
-        let scheduleOverrideRetryCount = 0;
-        const subscribeMatchScheduleOverrides = () => {
-          onSnapshot(
-            scheduleOverridesQuery,
-            (snapshot) => {
-              scheduleOverrideRetryCount = 0;
-              const nextMap = new Map();
-              snapshot.forEach((docSnap) => {
-                const data = docSnap.data() || {};
-                const matchId = String(docSnap.id || "").trim().toUpperCase();
-                if (
-                  MATCH_ID_REGEX.test(matchId) &&
-                  MATCH_DATE_DMY_REGEX.test(String(data.date || "")) &&
-                  MATCH_TIME_12H_REGEX.test(String(data.time || ""))
-                ) {
-                  nextMap.set(matchId, {
-                    matchId,
-                    date: String(data.date),
-                    time: String(data.time),
-                    note: typeof data.note === "string" ? data.note.trim().slice(0, 80) : ""
-                  });
-                }
-              });
-              matchScheduleOverridesById = nextMap;
-              tickRealTimeMatchStatus(true);
-            },
-            (error) => {
-              if (error?.code === "permission-denied" && scheduleOverrideRetryCount < 2) {
-                scheduleOverrideRetryCount += 1;
-                setTimeout(subscribeMatchScheduleOverrides, 2500);
-                return;
-              }
-              handleFirestoreError(error, OperationType.LIST, "matchScheduleOverrides");
-            }
-          );
-        };
-        subscribeMatchScheduleOverrides();
-
-        const matchDetailsQuery = query(collection(db, "matchDetails"), limit(40));
-        let matchDetailsRetryCount = 0;
-        const subscribeMatchDetails = () => {
-          onSnapshot(
-            matchDetailsQuery,
-            (snapshot) => {
-              matchDetailsRetryCount = 0;
-              const nextMap = new Map();
-              snapshot.forEach((docSnap) => {
-                const data = docSnap.data() || {};
-                const matchId = String(docSnap.id || "").trim().toUpperCase();
-                if (
-                  MATCH_ID_REGEX.test(matchId) &&
-                  ["upcoming", "live", "completed"].includes(String(data.status || ""))
-                ) {
-                  nextMap.set(matchId, {
-                    matchId,
-                    teamAOverride: typeof data.teamAOverride === "string" ? data.teamAOverride.trim().slice(0, 60) : "",
-                    teamACodeOverride: typeof data.teamACodeOverride === "string" ? data.teamACodeOverride.trim().slice(0, 8) : "",
-                    teamBOverride: typeof data.teamBOverride === "string" ? data.teamBOverride.trim().slice(0, 60) : "",
-                    teamBCodeOverride: typeof data.teamBCodeOverride === "string" ? data.teamBCodeOverride.trim().slice(0, 8) : "",
-                    status: String(data.status),
-                    tossWinner: ["", "A", "B"].includes(String(data.tossWinner || "")) ? String(data.tossWinner || "") : "",
-                    tossDecision: ["", "bat", "bowl"].includes(String(data.tossDecision || "")) ? String(data.tossDecision || "") : "",
-                    scoreA: typeof data.scoreA === "string" ? data.scoreA.trim().slice(0, 32) : "",
-                    scoreB: typeof data.scoreB === "string" ? data.scoreB.trim().slice(0, 32) : "",
-                    winnerSide: ["", "A", "B", "tie"].includes(String(data.winnerSide || "")) ? String(data.winnerSide || "") : "",
-                    playerOfTheMatch: typeof data.playerOfTheMatch === "string" ? data.playerOfTheMatch.trim().slice(0, 60) : ""
-                  });
-                }
-              });
-              matchDetailsById = nextMap;
-              tickRealTimeMatchStatus(true);
-            },
-            (error) => {
-              if (error?.code === "permission-denied" && matchDetailsRetryCount < 2) {
-                matchDetailsRetryCount += 1;
-                setTimeout(subscribeMatchDetails, 2500);
-                return;
-              }
-              handleFirestoreError(error, OperationType.LIST, "matchDetails");
-            }
-          );
-        };
-        subscribeMatchDetails();
-
-        tickRealTimeMatchStatus(false);
-        if (!window.__cksLiveStatusTickerStarted) {
-          window.__cksLiveStatusTickerStarted = true;
-          setInterval(() => tickRealTimeMatchStatus(false), 15000);
-          document.addEventListener("visibilitychange", () => {
-            if (!document.hidden) tickRealTimeMatchStatus(false);
-          });
-        }
 
         const galleryQuery = query(collection(db, "galleryMedia"), orderBy("createdAt", "desc"), limit(60));
         let galleryRetryCount = 0;
@@ -17046,7 +17269,264 @@
             }
           );
         };
-        subscribeGalleryMedia();
+
+        // Track Priority 1 (Teams + Schedule) readiness so heavy base64 collections
+        // (organisers & galleryMedia) never clog the single Firestore stream at startup
+        let secondarySubscriptionsStarted = false;
+        let gallerySubscriptionStarted = false;
+        let coreTeamsReady = false;
+        let coreFixturesReady = false;
+        let secondaryFallbackTimer = null;
+
+        const startGallerySubscription = () => {
+          if (gallerySubscriptionStarted) return;
+          gallerySubscriptionStarted = true;
+          subscribeGalleryMedia();
+        };
+
+        const startSecondarySubscriptions = () => {
+          if (secondarySubscriptionsStarted) return;
+          secondarySubscriptionsStarted = true;
+          if (secondaryFallbackTimer) {
+            clearTimeout(secondaryFallbackTimer);
+            secondaryFallbackTimer = null;
+          }
+          subscribeCksHistory();
+          subscribeOrganisers();
+          window.setTimeout(startGallerySubscription, 180);
+        };
+
+        const maybeStartSecondarySubscriptions = () => {
+          if (coreTeamsReady && coreFixturesReady) {
+            startSecondarySubscriptions();
+          }
+        };
+
+        // ==================== PRIORITY 1: TEAMS & MATCH SCHEDULE (IMMEDIATE) ====================
+        const teamsQuery = query(collection(db, "cksTeams"), orderBy("slot", "asc"), limit(24));
+        onSnapshot(
+          teamsQuery,
+          (snapshot) => {
+            const nextMap = new Map();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (typeof data.slot === "number") {
+                nextMap.set(data.slot, data);
+              }
+            });
+            firestoreDocsBySlot = nextMap;
+            hasInitialTeamsSnapshot = true;
+            hasFastTeamsData = true;
+            coreTeamsReady = true;
+            renderTeams();
+            updateAdminAuthUI();
+            if (isAdminUser) {
+              renderCaptainsDrawStudio();
+            }
+            schedulePersistWarmCache();
+            maybeStartSecondarySubscriptions();
+          },
+          (error) => {
+            coreTeamsReady = true;
+            maybeStartSecondarySubscriptions();
+            handleFirestoreError(error, OperationType.LIST, "cksTeams");
+          }
+        );
+
+        let publishedRetryCount = 0;
+        const subscribePublishedFixtures = () => {
+          onSnapshot(
+            doc(db, "publishedFixtures", "current"),
+            (docSnap) => {
+              publishedRetryCount = 0;
+              hasInitialPublishedFixturesSnapshot = true;
+              hasFastPublishedFixturesData = true;
+              coreFixturesReady = true;
+              publishedFixturesData = docSnap.exists() ? docSnap.data() : null;
+              schedulePublishedResetExpiryCheck();
+              schedulePublicFixturesRender();
+              updateAdminAuthUI();
+              maybeSyncDeletedDrawDeckCleanup();
+              schedulePersistWarmCache();
+              maybeStartSecondarySubscriptions();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && publishedRetryCount < 2) {
+                publishedRetryCount += 1;
+                setTimeout(subscribePublishedFixtures, 2500);
+                return;
+              }
+              hasInitialPublishedFixturesSnapshot = true;
+              coreFixturesReady = true;
+              syncCaptainsDrawStudioVisibility();
+              schedulePublicFixturesRender();
+              maybeStartSecondarySubscriptions();
+              handleFirestoreError(error, OperationType.GET, "publishedFixtures/current");
+            }
+          );
+        };
+        subscribePublishedFixtures();
+
+        let knockoutRetryCount = 0;
+        const subscribeKnockoutMatches = () => {
+          onSnapshot(
+            doc(db, "knockoutMatches", "current"),
+            (docSnap) => {
+              knockoutRetryCount = 0;
+              hasInitialKnockoutMatchesSnapshot = true;
+              const rawSlots = docSnap.exists() && docSnap.data()?.slots && typeof docSnap.data().slots === "object"
+                ? docSnap.data().slots
+                : {};
+              knockoutMatchSlots = sanitizeKnockoutSlotsObj(rawSlots);
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && knockoutRetryCount < 2) {
+                knockoutRetryCount += 1;
+                setTimeout(subscribeKnockoutMatches, 2500);
+                return;
+              }
+              hasInitialKnockoutMatchesSnapshot = true;
+              handleFirestoreError(error, OperationType.GET, "knockoutMatches/current");
+            }
+          );
+        };
+        subscribeKnockoutMatches();
+
+        const scheduleOverridesQuery = query(collection(db, "matchScheduleOverrides"), limit(40));
+        let scheduleOverrideRetryCount = 0;
+        const subscribeMatchScheduleOverrides = () => {
+          onSnapshot(
+            scheduleOverridesQuery,
+            (snapshot) => {
+              scheduleOverrideRetryCount = 0;
+              hasLiveMatchOverridesSnapshot = true;
+              const nextMap = new Map();
+              snapshot.forEach((docSnap) => {
+                const entry = sanitizeScheduleOverrideEntry(docSnap.id, docSnap.data() || {});
+                if (entry) nextMap.set(entry.matchId, entry);
+              });
+              matchScheduleOverridesById = nextMap;
+              const liveSnap = refreshLiveMatchStatesSnapshot();
+              syncLiveMatchHeadersUI(liveSnap);
+              lastRenderedLiveSignature = liveSnap.signature;
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && scheduleOverrideRetryCount < 2) {
+                scheduleOverrideRetryCount += 1;
+                setTimeout(subscribeMatchScheduleOverrides, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "matchScheduleOverrides");
+            }
+          );
+        };
+        subscribeMatchScheduleOverrides();
+
+        const matchDetailsQuery = query(collection(db, "matchDetails"), limit(40));
+        let matchDetailsRetryCount = 0;
+        const subscribeMatchDetails = () => {
+          onSnapshot(
+            matchDetailsQuery,
+            (snapshot) => {
+              matchDetailsRetryCount = 0;
+              hasLiveMatchDetailsSnapshot = true;
+              const nextMap = new Map();
+              snapshot.forEach((docSnap) => {
+                const entry = sanitizeMatchDetailsEntry(docSnap.id, docSnap.data() || {});
+                if (entry) nextMap.set(entry.matchId, entry);
+              });
+              matchDetailsById = nextMap;
+              const liveSnap = refreshLiveMatchStatesSnapshot();
+              syncLiveMatchHeadersUI(liveSnap);
+              lastRenderedLiveSignature = liveSnap.signature;
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && matchDetailsRetryCount < 2) {
+                matchDetailsRetryCount += 1;
+                setTimeout(subscribeMatchDetails, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "matchDetails");
+            }
+          );
+        };
+        subscribeMatchDetails();
+
+        // Startup connection check (runs alongside Priority 1 without blocking initial subscriptions)
+        testConnection();
+
+        getRedirectResult(auth)
+          .then(async (result) => {
+            if (result?.user) {
+              const adminOk = await checkAdminStatus(result.user);
+              currentUser = result.user;
+              isAdminUser = adminOk;
+              updateAdminAuthUI();
+              renderTeams();
+              renderOrganisers();
+              renderTournamentHistory();
+              renderGalleryMedia();
+              syncCoAdminLiveListener(result.user);
+              syncCaptainsDrawListeners(result.user);
+              showToast(
+                adminOk
+                  ? isPrimaryAdminUser
+                    ? "Signed in as Super Admin."
+                    : "Signed in as Co-Admin."
+                  : `Signed in as ${result.user.email} (View-only).`,
+                adminOk ? "success" : "info"
+              );
+            }
+          })
+          .catch((error) => {
+            console.error("Redirect sign-in error:", error);
+          });
+
+        onAuthStateChanged(auth, async (user) => {
+          const prevUid = currentUser?.uid || null;
+          const prevAdmin = isAdminUser;
+          currentUser = user;
+          isAdminUser = await checkAdminStatus(user);
+          const authChanged = prevUid !== (user?.uid || null) || prevAdmin !== isAdminUser;
+          updateAdminAuthUI();
+          if (authChanged) {
+            renderTeams();
+            renderOrganisers();
+            renderTournamentHistory();
+            renderGalleryMedia();
+          }
+          syncCoAdminLiveListener(user);
+          syncCaptainsDrawListeners(user);
+          if (isPrimaryAdminUser) {
+            loadCoAdminEmails(true).catch(() => {});
+          } else {
+            coAdminEmails = [];
+            firestoreAdminEmailDocs = new Map();
+            hasLoadedAdminEmailDocs = false;
+            hasAutoSyncedAdminRoles = false;
+          }
+          if (isAdminUser && user) {
+            syncRenamedTeamSlotToFirestore(user);
+          }
+        });
+
+        // Safety fallback so secondary collections always start within 450ms even on slow networks
+        secondaryFallbackTimer = window.setTimeout(startSecondarySubscriptions, 450);
+
+        tickRealTimeMatchStatus(false);
+        if (!window.__cksLiveStatusTickerStarted) {
+          window.__cksLiveStatusTickerStarted = true;
+          setInterval(() => tickRealTimeMatchStatus(false), 15000);
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) tickRealTimeMatchStatus(false);
+          });
+        }
       } catch (error) {
         console.error("Firebase initialization failed:", error);
         window.__galleryMediaLoaded = true;

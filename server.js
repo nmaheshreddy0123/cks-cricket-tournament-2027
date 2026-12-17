@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const zlib = require('node:zlib');
 const express = require('express');
 const path = require('path');
 
@@ -7,6 +8,20 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const PRODUCTION_ORIGIN = 'https://cks-cricket-tournament.com';
 const indexTemplatePath = path.join(__dirname, 'index.html');
+
+let cachedTemplateMtimeMs = 0;
+let cachedRawHtml = '';
+const compressedHtmlCache = new Map();
+
+function loadIndexTemplate() {
+  const stat = fs.statSync(indexTemplatePath);
+  if (!cachedRawHtml || stat.mtimeMs !== cachedTemplateMtimeMs) {
+    cachedRawHtml = fs.readFileSync(indexTemplatePath, 'utf8');
+    cachedTemplateMtimeMs = stat.mtimeMs;
+    compressedHtmlCache.clear();
+  }
+  return cachedRawHtml;
+}
 
 function resolvePreviewOrigin(req) {
   const protoHeader = String(req.headers['x-forwarded-proto'] || req.protocol || 'https')
@@ -34,19 +49,39 @@ function sendHtmlWithMetadata(req, res) {
       hostHeader === 'cks-cricket-tournament.com' ||
       hostHeader === 'www.cks-cricket-tournament.com';
 
-    let html = fs.readFileSync(indexTemplatePath, 'utf8');
+    const cacheKey = isProductionHost ? '__prod__' : resolvePreviewOrigin(req);
+    const rawTemplate = loadIndexTemplate();
 
-    // Keep canonical & JSON-LD anchored to https://cks-cricket-tournament.com/ for SEO,
-    // while allowing preview hosts to serve working OpenGraph image previews before launch.
-    if (!isProductionHost) {
-      const previewOrigin = resolvePreviewOrigin(req);
-      html = html.replace(
-        new RegExp(`${PRODUCTION_ORIGIN}/images/cks_og_logo\\.jpg`, 'g'),
-        `${previewOrigin}/images/cks_og_logo.jpg`
-      );
+    let entry = compressedHtmlCache.get(cacheKey);
+    if (!entry) {
+      let html = rawTemplate;
+      // Keep canonical & JSON-LD anchored to https://cks-cricket-tournament.com/ for SEO,
+      // while allowing preview hosts to serve working OpenGraph image previews before launch.
+      if (!isProductionHost) {
+        html = html.replace(
+          new RegExp(`${PRODUCTION_ORIGIN}/images/cks_og_logo\\.jpg`, 'g'),
+          `${cacheKey}/images/cks_og_logo.jpg`
+        );
+      }
+      entry = {
+        html,
+        gzip: zlib.gzipSync(Buffer.from(html, 'utf8'), { level: 6 }),
+      };
+      if (compressedHtmlCache.size > 12) {
+        compressedHtmlCache.clear();
+      }
+      compressedHtmlCache.set(cacheKey, entry);
     }
 
-    res.type('html').send(html);
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    res.setHeader('Vary', 'Accept-Encoding');
+    res.setHeader('Cache-Control', 'no-cache');
+    if (acceptEncoding.includes('gzip')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.type('html').send(entry.gzip);
+    } else {
+      res.type('html').send(entry.html);
+    }
   } catch {
     res.sendFile(indexTemplatePath);
   }
@@ -54,8 +89,20 @@ function sendHtmlWithMetadata(req, res) {
 
 app.get(['/', '/index.html'], sendHtmlWithMetadata);
 
-app.use(express.static(path.join(__dirname, 'public'), { index: false, dotfiles: 'ignore' }));
-app.use(express.static(__dirname, { index: false, dotfiles: 'ignore' }));
+const staticOptions = {
+  index: false,
+  dotfiles: 'ignore',
+  setHeaders(res, filePath) {
+    if (/\.(?:jpg|jpeg|png|gif|webp|avif|svg|ico|mp4|pdf)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    } else if (/firebase-applet-config\.json$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
+};
+
+app.use(express.static(path.join(__dirname, 'public'), staticOptions));
+app.use(express.static(__dirname, staticOptions));
 
 app.use(sendHtmlWithMetadata);
 
