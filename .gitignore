@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output (generated cleanly by GitHub Actions / npm run build)
+dist/
+
+# Firebase CLI cache & local debug logs
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

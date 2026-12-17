@@ -1,0 +1,42 @@
+name: Preview CKS Cricket Fever on Pull Request
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  checks: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  build_and_preview:
+    name: Build & Deploy PR Preview
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate scripts and Firestore rules
+        run: npm run lint
+
+      - name: Build static production bundle (dist/)
+        run: npm run build
+
+      - name: Deploy temporary preview channel
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_INDIGO_INFLUENCE_DBPF3 }}
+          projectId: indigo-influence-dbpf3
+          expires: 7d
