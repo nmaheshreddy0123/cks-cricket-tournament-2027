@@ -823,5 +823,35 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if false;
     }
+
+    function isValidViewerId(viewerId) {
+      return viewerId is string
+        && viewerId.size() >= 14
+        && viewerId.size() <= 48
+        && viewerId.matches('^v_[a-zA-Z0-9]{12,46}$');
+    }
+
+    function isValidLiveViewer(data, viewerId) {
+      return data.keys().hasAll(['viewerId', 'lastSeen'])
+        && data.keys().hasOnly(['viewerId', 'lastSeen'])
+        && data.viewerId is string
+        && data.viewerId == viewerId
+        && isValidViewerId(data.viewerId)
+        && data.lastSeen is timestamp
+        && data.lastSeen == request.time;
+    }
+
+    match /liveViewers/{viewerId} {
+      allow get: if isValidViewerId(viewerId);
+      allow list: if true;
+      allow create: if isValidViewerId(viewerId)
+        && isValidLiveViewer(incoming(), viewerId);
+      allow update: if isValidViewerId(viewerId)
+        && resource != null
+        && isValidLiveViewer(incoming(), viewerId)
+        && incoming().viewerId == existing().viewerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastSeen']);
+      allow delete: if isValidViewerId(viewerId);
+    }
   }
 }

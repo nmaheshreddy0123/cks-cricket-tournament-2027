@@ -6,7 +6,7 @@ const path = require('path');
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
-const PRODUCTION_ORIGIN = 'https://cks-cricket-tournament.com';
+const PRODUCTION_ORIGIN = 'https://cks-cricket-tournaments.com';
 const indexTemplatePath = path.join(__dirname, 'index.html');
 
 let cachedTemplateMtimeMs = 0;
@@ -46,8 +46,8 @@ function sendHtmlWithMetadata(req, res) {
       .trim()
       .toLowerCase();
     const isProductionHost =
-      hostHeader === 'cks-cricket-tournament.com' ||
-      hostHeader === 'www.cks-cricket-tournament.com';
+      hostHeader === 'cks-cricket-tournaments.com' ||
+      hostHeader === 'www.cks-cricket-tournaments.com';
 
     const cacheKey = isProductionHost ? '__prod__' : resolvePreviewOrigin(req);
     const rawTemplate = loadIndexTemplate();
@@ -55,8 +55,8 @@ function sendHtmlWithMetadata(req, res) {
     let entry = compressedHtmlCache.get(cacheKey);
     if (!entry) {
       let html = rawTemplate;
-      // Keep canonical & JSON-LD anchored to https://cks-cricket-tournament.com/ for SEO,
-      // while allowing preview hosts to serve working OpenGraph image previews before launch.
+      // Keep canonical & JSON-LD anchored to https://cks-cricket-tournaments.com/ for SEO,
+      // while allowing preview/ai.studio hosts to serve working OpenGraph image previews.
       if (!isProductionHost) {
         html = html.replace(
           new RegExp(`${PRODUCTION_ORIGIN}/images/cks_og_logo\\.jpg`, 'g'),

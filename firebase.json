@@ -1,5 +1,6 @@
 {
   "firestore": {
+    "database": "ai-studio-ckscricket2027-a3a0e91f",
     "rules": "firestore.rules"
   },
   "storage": {

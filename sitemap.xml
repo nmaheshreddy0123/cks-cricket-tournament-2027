@@ -2,24 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://cks-cricket-tournament.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://cks-cricket-tournaments.com/</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cks-cricket-tournament.com/images/cks_schedule.jpeg</image:loc>
-      <image:title>CKS Cricket Tournament 2027 – CKS Cricket Fever Official Poster</image:title>
-      <image:caption>Official schedule and poster for CKS Cricket Tournament 2027 by Sri Chenna Kesava Swamy Association</image:caption>
+      <image:loc>https://cks-cricket-tournaments.com/images/cks_schedule.jpeg</image:loc>
+      <image:title>CKS Cricket Fever – CKS Official Cricket Tournaments Poster</image:title>
+      <image:caption>Official schedule and poster for CKS Official Cricket Tournaments by Sri Chenna Kesava Swamy Association</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://cks-cricket-tournament.com/images/cks_og_logo.jpg</image:loc>
-      <image:title>CKS Cricket Tournament Official Logo</image:title>
+      <image:loc>https://cks-cricket-tournaments.com/images/cks_og_logo.jpg</image:loc>
+      <image:title>CKS Cricket Fever Official Logo</image:title>
       <image:caption>Sri Chenna Kesava Swamy Association CKS Cricket Fever official crest</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://cks-cricket-tournament.com/images/cks_mat.jpeg</image:loc>
+      <image:loc>https://cks-cricket-tournaments.com/images/cks_mat.jpeg</image:loc>
       <image:title>CKS Cricket Ground Match Pitch</image:title>
-      <image:caption>Official playing surface at CKS Cricket Ground for CKS Cricket Tournament 2027</image:caption>
+      <image:caption>Official playing surface at CKS Cricket Ground for CKS Official Cricket Tournaments</image:caption>
     </image:image>
   </url>
 </urlset>

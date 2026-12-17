@@ -594,6 +594,26 @@
         "updatedAt",
         "updatedByUid"
       ]
+    },
+    "LiveViewer": {
+      "title": "LiveViewer",
+      "description": "Ephemeral real-time online presence heartbeat document for an active website viewer.",
+      "type": "object",
+      "properties": {
+        "viewerId": {
+          "type": "string",
+          "description": "Random ephemeral session identifier (format: v_<alphanumeric>) matching the document ID."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on initial load and periodic visibility-aware heartbeats."
+        }
+      },
+      "required": [
+        "viewerId",
+        "lastSeen"
+      ]
     }
   },
   "firestore": {
@@ -640,6 +660,10 @@
     "/matchDetails/{matchId}": {
       "schema": { "$ref": "#/entities/MatchDetails" },
       "description": "Publicly readable, admin-editable match details (team overrides, status, toss winner, team scorecards, match winner, and Player of the Match) for scheduled matches M1 through M39."
+    },
+    "/liveViewers/{viewerId}": {
+      "schema": { "$ref": "#/entities/LiveViewer" },
+      "description": "Ephemeral real-time online viewer presence documents storing viewerId and server lastSeen timestamp to display concurrent online viewers."
     }
   }
 }

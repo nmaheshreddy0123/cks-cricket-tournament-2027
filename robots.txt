@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /firebase-applet-config.json
 
-Sitemap: https://cks-cricket-tournament.com/sitemap.xml
+Sitemap: https://cks-cricket-tournaments.com/sitemap.xml

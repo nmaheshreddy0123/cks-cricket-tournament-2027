@@ -1,7 +1,7 @@
 {
-  "name": "CKS Cricket Tournament 2027 | CKS Cricket Fever",
+  "name": "CKS Cricket Fever | Sri Chenna Kesava Swamy Association",
   "short_name": "CKS Cricket",
-  "description": "Official Tournament Hub for CKS Cricket Tournament 2027 (CKS Cricket Fever) by Sri Chenna Kesava Swamy Association.",
+  "description": "CKS Official Cricket Tournaments portal by Sri Chenna Kesava Swamy Association for teams registration, payments, match schedules, and live scoring updates.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
