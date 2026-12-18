@@ -993,7 +993,7 @@
       align-items: center;
       justify-content: center;
       background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%);
-      box-shadow: 0 0 0 1.5px rgba(167, 243, 208, 0.65), 0 0 16px rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 0 1px rgba(167, 243, 208, 0.55), 0 0 10px rgba(16, 185, 129, 0.35);
     }
     .cks-stage-panel-live {
       border-color: rgba(248, 113, 113, 0.65) !important;
@@ -3265,9 +3265,22 @@
           <h3 id="lightbox-title" class="truncate text-sm font-bold text-white sm:text-base"></h3>
           <p id="lightbox-meta" class="mt-0.5 text-xs text-slate-400"></p>
         </div>
-        <button type="button" onclick="closeLightbox()" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:border-red-500 hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm">
-          ✕ Close
-        </button>
+        <div class="flex shrink-0 items-center gap-2">
+          <button id="lightbox-download-btn"
+                  type="button"
+                  onclick="downloadActiveLightboxMedia(this)"
+                  class="hidden shrink-0 items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-wait disabled:opacity-60 sm:px-3.5 sm:text-sm">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-dl-label>Download</span>
+          </button>
+          <button type="button" onclick="closeLightbox()" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:border-red-500 hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-sm">
+            ✕ Close
+          </button>
+        </div>
       </div>
 
       <div class="flex items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
@@ -4456,90 +4469,98 @@
             </div>
           </div>
 
-          <!-- Team A Scorecard -->
-          <div class="rounded-xl border border-slate-800/90 bg-slate-950/85 p-3">
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <p id="match-details-score-a-label" class="text-xs font-extrabold text-white">A1 (Team A) Scorecard</p>
-              <span id="match-details-score-a-preview" class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold tabular-nums text-emerald-300">
-                —
-              </span>
+          <div id="match-details-scorecards-container" class="space-y-3.5">
+            <!-- Team A Scorecard -->
+            <div id="match-details-scorecard-a" class="rounded-xl border border-slate-800/90 bg-slate-950/85 p-3">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <p id="match-details-score-a-label" class="text-xs font-extrabold text-white">A1 (Team A) Scorecard</p>
+                  <span id="match-details-innings-a-badge" class="hidden rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-amber-300"></span>
+                </div>
+                <span id="match-details-score-a-preview" class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold tabular-nums text-emerald-300">
+                  —
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="match-details-runs-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Runs</label>
+                  <input id="match-details-runs-a"
+                         type="number"
+                         min="0"
+                         max="999"
+                         inputmode="numeric"
+                         placeholder="e.g. 112"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="match-details-wkts-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Wickets</label>
+                  <input id="match-details-wkts-a"
+                         type="number"
+                         min="0"
+                         max="10"
+                         inputmode="numeric"
+                         placeholder="0–10"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="match-details-overs-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Overs</label>
+                  <input id="match-details-overs-a"
+                         type="text"
+                         maxlength="6"
+                         inputmode="decimal"
+                         placeholder="e.g. 10.0"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label for="match-details-runs-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Runs</label>
-                <input id="match-details-runs-a"
-                       type="number"
-                       min="0"
-                       max="999"
-                       inputmode="numeric"
-                       placeholder="e.g. 112"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
-              </div>
-              <div>
-                <label for="match-details-wkts-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Wickets</label>
-                <input id="match-details-wkts-a"
-                       type="number"
-                       min="0"
-                       max="10"
-                       inputmode="numeric"
-                       placeholder="0–10"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
-              </div>
-              <div>
-                <label for="match-details-overs-a" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Overs</label>
-                <input id="match-details-overs-a"
-                       type="text"
-                       maxlength="6"
-                       inputmode="decimal"
-                       placeholder="e.g. 10.0"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
-              </div>
-            </div>
-          </div>
 
-          <!-- Team B Scorecard -->
-          <div class="rounded-xl border border-slate-800/90 bg-slate-950/85 p-3">
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <p id="match-details-score-b-label" class="text-xs font-extrabold text-white">A2 (Team B) Scorecard</p>
-              <span id="match-details-score-b-preview" class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold tabular-nums text-emerald-300">
-                —
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label for="match-details-runs-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Runs</label>
-                <input id="match-details-runs-b"
-                       type="number"
-                       min="0"
-                       max="999"
-                       inputmode="numeric"
-                       placeholder="e.g. 108"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+            <!-- Team B Scorecard -->
+            <div id="match-details-scorecard-b" class="rounded-xl border border-slate-800/90 bg-slate-950/85 p-3">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <p id="match-details-score-b-label" class="text-xs font-extrabold text-white">A2 (Team B) Scorecard</p>
+                  <span id="match-details-innings-b-badge" class="hidden rounded border border-sky-400/40 bg-sky-500/15 px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-sky-300"></span>
+                </div>
+                <span id="match-details-score-b-preview" class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-extrabold tabular-nums text-emerald-300">
+                  —
+                </span>
               </div>
-              <div>
-                <label for="match-details-wkts-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Wickets</label>
-                <input id="match-details-wkts-b"
-                       type="number"
-                       min="0"
-                       max="10"
-                       inputmode="numeric"
-                       placeholder="0–10"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
-              </div>
-              <div>
-                <label for="match-details-overs-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Overs</label>
-                <input id="match-details-overs-b"
-                       type="text"
-                       maxlength="6"
-                       inputmode="decimal"
-                       placeholder="e.g. 9.4"
-                       oninput="onMatchDetailsScoreInput()"
-                       class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label for="match-details-runs-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Runs</label>
+                  <input id="match-details-runs-b"
+                         type="number"
+                         min="0"
+                         max="999"
+                         inputmode="numeric"
+                         placeholder="e.g. 108"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="match-details-wkts-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Wickets</label>
+                  <input id="match-details-wkts-b"
+                         type="number"
+                         min="0"
+                         max="10"
+                         inputmode="numeric"
+                         placeholder="0–10"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="match-details-overs-b" class="mb-1 block font-mono text-[9.5px] font-bold uppercase text-slate-400">Overs</label>
+                  <input id="match-details-overs-b"
+                         type="text"
+                         maxlength="6"
+                         inputmode="decimal"
+                         placeholder="e.g. 9.4"
+                         oninput="onMatchDetailsScoreInput()"
+                         class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 font-mono text-xs font-bold text-white focus:border-emerald-400 focus:outline-none" />
+                </div>
               </div>
             </div>
           </div>
@@ -5113,6 +5134,96 @@
       if (changeBtn) changeBtn.classList.remove("hidden");
     }
 
+    let activeLightboxDownload = null;
+
+    function buildSafeDownloadFilename(title, url, mediaType, mimeType = "") {
+      const base = String(title || "CKS-Cricket-Media")
+        .trim()
+        .replace(/[^a-zA-Z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 64) || "CKS-Cricket-Media";
+
+      const mimeMap = {
+        "image/jpeg": "jpg",
+        "image/jpg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/gif": "gif",
+        "image/avif": "avif",
+        "video/mp4": "mp4",
+        "video/webm": "webm",
+        "video/quicktime": "mov"
+      };
+      const cleanMime = String(mimeType || "").split(";")[0].trim().toLowerCase();
+      let ext = mimeMap[cleanMime] || "";
+
+      if (!ext && url) {
+        try {
+          const cleanPath = decodeURIComponent(new URL(url, window.location.href).pathname);
+          const match = cleanPath.match(/\.([a-zA-Z0-9]{2,5})$/);
+          if (match) ext = match[1].toLowerCase();
+        } catch {
+          // Ignore URL parse error and fall back below
+        }
+      }
+      if (!ext) {
+        ext = mediaType === "video" ? "mp4" : "jpg";
+      }
+      return `${base}.${ext}`;
+    }
+
+    async function downloadMediaAsset(url, title = "CKS-Cricket-Media", mediaType = "image", triggerBtn = null) {
+      if (!url) return;
+      const labelEl = triggerBtn ? triggerBtn.querySelector("[data-dl-label]") : null;
+      const originalLabel = labelEl ? labelEl.textContent : "";
+      if (triggerBtn) triggerBtn.disabled = true;
+      if (labelEl) labelEl.textContent = "Saving...";
+
+      try {
+        const response = await fetch(url, { mode: "cors", cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const blob = await response.blob();
+        const filename = buildSafeDownloadFilename(title, url, mediaType, blob.type);
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = filename;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        if (typeof window.showToast === "function") {
+          window.showToast(`Downloaded ${filename}`, "success");
+        }
+      } catch {
+        const filename = buildSafeDownloadFilename(title, url, mediaType);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } finally {
+        if (triggerBtn) triggerBtn.disabled = false;
+        if (labelEl && originalLabel) labelEl.textContent = originalLabel;
+      }
+    }
+    window.downloadMediaAsset = downloadMediaAsset;
+
+    function downloadActiveLightboxMedia(triggerBtn) {
+      if (!activeLightboxDownload || !activeLightboxDownload.url) return;
+      downloadMediaAsset(
+        activeLightboxDownload.url,
+        activeLightboxDownload.title,
+        activeLightboxDownload.mediaType,
+        triggerBtn
+      );
+    }
+
     function openMediaLightbox({ mediaType = "image", src = "", youtubeId = "", title = "", caption = "", meta = "" }) {
       const modal = document.getElementById("lightbox");
       const imgEl = document.getElementById("lightbox-img");
@@ -5122,10 +5233,16 @@
       const titleEl = document.getElementById("lightbox-title");
       const metaEl = document.getElementById("lightbox-meta");
       const captionEl = document.getElementById("lightbox-caption");
+      const dlBtn = document.getElementById("lightbox-download-btn");
 
       if (!modal) return;
 
       // Reset all viewers first
+      activeLightboxDownload = null;
+      if (dlBtn) {
+        dlBtn.classList.add("hidden");
+        dlBtn.classList.remove("inline-flex");
+      }
       if (imgEl) {
         imgEl.classList.add("hidden");
         imgEl.src = "";
@@ -5154,13 +5271,20 @@
           videoEl.load();
           videoEl.play().catch(() => {});
         }
+        activeLightboxDownload = { url: src, title: title || "CKS-Cricket-Video", mediaType: "video" };
       } else if (src) {
         if (imgEl) {
           imgEl.src = src;
           imgEl.classList.remove("hidden");
         }
+        activeLightboxDownload = { url: src, title: title || "CKS-Cricket-Photo", mediaType: "image" };
       } else {
         return;
+      }
+
+      if (dlBtn && activeLightboxDownload) {
+        dlBtn.classList.remove("hidden");
+        dlBtn.classList.add("inline-flex");
       }
 
       if (titleEl) titleEl.textContent = title || "CKS Cricket Tournament 2027";
@@ -5184,9 +5308,15 @@
     }
 
     function closeLightbox() {
+      activeLightboxDownload = null;
       const modal = document.getElementById("lightbox");
       const videoEl = document.getElementById("lightbox-video");
       const ytFrame = document.getElementById("lightbox-youtube-frame");
+      const dlBtn = document.getElementById("lightbox-download-btn");
+      if (dlBtn) {
+        dlBtn.classList.add("hidden");
+        dlBtn.classList.remove("inline-flex");
+      }
       if (videoEl) {
         videoEl.pause();
         videoEl.removeAttribute("src");
@@ -12878,24 +13008,24 @@
       } else if (status === "completed") {
         const sizeMap = {
           xs: {
-            pad: "px-1.5 py-1 rounded-full gap-1",
-            icon: "h-2.5 w-2.5",
-            text: "text-[8px] tracking-[0.08em]"
+            pad: "px-1 py-0.5 rounded-full gap-0.5",
+            icon: "h-2 w-2",
+            text: "text-[7px] tracking-[0.04em]"
           },
           sm: {
-            pad: "px-2 py-1 rounded-full gap-1",
-            icon: "h-3 w-3",
-            text: "text-[8.5px] sm:text-[9.5px] tracking-[0.11em]"
+            pad: "px-1.5 py-0.5 rounded-full gap-0.5",
+            icon: "h-2.5 w-2.5",
+            text: "text-[7.5px] sm:text-[8px] tracking-[0.05em]"
           },
           md: {
-            pad: "px-2.5 py-1.5 rounded-full gap-1.5",
-            icon: "h-3 w-3",
-            text: "text-[9.5px] sm:text-[10.5px] tracking-[0.13em]"
+            pad: "px-2 py-1 rounded-full gap-1",
+            icon: "h-2.5 w-2.5",
+            text: "text-[8px] sm:text-[9px] tracking-[0.07em]"
           },
           lg: {
-            pad: "px-3.5 py-2 rounded-full gap-1.5",
-            icon: "h-3.5 w-3.5",
-            text: "text-[11px] sm:text-xs tracking-[0.15em]"
+            pad: "px-2.5 py-1 rounded-full gap-1",
+            icon: "h-3 w-3",
+            text: "text-[9.5px] sm:text-[10.5px] tracking-[0.09em]"
           }
         };
         const cfg = sizeMap[size] || sizeMap.sm;
@@ -12996,17 +13126,17 @@
 
         if (winnerText || potm) {
           return `
-            <div class="mt-2.5 flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-2 text-center ${compact ? "text-[9px] leading-snug" : "text-[9.5px] leading-snug sm:text-[10.5px]"} font-bold text-emerald-200 sm:mt-3 sm:px-2.5">
-              ${winnerText ? `<span class="font-extrabold text-emerald-100">${escapeHtml(winnerText)}</span>` : ""}
-              ${potm ? `<span class="font-bold text-amber-200">Player of the Match: <strong class="font-extrabold text-amber-100">${escapeHtml(potm)}</strong></span>` : ""}
+            <div class="mt-2.5 flex w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 border-t border-slate-800/80 pt-2 text-center ${compact ? "text-[9px] leading-snug" : "text-[9.5px] leading-snug sm:text-[10.5px]"} font-bold text-emerald-200 sm:mt-3">
+              ${winnerText ? `<span class="font-extrabold text-emerald-300">${escapeHtml(winnerText)}</span>` : ""}
+              ${potm ? `<span class="font-semibold text-amber-300">Player of the Match: <strong class="font-extrabold text-amber-100">${escapeHtml(potm)}</strong></span>` : ""}
             </div>
           `;
         }
 
         const ribbonLabel = compact ? "MATCH COMPLETED" : "MATCH COMPLETED · FULL TIME";
         return `
-          <div class="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-2 text-center font-mono ${compact ? "text-[9px]" : "text-[10px]"} font-extrabold leading-tight tracking-wide text-emerald-200 sm:mt-3">
-            <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="mt-2.5 flex w-full items-center justify-center gap-1.5 border-t border-slate-800/80 pt-2 text-center font-mono ${compact ? "text-[8.5px]" : "text-[9.5px]"} font-extrabold leading-tight tracking-wide text-emerald-300 sm:mt-3">
+            <svg viewBox="0 0 24 24" class="h-2.5 w-2.5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span class="text-center">${escapeHtml(ribbonLabel)}</span>
@@ -13502,13 +13632,23 @@
     }
 
     function buildMatchTossBadgeHtml(details, side, status) {
-      if ((status !== "live" && status !== "completed") || !details || details.tossWinner !== side) return "";
-      const dec = details.tossDecision === "bat"
-        ? " · Bat"
+      if ((status !== "live" && status !== "completed") || !details) return "";
+      if (details.tossWinner !== "A" && details.tossWinner !== "B") return "";
+      const isWinner = details.tossWinner === side;
+      if (isWinner) {
+        const dec = details.tossDecision === "bat"
+          ? ": Bat"
+          : details.tossDecision === "bowl"
+            ? ": Bowl"
+            : "";
+        return `<span class="mt-0.5 block whitespace-nowrap text-[8px] font-semibold leading-tight tracking-tight text-amber-300 sm:text-[9px]">(Won the toss${dec})</span>`;
+      }
+      const oppDec = details.tossDecision === "bat"
+        ? ": Bowl"
         : details.tossDecision === "bowl"
-          ? " · Bowl"
+          ? ": Bat"
           : "";
-      return `<span class="ml-1 inline-block whitespace-nowrap font-mono text-[8.5px] font-bold text-amber-300 sm:text-[9.5px]">(Won the toss${dec})</span>`;
+      return `<span class="mt-0.5 block whitespace-nowrap text-[8px] font-semibold leading-tight tracking-tight text-slate-400 sm:text-[9px]">(Lost the toss${oppDec})</span>`;
     }
 
     function getDefaultLeagueMatchSpec(matchId) {
@@ -13746,6 +13886,59 @@
       }
     }
 
+    function syncMatchDetailsInningsOrder() {
+      const container = document.getElementById("match-details-scorecards-container");
+      const cardA = document.getElementById("match-details-scorecard-a");
+      const cardB = document.getElementById("match-details-scorecard-b");
+      const badgeA = document.getElementById("match-details-innings-a-badge");
+      const badgeB = document.getElementById("match-details-innings-b-badge");
+      if (!container || !cardA || !cardB) return;
+
+      const tossWinner = document.getElementById("match-details-completed-toss-winner-select")?.value
+        || document.getElementById("match-details-toss-winner-select")?.value
+        || "";
+      const tossDecision = document.getElementById("match-details-completed-toss-decision-select")?.value
+        || document.getElementById("match-details-toss-decision-select")?.value
+        || "";
+
+      let firstInningsSide = "";
+      if ((tossWinner === "A" && tossDecision === "bat") || (tossWinner === "B" && tossDecision === "bowl")) {
+        firstInningsSide = "A";
+      } else if ((tossWinner === "B" && tossDecision === "bat") || (tossWinner === "A" && tossDecision === "bowl")) {
+        firstInningsSide = "B";
+      }
+
+      if (firstInningsSide === "B") {
+        container.appendChild(cardB);
+        container.appendChild(cardA);
+      } else {
+        container.appendChild(cardA);
+        container.appendChild(cardB);
+      }
+
+      const firstBadgeClass = "rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-amber-300";
+      const secondBadgeClass = "rounded border border-sky-400/40 bg-sky-500/15 px-1.5 py-0.5 font-mono text-[9px] font-extrabold uppercase tracking-wider text-sky-300";
+
+      if (badgeA && badgeB) {
+        if (firstInningsSide === "A") {
+          badgeA.textContent = "1st Innings";
+          badgeA.className = firstBadgeClass;
+          badgeB.textContent = "2nd Innings";
+          badgeB.className = secondBadgeClass;
+        } else if (firstInningsSide === "B") {
+          badgeB.textContent = "1st Innings";
+          badgeB.className = firstBadgeClass;
+          badgeA.textContent = "2nd Innings";
+          badgeA.className = secondBadgeClass;
+        } else {
+          badgeA.textContent = "";
+          badgeA.className = "hidden";
+          badgeB.textContent = "";
+          badgeB.className = "hidden";
+        }
+      }
+    }
+
     function syncMatchDetailsTossFields(source = "live") {
       const liveWinnerEl = document.getElementById("match-details-toss-winner-select");
       const liveDecisionEl = document.getElementById("match-details-toss-decision-select");
@@ -13758,6 +13951,7 @@
         if (compWinnerEl && liveWinnerEl) compWinnerEl.value = liveWinnerEl.value;
         if (compDecisionEl && liveDecisionEl) compDecisionEl.value = liveDecisionEl.value;
       }
+      syncMatchDetailsInningsOrder();
     }
 
     function setMatchDetailsModalError(message) {
@@ -13805,6 +13999,7 @@
       const status = statusEl ? statusEl.value : "upcoming";
       if (liveSection) liveSection.classList.toggle("hidden", status !== "live");
       if (completedSection) completedSection.classList.toggle("hidden", status !== "completed");
+      if (status === "completed") syncMatchDetailsInningsOrder();
       setMatchDetailsModalError("");
     }
 
@@ -13911,6 +14106,7 @@
       if (potmEl) potmEl.value = existing?.playerOfTheMatch || "";
       if (resetBtn) resetBtn.classList.toggle("hidden", !existing);
 
+      syncMatchDetailsInningsOrder();
       onMatchDetailsStatusChange();
       setMatchDetailsModalError("");
 
@@ -14200,7 +14396,7 @@
                     <span class="inline-flex rounded px-1 py-0.5 font-mono text-[8.5px] font-extrabold tabular-nums sm:px-1.5 sm:text-[9.5px] ${theme.slotBg}">${escapeHtml(m.codeA)}</span>
                     ${scoreAHtml}
                   </div>
-                  <p class="mt-0.5 break-words text-[10.5px] font-extrabold leading-[1.2] tracking-tight sm:mt-1 sm:text-xs sm:tracking-normal ${m.teamA ? "text-white" : "italic text-slate-500"}" title="${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}">
+                  <p class="mt-0.5 break-words text-[9.5px] font-bold leading-[1.2] tracking-tight sm:mt-1 sm:text-[11px] sm:tracking-normal ${m.teamA ? "text-white" : "italic text-slate-500"}" title="${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${m.codeA}`}">
                     ${m.teamA ? escapeHtml(m.teamA) : `Awaiting ${escapeHtml(m.codeA)}`}${tossAHtml}
                   </p>
                 </div>
@@ -14210,7 +14406,7 @@
                     ${scoreBHtml}
                     <span class="inline-flex rounded px-1 py-0.5 font-mono text-[8.5px] font-extrabold tabular-nums sm:px-1.5 sm:text-[9.5px] ${theme.slotBg}">${escapeHtml(m.codeB)}</span>
                   </div>
-                  <p class="mt-0.5 break-words text-[10.5px] font-extrabold leading-[1.2] tracking-tight sm:mt-1 sm:text-xs sm:tracking-normal ${m.teamB ? "text-white" : "italic text-slate-500"}" title="${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}">
+                  <p class="mt-0.5 break-words text-[9.5px] font-bold leading-[1.2] tracking-tight sm:mt-1 sm:text-[11px] sm:tracking-normal ${m.teamB ? "text-white" : "italic text-slate-500"}" title="${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${m.codeB}`}">
                     ${m.teamB ? escapeHtml(m.teamB) : `Awaiting ${escapeHtml(m.codeB)}`}${tossBHtml}
                   </p>
                 </div>
@@ -17115,6 +17311,22 @@
               </button>`;
           }
 
+          const canDownload = (item.mediaType === "image" || item.mediaType === "video") && Boolean(item.mediaUrl);
+          const downloadBtnHtml = canDownload
+            ? `<button type="button"
+                       onclick="downloadGalleryItem('${safeId}', this)"
+                       title="Download ${safeTitle}"
+                       aria-label="Download ${safeTitle}"
+                       class="inline-flex shrink-0 items-center gap-1 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950 disabled:cursor-wait disabled:opacity-60">
+                 <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                   <polyline points="7 10 12 15 17 10"></polyline>
+                   <line x1="12" y1="15" x2="12" y2="3"></line>
+                 </svg>
+                 <span data-dl-label>Download</span>
+               </button>`
+            : "";
+
           const adminActions = isAdminUser
             ? `<div class="mt-2 flex items-center justify-end gap-1.5 border-t border-slate-800/80 pt-2">
                  <button type="button" onclick="openMediaUploadModal('${safeId}')"
@@ -17136,7 +17348,10 @@
               <div class="border-t border-slate-800 bg-slate-950/90 px-2.5 py-2.5 text-left sm:px-3.5 sm:py-3">
                 <h3 class="truncate text-xs font-bold text-white sm:text-sm" title="${safeTitle}">${safeTitle}</h3>
                 ${safeCaption ? `<p class="mt-0.5 line-clamp-1 text-[11px] leading-snug text-slate-300">${safeCaption}</p>` : ""}
-                <p class="mt-1 truncate text-[10px] text-slate-400 sm:text-[11px]">${escapeHtml(metaLine)}</p>
+                <div class="mt-1.5 flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-[10px] text-slate-400 sm:text-[11px]">${escapeHtml(metaLine)}</p>
+                  ${downloadBtnHtml}
+                </div>
                 ${adminActions}
               </div>
             </article>`;
@@ -17145,6 +17360,14 @@
 
       if (typeof applyGalleryFilters === "function") {
         applyGalleryFilters();
+      }
+    }
+
+    function downloadGalleryItem(mediaId, triggerBtn = null) {
+      const item = firestoreGalleryMedia.find((m) => m.id === mediaId);
+      if (!item || !item.mediaUrl || item.mediaType === "youtube") return;
+      if (typeof window.downloadMediaAsset === "function") {
+        window.downloadMediaAsset(item.mediaUrl, item.title || "CKS-Tournament-Media", item.mediaType, triggerBtn);
       }
     }
 
@@ -17158,6 +17381,7 @@
     window.cancelActiveMediaUpload = cancelActiveMediaUpload;
     window.submitMediaUploadForm = submitMediaUploadForm;
     window.openGalleryItemLightbox = openGalleryItemLightbox;
+    window.downloadGalleryItem = downloadGalleryItem;
     window.openMediaDeleteModal = openMediaDeleteModal;
     window.closeMediaDeleteModal = closeMediaDeleteModal;
     window.confirmDeleteGalleryMedia = confirmDeleteGalleryMedia;
