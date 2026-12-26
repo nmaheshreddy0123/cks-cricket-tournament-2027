@@ -606,6 +606,39 @@
     .organizers-viewport.is-held .organizers-track {
       animation-play-state: paused;
     }
+    .sponsors-viewport {
+      width: 100%;
+    }
+    .sponsors-track,
+    .sponsors-track.sponsors-track-static {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.25rem;
+      width: 100%;
+      animation: none;
+    }
+    .sponsor-slide {
+      flex: 0 0 100%;
+      max-width: 420px;
+      min-width: 0;
+      box-sizing: border-box;
+      padding-inline: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .sponsor-slide {
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding-inline: 0.625rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .sponsor-slide {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+        padding-inline: 0.75rem;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       .scroll-top-button,
       .history-track,
@@ -614,16 +647,19 @@
       .paid-ready-ball,
       .paid-ready-spark,
       .paid-ready-text,
-      .organizers-track {
+      .organizers-track,
+      .sponsors-track {
         transition: none;
         scroll-behavior: auto;
         animation: none;
       }
-      .organizers-track {
+      .organizers-track,
+      .sponsors-track {
         flex-wrap: wrap;
         row-gap: 0.75rem;
       }
-      .organizer-slide-clone {
+      .organizer-slide-clone,
+      .sponsor-slide-clone {
         display: none;
       }
       .draw-card-inner,
@@ -1623,6 +1659,12 @@
             <span class="truncate">Home</span>
           </a>
 
+          <a href="#sponsors" data-nav-section="sponsors"
+             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
+            <span aria-hidden="true">🙏</span>
+            <span class="truncate">Sponsors</span>
+          </a>
+
           <a href="#dates" data-nav-section="dates"
              class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
             <span aria-hidden="true">📅</span>
@@ -1663,12 +1705,6 @@
              class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
             <span aria-hidden="true">📞</span>
             <span class="truncate">Organisers</span>
-          </a>
-
-          <a href="#sponsors" data-nav-section="sponsors"
-             class="site-menu-link flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-100 transition hover:border-amber-400/60 hover:bg-slate-800 hover:text-amber-300">
-            <span aria-hidden="true">🙏</span>
-            <span class="truncate">Sponsors</span>
           </a>
         </div>
 
@@ -1836,6 +1872,68 @@
 
     </div>
   </header>
+
+  <!-- ==================== 3B. SPECIAL THANKS TO OUR SPONSORS & SUPPORTERS ==================== -->
+  <section id="sponsors" class="mx-auto max-w-6xl px-4 pt-12 pb-6 text-center sm:px-6 sm:pt-16 sm:pb-8 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl border border-amber-500/35 bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950/25 p-4 pt-12 shadow-2xl shadow-amber-950/20 sm:p-10 lg:p-12">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/80 to-transparent" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl" aria-hidden="true"></div>
+
+      <button id="add-sponsor-btn"
+              type="button"
+              onclick="openSponsorModal()"
+              aria-label="Add sponsorship details"
+              class="gold-gradient hidden absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold whitespace-nowrap text-slate-950 shadow-lg shadow-amber-500/30 ring-1 ring-amber-200/60 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-6 sm:right-6 sm:px-4 sm:py-2">
+        <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
+        <span>Add Sponsor</span>
+      </button>
+
+      <div class="relative">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">With Deep Gratitude</span>
+        <h2 class="font-display mt-2 text-[26px] leading-tight text-white [text-wrap:balance] sm:text-[42px]">
+          SPECIAL THANKS TO OUR <span class="gold-text">SPONSORS &amp; SUPPORTERS</span>
+        </h2>
+
+        <div class="relative mt-3 mb-7 flex items-center justify-center gap-2 sm:mb-8 sm:px-12">
+          <p class="mx-auto max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+            Heartfelt gratitude to our esteemed sponsors, generous contributors, and dedicated supporters whose backing powers
+            <strong class="text-white">CKS Cricket Fever 2027</strong> &amp;
+            <strong class="text-emerald-400">Sri Chenna Kesava Swamy Association</strong>.
+          </p>
+          <button id="shuffle-sponsors-btn"
+                  type="button"
+                  onclick="shuffleSponsorsOrder()"
+                  title="Shuffle sponsors slideshow order"
+                  aria-label="Shuffle sponsors slideshow order"
+                  class="hidden shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-amber-400/50 bg-slate-900/90 text-amber-300 shadow-lg shadow-black/35 transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 sm:h-9 sm:w-9">
+            <svg id="shuffle-sponsors-icon" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="sponsors-carousel" class="sponsors-viewport mb-2" role="region" aria-label="Sponsors and Supporters">
+          <div id="sponsors-track" class="sponsors-track sponsors-track-static" style="--sponsor-count: 1;"></div>
+        </div>
+
+        <div class="mx-auto my-6 h-px w-full max-w-md bg-gradient-to-r from-transparent via-amber-500/35 to-transparent sm:my-8" aria-hidden="true"></div>
+
+        <div class="flex flex-col items-center">
+          <img src="images/cks_logo.png"
+               alt="CKS Cricket Tournament Official Logo – Sri Chenna Kesava Swamy Association"
+               data-attempt="0"
+               onerror="handleLogoError(this)"
+               class="mb-3 h-16 w-16 rounded-full border-2 border-emerald-500 bg-white p-0.5 shadow-lg shadow-emerald-500/15" />
+          <p class="font-display text-xl tracking-wider text-white sm:text-2xl">CKS CRICKET TOURNAMENT • SRI CHENNA KESAVA SWAMY ASSOCIATION</p>
+          <p class="mt-1 text-xs italic text-emerald-400">"United we play!! United we win!!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 4. IMPORTANT DATES ==================== -->
   <section id="dates" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -3231,32 +3329,6 @@
     </div>
   </section>
 
-  <!-- ==================== 11. COMBINED SPECIAL THANKS & FOOTER ==================== -->
-  <footer id="sponsors" class="border-t border-slate-800 bg-slate-950 py-14 text-center sm:py-16">
-    <div class="mx-auto flex max-w-6xl flex-col items-center px-4 sm:px-6 lg:px-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">With Deep Gratitude</span>
-      <h2 class="font-display mt-1 text-[26px] text-white sm:text-[44px]">
-        SPECIAL THANKS TO OUR <span class="gold-text">SPONSORS &amp; SUPPORTERS</span>
-      </h2>
-      <p class="mx-auto mt-4 max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-base">
-        We extend our sincere and heartfelt gratitude to all our esteemed sponsors, generous contributors,
-        and dedicated supporters. Your invaluable backing, encouragement, and commitment to grassroots cricket
-        make <strong class="text-white">CKS Cricket Tournament 2027 (CKS Cricket Fever)</strong> the proud spirit of
-        <strong class="text-emerald-400">Sri Chenna Kesava Swamy Association</strong>.
-      </p>
-
-      <div class="my-8 h-px w-full max-w-md bg-gradient-to-r from-transparent via-slate-800 to-transparent sm:my-10"></div>
-
-      <img src="images/cks_logo.png"
-           alt="CKS Cricket Tournament Official Logo – Sri Chenna Kesava Swamy Association"
-           data-attempt="0"
-           onerror="handleLogoError(this)"
-           class="mb-3 h-16 w-16 rounded-full border-2 border-emerald-500 bg-white p-0.5" />
-      <p class="font-display text-xl tracking-wider text-white sm:text-2xl">CKS CRICKET TOURNAMENT • SRI CHENNA KESAVA SWAMY ASSOCIATION</p>
-      <p class="mt-1 text-xs italic text-emerald-400">"United we play!! United we win!!"</p>
-    </div>
-  </footer>
-
   <!-- ==================== UNIFIED FULL-SCREEN MEDIA LIGHTBOX ==================== -->
   <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="relative w-full max-w-5xl" onclick="event.stopPropagation()">
@@ -3266,10 +3338,34 @@
           <p id="lightbox-meta" class="mt-0.5 text-xs text-slate-400"></p>
         </div>
         <div class="flex shrink-0 items-center gap-2">
+          <div id="lightbox-zoom-controls" class="hidden shrink-0 items-center gap-1 rounded-lg border border-slate-700/90 bg-slate-900/90 p-1">
+            <button type="button"
+                    onclick="nudgeLightboxZoom(-0.35)"
+                    aria-label="Zoom out photo"
+                    title="Zoom out"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-md text-xs font-extrabold text-slate-200 transition hover:bg-slate-800 hover:text-amber-300">
+              −
+            </button>
+            <button id="lightbox-zoom-reset-btn"
+                    type="button"
+                    onclick="resetLightboxZoom()"
+                    aria-label="Reset photo zoom"
+                    title="Reset zoom"
+                    class="min-w-[44px] rounded-md px-1.5 py-1 text-[11px] font-bold tabular-nums text-amber-300 transition hover:bg-slate-800">
+              100%
+            </button>
+            <button type="button"
+                    onclick="nudgeLightboxZoom(0.35)"
+                    aria-label="Zoom in photo"
+                    title="Zoom in"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-md text-xs font-extrabold text-slate-200 transition hover:bg-slate-800 hover:text-amber-300">
+              +
+            </button>
+          </div>
           <button id="lightbox-download-btn"
                   type="button"
                   onclick="downloadActiveLightboxMedia(this)"
-                  class="hidden shrink-0 items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-wait disabled:opacity-60 sm:px-3.5 sm:text-sm">
+                  class="hidden shrink-0 items-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-3 py-2 text-xs font-bold whitespace-nowrap text-emerald-200 transition hover:border-emerald-400 hover:bg-emerald-500 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 disabled:cursor-wait disabled:opacity-60 sm:px-3.5 sm:text-sm">
             <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
@@ -3277,14 +3373,21 @@
             </svg>
             <span data-dl-label>Download</span>
           </button>
-          <button type="button" onclick="closeLightbox()" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-white transition hover:border-red-500 hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-sm">
+          <button type="button" onclick="closeLightbox()" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold whitespace-nowrap text-white transition hover:border-red-500 hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-sm">
             ✕ Close
           </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
-        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="hidden max-h-[76vh] max-w-full object-contain" />
+      <div id="lightbox-stage" class="relative flex items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-2xl">
+        <button id="lightbox-prev-btn"
+                type="button"
+                onclick="stepLightboxSponsorPhoto(-1)"
+                aria-label="Previous photo"
+                class="hidden absolute left-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:left-4 sm:h-11 sm:w-11">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" draggable="false" class="hidden max-h-[76vh] max-w-full select-none object-contain transition-transform duration-150 ease-out" />
         <video id="lightbox-video" controls playsinline class="hidden max-h-[76vh] w-full bg-black"></video>
         <div id="lightbox-youtube-wrap" class="hidden aspect-video w-full bg-black">
           <iframe id="lightbox-youtube-frame"
@@ -3295,6 +3398,13 @@
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen></iframe>
         </div>
+        <button id="lightbox-next-btn"
+                type="button"
+                onclick="stepLightboxSponsorPhoto(1)"
+                aria-label="Next photo"
+                class="hidden absolute right-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:right-4 sm:h-11 sm:w-11">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>
 
       <p id="lightbox-caption" class="mt-3 text-center text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
@@ -4209,6 +4319,321 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== SPONSORS & SUPPORTERS ADMIN MODAL (ADMIN & CO-ADMIN) ==================== -->
+  <div id="sponsor-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="sponsor-modal-title"
+       onclick="closeSponsorModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-4">
+    <div class="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-amber-500/45 bg-slate-900 shadow-2xl shadow-black/75" onclick="event.stopPropagation()">
+      <div class="h-1 w-full bg-gradient-to-r from-amber-400 via-yellow-200 to-emerald-400" aria-hidden="true"></div>
+
+      <!-- Fixed Modal Header -->
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/40 bg-amber-500/15 text-amber-300">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 id="sponsor-modal-title" class="text-base font-extrabold text-white">Add Sponsorship Details</h3>
+            <p id="sponsor-modal-subtitle" class="text-[11px] text-slate-400">Upload a single photo or multiple slideshow photos for this sponsor.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSponsorModal()" aria-label="Close sponsor modal"
+                class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-red-600 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Form Body -->
+      <form id="sponsor-form" onsubmit="saveSponsorForm(event)" class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
+        <!-- Sponsorship Images (Single or Multiple) -->
+        <div>
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <label for="sponsor-images-input" class="text-xs font-bold text-slate-200">
+              Sponsorship Images <span class="text-amber-400">*</span>
+            </label>
+            <span id="sponsor-images-count-label" class="text-[11px] font-semibold tabular-nums text-amber-300">0 / 8 photos</span>
+          </div>
+
+          <label id="sponsor-dropzone"
+                 for="sponsor-images-input"
+                 class="group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-amber-500/35 bg-slate-950/75 px-4 py-5 text-center transition hover:border-amber-400/75 hover:bg-amber-500/5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/35 bg-amber-500/15 text-amber-300 transition group-hover:scale-105">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-white sm:text-sm">Choose Single or Multiple Photos</p>
+              <p class="mt-0.5 text-[11px] text-slate-400">Select 1 or up to 8 images (JPG, PNG, WebP) · Drag &amp; drop supported</p>
+            </div>
+            <input id="sponsor-images-input"
+                   type="file"
+                   accept="image/*"
+                   multiple
+                   onchange="handleSponsorImagesChange(event)"
+                   class="hidden" />
+          </label>
+
+          <!-- Live Selected Images Preview Grid -->
+          <div id="sponsor-images-preview-grid" class="mt-3 hidden grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+          <p id="sponsor-images-helper" class="mt-1.5 text-[10px] text-slate-400">
+            Tap <span class="font-bold text-amber-300">Crop &amp; Align</span> on any photo to zoom, drag, rotate, or fit full posters cleanly into the card frame.
+          </p>
+        </div>
+
+        <!-- Sponsorship Name & Place -->
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div>
+            <label for="sponsor-name-input" class="mb-1 block text-xs font-bold text-slate-200">
+              Sponsorship Name <span class="text-amber-400">*</span>
+            </label>
+            <input id="sponsor-name-input"
+                   type="text"
+                   required
+                   maxlength="80"
+                   placeholder="e.g. Sri Lakshmi Enterprises"
+                   class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 transition focus:border-amber-400 focus:outline-none sm:text-sm" />
+          </div>
+
+          <div>
+            <label for="sponsor-place-input" class="mb-1 block text-xs font-bold text-slate-200">
+              Place <span class="text-amber-400">*</span>
+            </label>
+            <input id="sponsor-place-input"
+                   type="text"
+                   required
+                   maxlength="80"
+                   placeholder="e.g. Chittoor / Tirupati"
+                   class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 transition focus:border-amber-400 focus:outline-none sm:text-sm" />
+          </div>
+        </div>
+
+        <!-- Caption -->
+        <div>
+          <div class="mb-1 flex items-center justify-between gap-2">
+            <label for="sponsor-caption-input" class="text-xs font-bold text-slate-200">
+              Caption <span class="font-normal text-slate-400">(Optional)</span>
+            </label>
+            <span id="sponsor-caption-counter" class="text-[10px] font-semibold tabular-nums text-slate-400">0 / 240</span>
+          </div>
+          <textarea id="sponsor-caption-input"
+                    rows="3"
+                    maxlength="240"
+                    oninput="updateSponsorCaptionCounter()"
+                    placeholder="e.g. Proud Main Sponsor – Championship Trophy & Cash Prize Support"
+                    class="w-full resize-none rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-xs leading-relaxed text-white placeholder-slate-500 transition focus:border-amber-400 focus:outline-none sm:text-sm"></textarea>
+        </div>
+
+        <!-- Upload Progress Indicator -->
+        <div id="sponsor-upload-progress-wrap" class="hidden rounded-xl border border-amber-500/30 bg-slate-950/90 p-3">
+          <div class="mb-1.5 flex items-center justify-between text-[11px] font-bold">
+            <span id="sponsor-upload-progress-label" class="text-amber-300">Preparing sponsorship photos...</span>
+            <span id="sponsor-upload-progress-pct" class="tabular-nums text-slate-300">0%</span>
+          </div>
+          <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div id="sponsor-upload-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200"></div>
+          </div>
+        </div>
+
+        <!-- Validation / Error Feedback -->
+        <p id="sponsor-form-feedback" class="hidden rounded-xl border border-red-500/40 bg-red-950/35 p-2.5 text-[11px] leading-relaxed text-red-200"></p>
+
+        <!-- Submit & Delete Actions -->
+        <div class="flex flex-wrap items-center gap-2.5 border-t border-slate-800/90 pt-3">
+          <button id="sponsor-save-btn"
+                  type="submit"
+                  class="gold-gradient flex-1 rounded-xl px-4 py-2.5 text-xs font-extrabold whitespace-nowrap text-slate-950 shadow-lg shadow-amber-500/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm">
+            Submit Sponsorship
+          </button>
+          <button id="sponsor-delete-btn"
+                  type="button"
+                  onclick="confirmDeleteActiveSponsor()"
+                  class="hidden rounded-xl border border-red-500/45 bg-red-500/15 px-4 py-2.5 text-xs font-bold whitespace-nowrap text-red-300 transition hover:bg-red-600 hover:text-white">
+            Delete
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SPONSOR PHOTO CROP, ZOOM & ALIGNMENT EDITOR MODAL ==================== -->
+  <div id="sponsor-crop-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="sponsor-crop-modal-title"
+       onclick="closeSponsorCropEditor()"
+       class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-4">
+    <div class="flex max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-amber-400/45 bg-slate-900 shadow-2xl shadow-black/85" onclick="event.stopPropagation()">
+      <div class="h-1 w-full bg-gradient-to-r from-amber-400 via-yellow-200 to-emerald-400" aria-hidden="true"></div>
+
+      <!-- Editor Header -->
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 py-3.5 sm:px-5">
+        <div class="min-w-0">
+          <h3 id="sponsor-crop-modal-title" class="truncate text-sm font-extrabold text-white sm:text-base">Crop, Zoom &amp; Align Photo</h3>
+          <p id="sponsor-crop-modal-subtitle" class="mt-0.5 text-[11px] text-slate-400">Drag the photo to align it inside the exact 16:10 sponsor card frame.</p>
+        </div>
+        <button type="button" onclick="closeSponsorCropEditor()" aria-label="Close photo editor"
+                class="shrink-0 rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-bold text-slate-300 transition hover:bg-red-600 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Editor Body -->
+      <div class="flex-1 space-y-3.5 overflow-y-auto px-4 py-4 sm:px-5">
+        <!-- Fit Mode Toggle + Alignment Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1 rounded-xl border border-slate-700/90 bg-slate-950 p-1" role="group" aria-label="Photo framing mode">
+            <button id="sponsor-crop-mode-cover"
+                    type="button"
+                    onclick="setSponsorCropFitMode('cover')"
+                    class="rounded-lg px-3 py-1.5 text-[11px] font-bold whitespace-nowrap transition">
+              Fill &amp; Crop
+            </button>
+            <button id="sponsor-crop-mode-contain"
+                    type="button"
+                    onclick="setSponsorCropFitMode('contain')"
+                    class="rounded-lg px-3 py-1.5 text-[11px] font-bold whitespace-nowrap transition">
+              Fit Full Photo
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-950/90 p-1" role="group" aria-label="Vertical alignment presets">
+            <button type="button"
+                    onclick="alignSponsorCrop('top')"
+                    title="Align top edge (ideal for portraits & posters)"
+                    class="rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-slate-800 hover:text-amber-300">
+              Top
+            </button>
+            <button type="button"
+                    onclick="alignSponsorCrop('center')"
+                    title="Center photo"
+                    class="rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-slate-800 hover:text-amber-300">
+              Center
+            </button>
+            <button type="button"
+                    onclick="alignSponsorCrop('bottom')"
+                    title="Align bottom edge"
+                    class="rounded-lg px-2.5 py-1 text-[11px] font-bold text-slate-300 transition hover:bg-slate-800 hover:text-amber-300">
+              Bottom
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive 16:10 WYSIWYG Canvas Stage -->
+        <div id="sponsor-crop-stage" class="relative mx-auto aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-amber-400/55 bg-slate-950 shadow-inner select-none">
+          <canvas id="sponsor-crop-canvas"
+                  width="960"
+                  height="600"
+                  aria-label="Drag to reposition and scroll or pinch to zoom sponsorship photo"
+                  class="h-full w-full cursor-grab touch-none active:cursor-grabbing"></canvas>
+          <!-- Subtle Rule-of-Thirds Alignment Guides (non-exported overlay) -->
+          <div id="sponsor-crop-guides" class="pointer-events-none absolute inset-0 transition-opacity duration-150" aria-hidden="true">
+            <div class="absolute inset-y-0 left-1/3 w-px bg-white/20"></div>
+            <div class="absolute inset-y-0 left-2/3 w-px bg-white/20"></div>
+            <div class="absolute inset-x-0 top-1/3 h-px bg-white/20"></div>
+            <div class="absolute inset-x-0 top-2/3 h-px bg-white/20"></div>
+            <div class="absolute inset-2 rounded-lg border border-amber-300/25"></div>
+          </div>
+          <!-- Loading / Status Overlay -->
+          <div id="sponsor-crop-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-slate-950/85 text-center backdrop-blur-sm">
+            <span class="text-xs font-bold text-amber-300">Loading photo for editing...</span>
+          </div>
+        </div>
+
+        <!-- Zoom Slider & Transform Toolbar -->
+        <div class="space-y-3 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+            <span class="text-slate-300">Zoom &amp; Position <span class="font-normal text-slate-400">(Drag canvas or scroll/pinch)</span></span>
+            <span id="sponsor-crop-zoom-value" class="tabular-nums text-amber-300">1.00×</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button"
+                    onclick="nudgeSponsorCropZoom(-0.15)"
+                    aria-label="Zoom out"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-sm font-extrabold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+              −
+            </button>
+            <input id="sponsor-crop-zoom-slider"
+                   type="range"
+                   min="1"
+                   max="3.5"
+                   step="0.05"
+                   value="1"
+                   oninput="setSponsorCropZoom(this.value)"
+                   aria-label="Zoom sponsorship photo"
+                   class="h-1.5 w-full cursor-pointer accent-amber-400" />
+            <button type="button"
+                    onclick="nudgeSponsorCropZoom(0.15)"
+                    aria-label="Zoom in"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-sm font-extrabold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+              +
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button"
+                      onclick="rotateSponsorCrop(-90)"
+                      title="Rotate 90° left"
+                      class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                ↺ Left 90°
+              </button>
+              <button type="button"
+                      onclick="rotateSponsorCrop(90)"
+                      title="Rotate 90° right"
+                      class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                ↻ Right 90°
+              </button>
+              <button id="sponsor-crop-flip-btn"
+                      type="button"
+                      onclick="toggleSponsorCropFlip()"
+                      title="Flip horizontally"
+                      class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                ⇄ Flip
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="sponsor-crop-replace-input"
+                     class="cursor-pointer rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                Replace Photo
+              </label>
+              <input id="sponsor-crop-replace-input" type="file" accept="image/*" onchange="handleSponsorCropReplaceFile(event)" class="hidden" />
+              <button type="button"
+                      onclick="resetSponsorCropState()"
+                      class="rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition hover:border-amber-400 hover:text-amber-300">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="sponsor-crop-feedback" class="hidden rounded-xl border border-amber-500/40 bg-amber-950/35 p-2.5 text-[11px] leading-relaxed text-amber-200"></p>
+      </div>
+
+      <!-- Editor Footer -->
+      <div class="flex shrink-0 items-center justify-end gap-2.5 border-t border-slate-800 bg-slate-950/75 px-4 py-3 sm:px-5">
+        <button type="button"
+                onclick="closeSponsorCropEditor()"
+                class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-bold whitespace-nowrap text-slate-200 transition hover:bg-slate-700">
+          Cancel
+        </button>
+        <button id="sponsor-crop-apply-btn"
+                type="button"
+                onclick="applySponsorCropEdit()"
+                class="gold-gradient rounded-xl px-5 py-2 text-xs font-extrabold whitespace-nowrap text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60">
+          Apply Crop &amp; Alignment
+        </button>
+      </div>
     </div>
   </div>
 
@@ -5224,7 +5649,147 @@
       );
     }
 
-    function openMediaLightbox({ mediaType = "image", src = "", youtubeId = "", title = "", caption = "", meta = "" }) {
+    let activeLightboxGallery = null;
+    const lightboxZoomState = {
+      scale: 1,
+      offsetX: 0,
+      offsetY: 0,
+      isDragging: false,
+      moved: false,
+      pointerId: null,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function applyLightboxImageTransform() {
+      const imgEl = document.getElementById("lightbox-img");
+      const resetBtn = document.getElementById("lightbox-zoom-reset-btn");
+      if (!imgEl) return;
+      const s = lightboxZoomState.scale;
+      if (s <= 1.001) {
+        lightboxZoomState.scale = 1;
+        lightboxZoomState.offsetX = 0;
+        lightboxZoomState.offsetY = 0;
+        imgEl.style.transform = "";
+        imgEl.style.cursor = "zoom-in";
+      } else {
+        imgEl.style.transform = `translate3d(${lightboxZoomState.offsetX}px, ${lightboxZoomState.offsetY}px, 0) scale(${s})`;
+        imgEl.style.cursor = lightboxZoomState.isDragging ? "grabbing" : "grab";
+      }
+      if (resetBtn) {
+        resetBtn.textContent = `${Math.round(lightboxZoomState.scale * 100)}%`;
+      }
+    }
+
+    function resetLightboxZoom() {
+      lightboxZoomState.scale = 1;
+      lightboxZoomState.offsetX = 0;
+      lightboxZoomState.offsetY = 0;
+      lightboxZoomState.isDragging = false;
+      applyLightboxImageTransform();
+    }
+
+    function setLightboxZoom(nextScale) {
+      const clamped = Math.max(1, Math.min(3, Number(nextScale) || 1));
+      const prev = lightboxZoomState.scale || 1;
+      if (clamped <= 1.01) {
+        resetLightboxZoom();
+        return;
+      }
+      const ratio = clamped / prev;
+      lightboxZoomState.scale = clamped;
+      lightboxZoomState.offsetX *= ratio;
+      lightboxZoomState.offsetY *= ratio;
+      applyLightboxImageTransform();
+    }
+
+    function nudgeLightboxZoom(delta) {
+      setLightboxZoom((lightboxZoomState.scale || 1) + delta);
+    }
+
+    function bindLightboxZoomInteractions() {
+      const imgEl = document.getElementById("lightbox-img");
+      if (!imgEl || imgEl.dataset.zoomBound === "true") return;
+      imgEl.dataset.zoomBound = "true";
+
+      imgEl.addEventListener("pointerdown", (e) => {
+        if (imgEl.classList.contains("hidden")) return;
+        lightboxZoomState.moved = false;
+        if (lightboxZoomState.scale <= 1.01) return;
+        e.preventDefault();
+        lightboxZoomState.isDragging = true;
+        lightboxZoomState.pointerId = e.pointerId;
+        lightboxZoomState.lastX = e.clientX;
+        lightboxZoomState.lastY = e.clientY;
+        try {
+          imgEl.setPointerCapture(e.pointerId);
+        } catch {}
+        applyLightboxImageTransform();
+      });
+
+      imgEl.addEventListener("pointermove", (e) => {
+        if (!lightboxZoomState.isDragging) return;
+        const dx = e.clientX - lightboxZoomState.lastX;
+        const dy = e.clientY - lightboxZoomState.lastY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+          lightboxZoomState.moved = true;
+        }
+        lightboxZoomState.lastX = e.clientX;
+        lightboxZoomState.lastY = e.clientY;
+        const maxPan = 420 * (lightboxZoomState.scale - 1);
+        lightboxZoomState.offsetX = Math.max(-maxPan, Math.min(maxPan, lightboxZoomState.offsetX + dx));
+        lightboxZoomState.offsetY = Math.max(-maxPan, Math.min(maxPan, lightboxZoomState.offsetY + dy));
+        applyLightboxImageTransform();
+      });
+
+      const endPan = () => {
+        if (!lightboxZoomState.isDragging) return;
+        lightboxZoomState.isDragging = false;
+        if (lightboxZoomState.pointerId !== null) {
+          try {
+            imgEl.releasePointerCapture(lightboxZoomState.pointerId);
+          } catch {}
+        }
+        lightboxZoomState.pointerId = null;
+        applyLightboxImageTransform();
+      };
+
+      imgEl.addEventListener("pointerup", endPan);
+      imgEl.addEventListener("pointercancel", endPan);
+      imgEl.addEventListener("click", () => {
+        if (lightboxZoomState.moved) {
+          lightboxZoomState.moved = false;
+          return;
+        }
+        if (lightboxZoomState.scale <= 1.01) {
+          setLightboxZoom(2);
+        } else {
+          resetLightboxZoom();
+        }
+      });
+      imgEl.addEventListener(
+        "wheel",
+        (e) => {
+          if (imgEl.classList.contains("hidden")) return;
+          e.preventDefault();
+          nudgeLightboxZoom(e.deltaY < 0 ? 0.25 : -0.25);
+        },
+        { passive: false }
+      );
+    }
+
+    function syncLightboxNavButtons() {
+      const prevBtn = document.getElementById("lightbox-prev-btn");
+      const nextBtn = document.getElementById("lightbox-next-btn");
+      const hasMulti = Boolean(activeLightboxGallery && Array.isArray(activeLightboxGallery.images) && activeLightboxGallery.images.length > 1);
+      [prevBtn, nextBtn].forEach((btn) => {
+        if (!btn) return;
+        btn.classList.toggle("hidden", !hasMulti);
+        btn.classList.toggle("inline-flex", hasMulti);
+      });
+    }
+
+    function openMediaLightbox({ mediaType = "image", src = "", youtubeId = "", title = "", caption = "", meta = "", gallery = null }) {
       const modal = document.getElementById("lightbox");
       const imgEl = document.getElementById("lightbox-img");
       const videoEl = document.getElementById("lightbox-video");
@@ -5234,14 +5799,25 @@
       const metaEl = document.getElementById("lightbox-meta");
       const captionEl = document.getElementById("lightbox-caption");
       const dlBtn = document.getElementById("lightbox-download-btn");
+      const zoomControls = document.getElementById("lightbox-zoom-controls");
 
       if (!modal) return;
+
+      bindLightboxZoomInteractions();
+      resetLightboxZoom();
+
+      activeLightboxGallery = gallery && Array.isArray(gallery.images) && gallery.images.length > 1 ? gallery : null;
+      syncLightboxNavButtons();
 
       // Reset all viewers first
       activeLightboxDownload = null;
       if (dlBtn) {
         dlBtn.classList.add("hidden");
         dlBtn.classList.remove("inline-flex");
+      }
+      if (zoomControls) {
+        zoomControls.classList.add("hidden");
+        zoomControls.classList.remove("inline-flex");
       }
       if (imgEl) {
         imgEl.classList.add("hidden");
@@ -5277,6 +5853,10 @@
           imgEl.src = src;
           imgEl.classList.remove("hidden");
         }
+        if (zoomControls) {
+          zoomControls.classList.remove("hidden");
+          zoomControls.classList.add("inline-flex");
+        }
         activeLightboxDownload = { url: src, title: title || "CKS-Cricket-Photo", mediaType: "image" };
       } else {
         return;
@@ -5295,6 +5875,27 @@
       modal.classList.add("flex");
     }
 
+    function stepLightboxSponsorPhoto(delta) {
+      if (!activeLightboxGallery || !Array.isArray(activeLightboxGallery.images) || activeLightboxGallery.images.length < 2) return;
+      const total = activeLightboxGallery.images.length;
+      const nextIdx = (activeLightboxGallery.index + delta + total) % total;
+      activeLightboxGallery.index = nextIdx;
+      const nextSrc = activeLightboxGallery.images[nextIdx];
+      const imgEl = document.getElementById("lightbox-img");
+      const metaEl = document.getElementById("lightbox-meta");
+      resetLightboxZoom();
+      if (imgEl && nextSrc) {
+        imgEl.src = nextSrc;
+      }
+      if (metaEl) {
+        const baseMeta = activeLightboxGallery.baseMeta ? `${activeLightboxGallery.baseMeta} · ` : "";
+        metaEl.textContent = `${baseMeta}Photo ${nextIdx + 1} of ${total}`;
+      }
+      if (activeLightboxDownload && nextSrc) {
+        activeLightboxDownload.url = nextSrc;
+      }
+    }
+
     function openCardLightbox(cardEl, caption) {
       const img = cardEl.querySelector("img");
       if (!img || img.style.display === "none") return;
@@ -5309,13 +5910,21 @@
 
     function closeLightbox() {
       activeLightboxDownload = null;
+      activeLightboxGallery = null;
+      resetLightboxZoom();
+      syncLightboxNavButtons();
       const modal = document.getElementById("lightbox");
       const videoEl = document.getElementById("lightbox-video");
       const ytFrame = document.getElementById("lightbox-youtube-frame");
       const dlBtn = document.getElementById("lightbox-download-btn");
+      const zoomControls = document.getElementById("lightbox-zoom-controls");
       if (dlBtn) {
         dlBtn.classList.add("hidden");
         dlBtn.classList.remove("inline-flex");
+      }
+      if (zoomControls) {
+        zoomControls.classList.add("hidden");
+        zoomControls.classList.remove("inline-flex");
       }
       if (videoEl) {
         videoEl.pause();
@@ -5889,6 +6498,17 @@
             window.closeOrganiserModal();
           }
         }
+        const sponCropModal = document.getElementById("sponsor-crop-modal");
+        if (sponCropModal && !sponCropModal.classList.contains("hidden") && typeof window.closeSponsorCropEditor === "function") {
+          window.closeSponsorCropEditor();
+          return;
+        }
+        if (typeof window.closeSponsorModal === "function") {
+          const sponModal = document.getElementById("sponsor-modal");
+          if (sponModal && !sponModal.classList.contains("hidden")) {
+            window.closeSponsorModal();
+          }
+        }
         if (typeof window.closeHistoryEditModal === "function") {
           const historyModal = document.getElementById("history-edit-modal");
           if (historyModal && !historyModal.classList.contains("hidden")) {
@@ -5916,6 +6536,11 @@
           if (deleteModal && !deleteModal.classList.contains("hidden")) {
             window.closeMediaDeleteModal();
           }
+        }
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        const lightboxEl = document.getElementById("lightbox");
+        if (lightboxEl && !lightboxEl.classList.contains("hidden") && activeLightboxGallery) {
+          stepLightboxSponsorPhoto(event.key === "ArrowRight" ? 1 : -1);
         }
       }
     });
@@ -6890,6 +7515,11 @@
         addOrganiserBtn.classList.toggle("hidden", !isAdminUser);
       }
 
+      const addSponsorBtn = document.getElementById("add-sponsor-btn");
+      if (addSponsorBtn) {
+        addSponsorBtn.classList.toggle("hidden", !isAdminUser);
+      }
+
       const uploadMediaBtn = document.getElementById("upload-media-btn");
       if (uploadMediaBtn) {
         uploadMediaBtn.classList.toggle("hidden", !isAdminUser);
@@ -7110,6 +7740,7 @@
             updateAdminAuthUI();
             renderTeams();
             renderOrganisers();
+            renderSponsors();
             renderTournamentHistory();
             renderPublicPublishedFixtures();
             renderCaptainsDrawStudio();
@@ -7830,6 +8461,7 @@
           updateAdminAuthUI();
           renderTeams();
           renderOrganisers();
+          renderSponsors();
           renderTournamentHistory();
           renderGalleryMedia();
           syncCoAdminLiveListener(result.user);
@@ -7850,6 +8482,7 @@
           updateAdminAuthUI();
           renderTeams();
           renderOrganisers();
+          renderSponsors();
           renderTournamentHistory();
           renderGalleryMedia();
           syncCoAdminLiveListener(null);
@@ -8212,6 +8845,7 @@
       if (!auth) return;
       closeCoAdminModal();
       closeOrganiserModal();
+      closeSponsorModal();
       closeHistoryEditModal();
       closeResetPublishedDrawModal();
       closeAdminPaymentEditModal();
@@ -9489,6 +10123,1703 @@
         handleFirestoreError(error, OperationType.WRITE, "organisers");
       } finally {
         isShufflingOrganisers = false;
+        if (shuffleBtn) shuffleBtn.disabled = false;
+      }
+    }
+
+    // ==================== SPONSORS & SUPPORTERS CAROUSEL & ADMIN STUDIO ====================
+    const SPONSOR_MAX_IMAGES = 8;
+    const SPONSOR_MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+    const SPONSOR_IMAGE_MAX_CHARS = 220000;
+    const SPONSOR_TOTAL_DATAURL_BUDGET = 700000;
+    const SPONSOR_LAST_ORDER_STORAGE_KEY = "cks_last_sponsor_order_v1";
+
+    let firestoreSponsors = [];
+    let sponsorUiOrderIds = [];
+    let hasInitialSponsorsShuffle = false;
+    let isShufflingSponsors = false;
+    let activeSponsorEditId = null;
+    let isSavingSponsor = false;
+    let pendingSponsorDeleteConfirm = false;
+    let sponsorDraftImages = []; // Array of { id, kind: 'existing' | 'new', url, previewUrl, file?, storagePath }
+    let sponsorRemovedStoragePaths = [];
+    const sponsorCardSlideIndexById = new Map();
+    let sponsorAutoSlideTimer = null;
+
+    function isSafeSponsorImageUrl(url) {
+      if (typeof url !== "string" || url.length < 10 || url.length > SPONSOR_IMAGE_MAX_CHARS) return false;
+      return /^https:\/\/.+/.test(url) || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url);
+    }
+
+    function sanitizeSponsorImagesList(rawImages) {
+      if (!Array.isArray(rawImages)) return [];
+      return rawImages
+        .filter((u) => isSafeSponsorImageUrl(u))
+        .slice(0, SPONSOR_MAX_IMAGES);
+    }
+
+    function sanitizeSponsorStoragePaths(rawPaths) {
+      if (!Array.isArray(rawPaths)) return [];
+      return rawPaths
+        .map((p) => (typeof p === "string" && p.length <= 240 && (p === "" || /^gallery-media\/[a-zA-Z0-9_\-]+\/[a-zA-Z0-9_.\-]+$/.test(p)) ? p : ""))
+        .slice(0, SPONSOR_MAX_IMAGES);
+    }
+
+    function readLastSponsorOrderIds() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(SPONSOR_LAST_ORDER_STORAGE_KEY) : null;
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string" && id.length > 0) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLastSponsorOrderIds(ids) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(SPONSOR_LAST_ORDER_STORAGE_KEY, JSON.stringify(ids));
+        }
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function syncSponsorUiOrderOnSnapshot(items) {
+      const incomingIds = items.map((item) => item.id);
+      if (incomingIds.length === 0) {
+        sponsorUiOrderIds = [];
+        return false;
+      }
+
+      if (!hasInitialSponsorsShuffle) {
+        const lastOrderIds = readLastSponsorOrderIds();
+        sponsorUiOrderIds = incomingIds.length >= 2
+          ? shuffleOrganiserIdList(incomingIds, lastOrderIds)
+          : incomingIds;
+        saveLastSponsorOrderIds(sponsorUiOrderIds);
+        hasInitialSponsorsShuffle = true;
+        return true;
+      }
+
+      const incomingSet = new Set(incomingIds);
+      const preserved = sponsorUiOrderIds.filter((id) => incomingSet.has(id));
+      const preservedSet = new Set(preserved);
+      const newlyAdded = incomingIds.filter((id) => !preservedSet.has(id));
+      sponsorUiOrderIds = [...preserved, ...newlyAdded];
+      saveLastSponsorOrderIds(sponsorUiOrderIds);
+      return false;
+    }
+
+    function getDisplayedSponsors() {
+      if (sponsorUiOrderIds.length === 0) {
+        return firestoreSponsors;
+      }
+      const byId = new Map(firestoreSponsors.map((item) => [item.id, item]));
+      const ordered = [];
+      for (const id of sponsorUiOrderIds) {
+        const match = byId.get(id);
+        if (match) {
+          ordered.push(match);
+          byId.delete(id);
+        }
+      }
+      byId.forEach((item) => ordered.push(item));
+      return ordered;
+    }
+
+    function getSponsorActiveSlideIndex(sponsorId, totalImages) {
+      if (!totalImages || totalImages <= 1) return 0;
+      const saved = sponsorCardSlideIndexById.get(sponsorId) || 0;
+      return ((saved % totalImages) + totalImages) % totalImages;
+    }
+
+    function updateSponsorCardPhotoDom(sponsorId, nextIndex) {
+      const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
+      if (!sponsor || !sponsor.images || sponsor.images.length === 0) return;
+      const total = sponsor.images.length;
+      const idx = ((nextIndex % total) + total) % total;
+      sponsorCardSlideIndexById.set(sponsorId, idx);
+      const nextSrc = sponsor.images[idx];
+
+      document.querySelectorAll(`[data-sponsor-card="${CSS.escape(sponsorId)}"]`).forEach((cardEl) => {
+        const imgEl = cardEl.querySelector("[data-sponsor-active-img]");
+        if (imgEl && imgEl.getAttribute("src") !== nextSrc) {
+          imgEl.style.opacity = "0.55";
+          imgEl.src = nextSrc;
+          requestAnimationFrame(() => {
+            imgEl.style.opacity = "1";
+          });
+        }
+        const counterEl = cardEl.querySelector("[data-sponsor-photo-counter]");
+        if (counterEl) {
+          counterEl.textContent = `${idx + 1} / ${total}`;
+        }
+        cardEl.querySelectorAll("[data-sponsor-dot-idx]").forEach((dotEl) => {
+          const dotIdx = Number(dotEl.getAttribute("data-sponsor-dot-idx"));
+          const isActive = dotIdx === idx;
+          dotEl.classList.toggle("bg-amber-400", isActive);
+          dotEl.classList.toggle("w-4", isActive);
+          dotEl.classList.toggle("bg-white/45", !isActive);
+          dotEl.classList.toggle("w-1.5", !isActive);
+          dotEl.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+      });
+    }
+
+    function stepSponsorCardPhoto(event, sponsorId, delta) {
+      if (event) event.stopPropagation();
+      const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
+      if (!sponsor || !sponsor.images || sponsor.images.length < 2) return;
+      const current = getSponsorActiveSlideIndex(sponsorId, sponsor.images.length);
+      updateSponsorCardPhotoDom(sponsorId, current + delta);
+    }
+
+    function selectSponsorCardPhoto(event, sponsorId, targetIdx) {
+      if (event) event.stopPropagation();
+      const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
+      if (!sponsor || !sponsor.images || sponsor.images.length < 2) return;
+      updateSponsorCardPhotoDom(sponsorId, targetIdx);
+    }
+
+    function openSponsorLightbox(sponsorId) {
+      const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
+      if (!sponsor || !sponsor.images || sponsor.images.length === 0) return;
+      const total = sponsor.images.length;
+      const activeIdx = getSponsorActiveSlideIndex(sponsorId, total);
+      const activeSrc = sponsor.images[activeIdx];
+      const baseMeta = sponsor.place ? `Sponsor · ${sponsor.place}` : "Official Sponsor";
+      const metaText = total > 1 ? `${baseMeta} · Photo ${activeIdx + 1} of ${total}` : baseMeta;
+
+      openMediaLightbox({
+        mediaType: "image",
+        src: activeSrc,
+        title: sponsor.sponsorName || "CKS Tournament Sponsor",
+        caption: sponsor.caption || "",
+        meta: metaText,
+        gallery: total > 1 ? { images: sponsor.images.slice(), index: activeIdx, baseMeta } : null
+      });
+    }
+
+    function buildSponsorSlideHtml(sponsor, isClone = false) {
+      const safeId = escapeHtml(sponsor.id || "");
+      const safeName = escapeHtml(sponsor.sponsorName || "Valued Sponsor");
+      const safePlace = escapeHtml(sponsor.place || "");
+      const safeCaption = escapeHtml(sponsor.caption || "");
+      const images = Array.isArray(sponsor.images) ? sponsor.images : [];
+      const total = images.length;
+      const activeIdx = getSponsorActiveSlideIndex(sponsor.id, total);
+      const activeUrl = total > 0 ? escapeHtml(images[activeIdx]) : "";
+      const cloneAttr = isClone ? ' aria-hidden="true"' : "";
+      const tabAttr = isClone ? ' tabindex="-1"' : "";
+      const cloneClass = isClone ? " sponsor-slide-clone" : "";
+
+      const editBtnHtml = isAdminUser
+        ? `<button type="button"${tabAttr}
+                   onclick="event.stopPropagation(); openSponsorModal('${safeId}')"
+                   title="Edit ${safeName}"
+                   aria-label="Edit ${safeName}"
+                   class="absolute top-2.5 right-2.5 z-20 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-md backdrop-blur-sm transition hover:border-amber-300 hover:bg-amber-500 hover:text-slate-950">
+             ${getEditPencilSvgIcon()}
+           </button>`
+        : "";
+
+      const multiControlsHtml = total > 1
+        ? `
+          <button type="button"${tabAttr}
+                  onclick="stepSponsorCardPhoto(event, '${safeId}', -1)"
+                  aria-label="Previous photo of ${safeName}"
+                  class="absolute left-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button"${tabAttr}
+                  onclick="stepSponsorCardPhoto(event, '${safeId}', 1)"
+                  aria-label="Next photo of ${safeName}"
+                  class="absolute right-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2">
+            <div class="pointer-events-auto flex items-center gap-1">
+              ${images
+                .map((_, i) => {
+                  const isActive = i === activeIdx;
+                  return `<button type="button"${tabAttr}
+                                  data-sponsor-dot-idx="${i}"
+                                  onclick="selectSponsorCardPhoto(event, '${safeId}', ${i})"
+                                  aria-label="Show photo ${i + 1} of ${total}"
+                                  aria-current="${isActive ? "true" : "false"}"
+                                  class="h-1.5 rounded-full transition-all duration-200 ${isActive ? "w-4 bg-amber-400" : "w-1.5 bg-white/45 hover:bg-white/80"}"></button>`;
+                })
+                .join("")}
+            </div>
+            <span data-sponsor-photo-counter class="text-[10px] font-bold tabular-nums text-amber-200/95">
+              ${activeIdx + 1} / ${total}
+            </span>
+          </div>
+        `
+        : `<div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/60 to-transparent"></div>`;
+
+      const photoFrameHtml = activeUrl
+        ? `<div onclick="openSponsorLightbox('${safeId}')"
+                class="group relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-slate-950">
+             <img data-sponsor-active-img
+                  src="${activeUrl}"
+                  alt="${safeName}${safePlace ? ` — ${safePlace}` : ""}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
+                  class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+             <div class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-500/15 px-4 text-center">
+               <span class="font-display text-2xl tracking-wider text-amber-300">${escapeHtml(getOrganiserInitials(sponsor.sponsorName))}</span>
+               <span class="mt-1 text-[11px] font-semibold text-slate-400">${safeName}</span>
+             </div>
+             ${editBtnHtml}
+             ${multiControlsHtml}
+           </div>`
+        : `<div class="relative flex aspect-[16/10] w-full flex-col items-center justify-center bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-500/15 px-4 text-center">
+             ${editBtnHtml}
+             <span class="font-display text-3xl tracking-wider text-amber-300">${escapeHtml(getOrganiserInitials(sponsor.sponsorName))}</span>
+           </div>`;
+
+      return `
+        <div class="sponsor-slide${cloneClass}"${cloneAttr}>
+          <article data-sponsor-card="${safeId}"
+                   class="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-b from-slate-900/95 to-slate-950 text-left shadow-xl shadow-black/40 transition duration-200 hover:border-amber-400/60 hover:shadow-amber-500/10">
+            <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-amber-400/75 to-transparent" aria-hidden="true"></div>
+            ${photoFrameHtml}
+            <div class="flex flex-1 flex-col justify-between p-4">
+              <div>
+                <h3 class="truncate text-sm font-extrabold tracking-tight text-white sm:text-base" title="${safeName}">
+                  ${safeName}
+                </h3>
+                <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-amber-300/95">
+                  <span class="inline-flex min-w-0 items-center gap-1 truncate">
+                    <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span class="truncate">${safePlace}</span>
+                  </span>
+                  ${total > 1 ? `<span class="text-slate-600" aria-hidden="true">·</span><span class="tabular-nums text-emerald-300/90">${total} Photos</span>` : ""}
+                </div>
+                ${
+                  safeCaption
+                    ? `<p class="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-300" title="${safeCaption}">${safeCaption}</p>`
+                    : ""
+                }
+              </div>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2.5 text-[11px]">
+                <span class="font-medium text-slate-400">Official CKS Supporter</span>
+                <button type="button"${tabAttr}
+                        onclick="openSponsorLightbox('${safeId}')"
+                        class="font-bold text-amber-300 transition hover:text-amber-200">
+                  ${total > 1 ? "View Photos →" : "View Photo →"}
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function restartSponsorsTrackAnimation(track) {
+      if (!track || track.classList.contains("sponsors-track-static")) return;
+      track.style.animation = "none";
+      void track.offsetWidth;
+      track.style.animation = "";
+    }
+
+    function syncSponsorsAutoPhotoSlideshow() {
+      if (sponsorAutoSlideTimer) {
+        clearInterval(sponsorAutoSlideTimer);
+        sponsorAutoSlideTimer = null;
+      }
+    }
+
+    function renderSponsors() {
+      const carousel = document.getElementById("sponsors-carousel");
+      const track = document.getElementById("sponsors-track");
+      const shuffleBtn = document.getElementById("shuffle-sponsors-btn");
+      if (!track) return;
+
+      const list = getDisplayedSponsors();
+      const count = list.length;
+      track.style.setProperty("--sponsor-count", String(Math.max(count, 1)));
+
+      if (shuffleBtn) {
+        shuffleBtn.classList.add("hidden");
+        shuffleBtn.classList.remove("inline-flex");
+      }
+
+      track.classList.add("sponsors-track-static");
+
+      if (count === 0) {
+        if (isAdminUser) {
+          if (carousel) carousel.classList.remove("hidden");
+          track.innerHTML = `<div class="mx-auto w-full max-w-lg rounded-2xl border border-dashed border-amber-500/40 bg-slate-950/70 px-6 py-8 text-center">
+               <p class="text-sm font-extrabold text-white">Showcase Our Esteemed Sponsors &amp; Supporters</p>
+               <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Add single or multiple sponsorship photos along with Sponsor Name, Place, and Caption.</p>
+               <button type="button"
+                       onclick="openSponsorModal()"
+                       class="gold-gradient mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/25 transition hover:brightness-110">
+                 + Add First Sponsor
+               </button>
+             </div>`;
+        } else {
+          if (carousel) carousel.classList.add("hidden");
+          track.innerHTML = "";
+        }
+      } else {
+        if (carousel) carousel.classList.remove("hidden");
+        track.innerHTML = list.map((s) => buildSponsorSlideHtml(s, false)).join("");
+      }
+
+      syncSponsorsAutoPhotoSlideshow();
+    }
+
+    const sponsorsTabletMql = window.matchMedia("(min-width: 640px)");
+    const sponsorsDesktopMql = window.matchMedia("(min-width: 1024px)");
+    const handleSponsorsBreakpointChange = () => {
+      const track = document.getElementById("sponsors-track");
+      restartSponsorsTrackAnimation(track);
+    };
+    [sponsorsTabletMql, sponsorsDesktopMql].forEach((mql) => {
+      if (typeof mql.addEventListener === "function") {
+        mql.addEventListener("change", handleSponsorsBreakpointChange);
+      } else if (typeof mql.addListener === "function") {
+        mql.addListener(handleSponsorsBreakpointChange);
+      }
+    });
+
+    (function bindSponsorsSlideshowHold() {
+      const carousel = document.getElementById("sponsors-carousel");
+      if (!carousel || carousel.dataset.holdBound === "true") return;
+      carousel.dataset.holdBound = "true";
+
+      let heldScrollY = 0;
+
+      const holdSlideshow = () => {
+        carousel.classList.add("is-held");
+        heldScrollY = window.scrollY;
+      };
+
+      const releaseSlideshow = () => {
+        if (carousel.classList.contains("is-held")) {
+          carousel.classList.remove("is-held");
+        }
+        if (document.activeElement && carousel.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      };
+
+      carousel.addEventListener("click", (event) => {
+        if (event.target.closest(".sponsor-slide")) {
+          holdSlideshow();
+        }
+      });
+
+      carousel.addEventListener("mouseleave", () => {
+        releaseSlideshow();
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!carousel.contains(event.target)) {
+          releaseSlideshow();
+        }
+      }, { passive: true });
+
+      window.addEventListener("scroll", () => {
+        if (carousel.classList.contains("is-held") && Math.abs(window.scrollY - heldScrollY) >= 30) {
+          releaseSlideshow();
+        }
+      }, { passive: true });
+
+      if (typeof IntersectionObserver === "function") {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) {
+            releaseSlideshow();
+          }
+        }, { threshold: 0.1 });
+        observer.observe(carousel);
+      }
+    })();
+
+    function showSponsorFeedback(msg) {
+      const fb = document.getElementById("sponsor-form-feedback");
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.classList.remove("hidden");
+    }
+
+    function clearSponsorFeedback() {
+      const fb = document.getElementById("sponsor-form-feedback");
+      if (!fb) return;
+      fb.textContent = "";
+      fb.classList.add("hidden");
+    }
+
+    function setSponsorUploadProgress(visible, pct = 0, label = "") {
+      const wrap = document.getElementById("sponsor-upload-progress-wrap");
+      const bar = document.getElementById("sponsor-upload-progress-bar");
+      const pctEl = document.getElementById("sponsor-upload-progress-pct");
+      const labelEl = document.getElementById("sponsor-upload-progress-label");
+      if (!wrap) return;
+      wrap.classList.toggle("hidden", !visible);
+      if (visible) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        if (bar) bar.style.width = `${clamped}%`;
+        if (pctEl) pctEl.textContent = `${clamped}%`;
+        if (labelEl && label) labelEl.textContent = label;
+      }
+    }
+
+    function updateSponsorCaptionCounter() {
+      const input = document.getElementById("sponsor-caption-input");
+      const counter = document.getElementById("sponsor-caption-counter");
+      if (!input || !counter) return;
+      counter.textContent = `${String(input.value || "").length} / 240`;
+    }
+
+    const SPONSOR_CROP_PREVIEW_W = 960;
+    const SPONSOR_CROP_PREVIEW_H = 600;
+    const SPONSOR_CROP_EXPORT_W = 1280;
+    const SPONSOR_CROP_EXPORT_H = 800;
+
+    let sponsorCropDraftId = null;
+    let sponsorCropImg = null;
+    let sponsorCropObjectUrl = null;
+    let sponsorCropPendingReplaceFile = null;
+    const sponsorCropState = {
+      fitMode: "cover", // "cover" (Fill & Crop) | "contain" (Fit Full Photo)
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      rotation: 0, // 0, 90, 180, 270
+      flipH: false,
+      isTainted: false,
+      activePointers: new Map(),
+      lastPinchDist: 0,
+      lastSingleX: 0,
+      lastSingleY: 0
+    };
+
+    function releaseSponsorCropObjectUrl() {
+      if (sponsorCropObjectUrl) {
+        try {
+          URL.revokeObjectURL(sponsorCropObjectUrl);
+        } catch {}
+        sponsorCropObjectUrl = null;
+      }
+    }
+
+    function showSponsorCropFeedback(msg) {
+      const el = document.getElementById("sponsor-crop-feedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function clearSponsorCropFeedback() {
+      const el = document.getElementById("sponsor-crop-feedback");
+      if (!el) return;
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function setSponsorCropLoading(visible) {
+      const el = document.getElementById("sponsor-crop-loading");
+      if (el) el.classList.toggle("hidden", !visible);
+    }
+
+    function getSponsorCropMetrics(canvasW = SPONSOR_CROP_PREVIEW_W, canvasH = SPONSOR_CROP_PREVIEW_H) {
+      if (!sponsorCropImg) return null;
+      const nw = sponsorCropImg.naturalWidth || sponsorCropImg.width || 1;
+      const nh = sponsorCropImg.naturalHeight || sponsorCropImg.height || 1;
+      const isSwapped = sponsorCropState.rotation === 90 || sponsorCropState.rotation === 270;
+      const rotW = isSwapped ? nh : nw;
+      const rotH = isSwapped ? nw : nh;
+      const baseScale =
+        sponsorCropState.fitMode === "contain"
+          ? Math.min(canvasW / rotW, canvasH / rotH)
+          : Math.max(canvasW / rotW, canvasH / rotH);
+      const drawScale = baseScale * sponsorCropState.zoom;
+      const drawW = rotW * drawScale;
+      const drawH = rotH * drawScale;
+      const maxOffsetX =
+        sponsorCropState.fitMode === "contain"
+          ? Math.max(canvasW * 0.42, Math.abs(drawW - canvasW) / 2)
+          : Math.max(0, (drawW - canvasW) / 2);
+      const maxOffsetY =
+        sponsorCropState.fitMode === "contain"
+          ? Math.max(canvasH * 0.42, Math.abs(drawH - canvasH) / 2)
+          : Math.max(0, (drawH - canvasH) / 2);
+      return { nw, nh, rotW, rotH, baseScale, drawScale, drawW, drawH, maxOffsetX, maxOffsetY };
+    }
+
+    function clampSponsorCropOffsets() {
+      const m = getSponsorCropMetrics(SPONSOR_CROP_PREVIEW_W, SPONSOR_CROP_PREVIEW_H);
+      if (!m) return null;
+      sponsorCropState.offsetX = Math.max(-m.maxOffsetX, Math.min(m.maxOffsetX, sponsorCropState.offsetX));
+      sponsorCropState.offsetY = Math.max(-m.maxOffsetY, Math.min(m.maxOffsetY, sponsorCropState.offsetY));
+      return m;
+    }
+
+    function syncSponsorCropControlsUi() {
+      const coverBtn = document.getElementById("sponsor-crop-mode-cover");
+      const containBtn = document.getElementById("sponsor-crop-mode-contain");
+      const slider = document.getElementById("sponsor-crop-zoom-slider");
+      const zoomLabel = document.getElementById("sponsor-crop-zoom-value");
+      const flipBtn = document.getElementById("sponsor-crop-flip-btn");
+      const applyBtn = document.getElementById("sponsor-crop-apply-btn");
+
+      const isCover = sponsorCropState.fitMode === "cover";
+      if (coverBtn) {
+        coverBtn.className = isCover
+          ? "gold-gradient rounded-lg px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-slate-950 shadow-sm transition"
+          : "rounded-lg px-3 py-1.5 text-[11px] font-bold whitespace-nowrap text-slate-300 transition hover:bg-slate-800 hover:text-white";
+      }
+      if (containBtn) {
+        containBtn.className = !isCover
+          ? "gold-gradient rounded-lg px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-slate-950 shadow-sm transition"
+          : "rounded-lg px-3 py-1.5 text-[11px] font-bold whitespace-nowrap text-slate-300 transition hover:bg-slate-800 hover:text-white";
+      }
+      if (slider) {
+        slider.min = isCover ? "1" : "0.75";
+        slider.max = "3.5";
+        slider.value = String(sponsorCropState.zoom);
+      }
+      if (zoomLabel) {
+        zoomLabel.textContent = `${sponsorCropState.zoom.toFixed(2)}×`;
+      }
+      if (flipBtn) {
+        flipBtn.classList.toggle("border-amber-400", sponsorCropState.flipH);
+        flipBtn.classList.toggle("text-amber-300", sponsorCropState.flipH);
+      }
+      if (applyBtn) {
+        applyBtn.disabled = !sponsorCropImg || sponsorCropState.isTainted;
+      }
+    }
+
+    function renderSponsorCropOnCanvas(ctx, canvasW, canvasH, offsetScale = 1) {
+      if (!ctx || !sponsorCropImg) return;
+      const m = getSponsorCropMetrics(canvasW, canvasH);
+      if (!m) return;
+
+      ctx.save();
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      ctx.fillStyle = "#0b1220";
+      ctx.fillRect(0, 0, canvasW, canvasH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      // In Fit Full Photo (contain) mode, paint a subtle blurred color-matched ambient backdrop
+      if (sponsorCropState.fitMode === "contain") {
+        const bgScale = Math.max(canvasW / m.rotW, canvasH / m.rotH) * 1.12;
+        const bgRawW = m.nw * bgScale;
+        const bgRawH = m.nh * bgScale;
+        ctx.save();
+        try {
+          ctx.filter = "blur(26px) brightness(0.42) saturate(1.15)";
+        } catch {}
+        ctx.translate(canvasW / 2, canvasH / 2);
+        ctx.rotate((sponsorCropState.rotation * Math.PI) / 180);
+        if (sponsorCropState.flipH) ctx.scale(-1, 1);
+        ctx.drawImage(sponsorCropImg, -bgRawW / 2, -bgRawH / 2, bgRawW, bgRawH);
+        ctx.restore();
+
+        // Darken softly so the full poster stands out sharply
+        const grad = ctx.createRadialGradient(
+          canvasW / 2,
+          canvasH / 2,
+          Math.min(canvasW, canvasH) * 0.25,
+          canvasW / 2,
+          canvasH / 2,
+          Math.max(canvasW, canvasH) * 0.72
+        );
+        grad.addColorStop(0, "rgba(7, 11, 20, 0.16)");
+        grad.addColorStop(1, "rgba(7, 11, 20, 0.56)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvasW, canvasH);
+      }
+
+      const cx = canvasW / 2 + sponsorCropState.offsetX * offsetScale;
+      const cy = canvasH / 2 + sponsorCropState.offsetY * offsetScale;
+      const rawDrawW = m.nw * m.drawScale;
+      const rawDrawH = m.nh * m.drawScale;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((sponsorCropState.rotation * Math.PI) / 180);
+      if (sponsorCropState.flipH) ctx.scale(-1, 1);
+      if (sponsorCropState.fitMode === "contain") {
+        ctx.shadowColor = "rgba(0, 0, 0, 0.52)";
+        ctx.shadowBlur = Math.round(22 * offsetScale);
+      }
+      ctx.drawImage(sponsorCropImg, -rawDrawW / 2, -rawDrawH / 2, rawDrawW, rawDrawH);
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawSponsorCropPreview() {
+      const canvas = document.getElementById("sponsor-crop-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      if (!sponsorCropImg) {
+        ctx.fillStyle = "#0b1220";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        syncSponsorCropControlsUi();
+        return;
+      }
+      clampSponsorCropOffsets();
+      renderSponsorCropOnCanvas(ctx, canvas.width, canvas.height, 1);
+      syncSponsorCropControlsUi();
+    }
+
+    function setSponsorCropFitMode(mode) {
+      const nextMode = mode === "contain" ? "contain" : "cover";
+      sponsorCropState.fitMode = nextMode;
+      const minZoom = nextMode === "contain" ? 0.75 : 1;
+      sponsorCropState.zoom = Math.max(minZoom, 1);
+      sponsorCropState.offsetX = 0;
+      sponsorCropState.offsetY = 0;
+      if (nextMode === "cover") {
+        const m = getSponsorCropMetrics(SPONSOR_CROP_PREVIEW_W, SPONSOR_CROP_PREVIEW_H);
+        if (m && m.rotH > m.rotW * 1.1) {
+          sponsorCropState.offsetY = m.maxOffsetY * 0.55;
+        }
+      }
+      drawSponsorCropPreview();
+    }
+
+    function setSponsorCropZoom(val) {
+      if (!sponsorCropImg) return;
+      const minZoom = sponsorCropState.fitMode === "contain" ? 0.75 : 1;
+      const nextZoom = Math.max(minZoom, Math.min(3.5, Number(val) || 1));
+      const prevZoom = sponsorCropState.zoom || 1;
+      const ratio = nextZoom / prevZoom;
+      sponsorCropState.zoom = nextZoom;
+      sponsorCropState.offsetX *= ratio;
+      sponsorCropState.offsetY *= ratio;
+      drawSponsorCropPreview();
+    }
+
+    function nudgeSponsorCropZoom(delta) {
+      setSponsorCropZoom((sponsorCropState.zoom || 1) + delta);
+    }
+
+    function alignSponsorCrop(verticalPos) {
+      if (!sponsorCropImg) return;
+      const m = getSponsorCropMetrics(SPONSOR_CROP_PREVIEW_W, SPONSOR_CROP_PREVIEW_H);
+      if (!m) return;
+      if (verticalPos === "top") {
+        sponsorCropState.offsetY = (m.drawH - SPONSOR_CROP_PREVIEW_H) / 2;
+      } else if (verticalPos === "bottom") {
+        sponsorCropState.offsetY = -(m.drawH - SPONSOR_CROP_PREVIEW_H) / 2;
+      } else {
+        sponsorCropState.offsetX = 0;
+        sponsorCropState.offsetY = 0;
+      }
+      drawSponsorCropPreview();
+    }
+
+    function rotateSponsorCrop(deltaDeg) {
+      if (!sponsorCropImg) return;
+      sponsorCropState.rotation = ((sponsorCropState.rotation + deltaDeg) % 360 + 360) % 360;
+      sponsorCropState.offsetX = 0;
+      sponsorCropState.offsetY = 0;
+      drawSponsorCropPreview();
+    }
+
+    function toggleSponsorCropFlip() {
+      if (!sponsorCropImg) return;
+      sponsorCropState.flipH = !sponsorCropState.flipH;
+      drawSponsorCropPreview();
+    }
+
+    function resetSponsorCropState() {
+      sponsorCropState.fitMode = "cover";
+      sponsorCropState.zoom = 1;
+      sponsorCropState.offsetX = 0;
+      sponsorCropState.offsetY = 0;
+      sponsorCropState.rotation = 0;
+      sponsorCropState.flipH = false;
+      const m = getSponsorCropMetrics(SPONSOR_CROP_PREVIEW_W, SPONSOR_CROP_PREVIEW_H);
+      if (m && m.rotH > m.rotW * 1.1) {
+        sponsorCropState.offsetY = m.maxOffsetY * 0.55;
+      }
+      drawSponsorCropPreview();
+    }
+
+    function bindSponsorCropPointerEvents() {
+      const canvas = document.getElementById("sponsor-crop-canvas");
+      if (!canvas || canvas.dataset.cropBound === "true") return;
+      canvas.dataset.cropBound = "true";
+
+      const getPinchDistance = () => {
+        const pts = Array.from(sponsorCropState.activePointers.values());
+        if (pts.length < 2) return 0;
+        return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!sponsorCropImg) return;
+        e.preventDefault();
+        sponsorCropState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (sponsorCropState.activePointers.size === 1) {
+          sponsorCropState.lastSingleX = e.clientX;
+          sponsorCropState.lastSingleY = e.clientY;
+        } else if (sponsorCropState.activePointers.size === 2) {
+          sponsorCropState.lastPinchDist = getPinchDistance();
+        }
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch {}
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!sponsorCropImg || !sponsorCropState.activePointers.has(e.pointerId)) return;
+        e.preventDefault();
+        sponsorCropState.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (sponsorCropState.activePointers.size === 1) {
+          const rect = canvas.getBoundingClientRect();
+          if (!rect.width) return;
+          const ratio = canvas.width / rect.width;
+          const dx = (e.clientX - sponsorCropState.lastSingleX) * ratio;
+          const dy = (e.clientY - sponsorCropState.lastSingleY) * ratio;
+          sponsorCropState.lastSingleX = e.clientX;
+          sponsorCropState.lastSingleY = e.clientY;
+          sponsorCropState.offsetX += dx;
+          sponsorCropState.offsetY += dy;
+          drawSponsorCropPreview();
+        } else if (sponsorCropState.activePointers.size >= 2) {
+          const dist = getPinchDistance();
+          if (sponsorCropState.lastPinchDist > 0 && dist > 0) {
+            const scaleFactor = dist / sponsorCropState.lastPinchDist;
+            setSponsorCropZoom(sponsorCropState.zoom * scaleFactor);
+          }
+          sponsorCropState.lastPinchDist = dist;
+        }
+      });
+
+      const endPointer = (e) => {
+        sponsorCropState.activePointers.delete(e.pointerId);
+        try {
+          canvas.releasePointerCapture(e.pointerId);
+        } catch {}
+        if (sponsorCropState.activePointers.size === 1) {
+          const [remaining] = Array.from(sponsorCropState.activePointers.values());
+          sponsorCropState.lastSingleX = remaining.x;
+          sponsorCropState.lastSingleY = remaining.y;
+          sponsorCropState.lastPinchDist = 0;
+        } else if (sponsorCropState.activePointers.size === 0) {
+          sponsorCropState.lastPinchDist = 0;
+        }
+      };
+
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          if (!sponsorCropImg) return;
+          e.preventDefault();
+          nudgeSponsorCropZoom(e.deltaY < 0 ? 0.12 : -0.12);
+        },
+        { passive: false }
+      );
+    }
+
+    function loadSponsorCropImageFromSource({ file = null, url = "" }) {
+      return new Promise((resolve, reject) => {
+        releaseSponsorCropObjectUrl();
+        if (file) {
+          const objectUrl = URL.createObjectURL(file);
+          sponsorCropObjectUrl = objectUrl;
+          const img = new Image();
+          img.onload = () => resolve({ img, isTainted: false });
+          img.onerror = () => reject(new Error("Could not load selected image."));
+          img.src = objectUrl;
+          return;
+        }
+
+        if (!url) {
+          reject(new Error("No image source available."));
+          return;
+        }
+
+        if (url.startsWith("data:image/") || url.startsWith("blob:")) {
+          const img = new Image();
+          img.onload = () => resolve({ img, isTainted: false });
+          img.onerror = () => reject(new Error("Could not load saved image."));
+          img.src = url;
+          return;
+        }
+
+        // Try CORS-enabled load first so Firebase Storage images can be cropped & re-exported directly
+        const corsImg = new Image();
+        corsImg.crossOrigin = "anonymous";
+        corsImg.onload = () => resolve({ img: corsImg, isTainted: false });
+        corsImg.onerror = () => {
+          // Fallback to preview-only load and invite admin to replace with local file
+          const fallbackImg = new Image();
+          fallbackImg.onload = () => resolve({ img: fallbackImg, isTainted: true });
+          fallbackImg.onerror = () => reject(new Error("Could not load remote image for editing."));
+          fallbackImg.src = url;
+        };
+        corsImg.src = url;
+      });
+    }
+
+    async function openSponsorCropEditor(draftId) {
+      const draft = sponsorDraftImages.find((item) => item.id === draftId);
+      if (!draft) return;
+
+      bindSponsorCropPointerEvents();
+      clearSponsorCropFeedback();
+      sponsorCropDraftId = draftId;
+      sponsorCropImg = null;
+      sponsorCropPendingReplaceFile = null;
+      sponsorCropState.activePointers.clear();
+      sponsorCropState.isTainted = false;
+
+      const idx = sponsorDraftImages.findIndex((item) => item.id === draftId);
+      const titleEl = document.getElementById("sponsor-crop-modal-title");
+      if (titleEl) {
+        titleEl.textContent = `Crop, Zoom & Align · Photo ${idx + 1}`;
+      }
+
+      const modal = document.getElementById("sponsor-crop-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      setSponsorCropLoading(true);
+      syncSponsorCropControlsUi();
+
+      try {
+        const sourceFile = draft.rawFile || (draft.kind === "new" ? draft.file : null);
+        const sourceUrl = draft.rawUrl || draft.url || draft.previewUrl || "";
+        const loaded = await loadSponsorCropImageFromSource({ file: sourceFile, url: sourceUrl });
+        if (sponsorCropDraftId !== draftId) return; // Closed while loading
+        sponsorCropImg = loaded.img;
+        sponsorCropState.isTainted = loaded.isTainted;
+
+        if (draft.cropState) {
+          sponsorCropState.fitMode = draft.cropState.fitMode === "contain" ? "contain" : "cover";
+          sponsorCropState.zoom = Number(draft.cropState.zoom) || 1;
+          sponsorCropState.offsetX = Number(draft.cropState.offsetX) || 0;
+          sponsorCropState.offsetY = Number(draft.cropState.offsetY) || 0;
+          sponsorCropState.rotation = Number(draft.cropState.rotation) || 0;
+          sponsorCropState.flipH = Boolean(draft.cropState.flipH);
+        } else {
+          resetSponsorCropState();
+        }
+
+        if (loaded.isTainted) {
+          showSponsorCropFeedback(
+            "This previously uploaded cloud photo is protected by browser security rules from direct re-export. Click 'Replace Photo' above to pick the image from your device and crop/align it cleanly."
+          );
+        }
+        drawSponsorCropPreview();
+      } catch (err) {
+        showSponsorCropFeedback(err?.message || "Could not open this photo for editing. Try clicking 'Replace Photo' to choose a local image.");
+      } finally {
+        setSponsorCropLoading(false);
+        syncSponsorCropControlsUi();
+      }
+    }
+
+    async function handleSponsorCropReplaceFile(event) {
+      const input = event?.target;
+      const file = input?.files?.[0];
+      if (input) input.value = "";
+      if (!file || !sponsorCropDraftId) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        showSponsorCropFeedback("Please select a valid JPG, PNG, or WebP image file.");
+        return;
+      }
+      if (file.size > SPONSOR_MAX_IMAGE_BYTES) {
+        showSponsorCropFeedback("Image must be under 10 MB.");
+        return;
+      }
+
+      const draft = sponsorDraftImages.find((item) => item.id === sponsorCropDraftId);
+      if (!draft) return;
+
+      clearSponsorCropFeedback();
+      setSponsorCropLoading(true);
+      try {
+        const loaded = await loadSponsorCropImageFromSource({ file });
+        sponsorCropPendingReplaceFile = file;
+        sponsorCropImg = loaded.img;
+        sponsorCropState.isTainted = false;
+        resetSponsorCropState();
+        drawSponsorCropPreview();
+      } catch (err) {
+        showSponsorCropFeedback(err?.message || "Could not read replacement image.");
+      } finally {
+        setSponsorCropLoading(false);
+        syncSponsorCropControlsUi();
+      }
+    }
+
+    async function applySponsorCropEdit() {
+      if (!sponsorCropDraftId || !sponsorCropImg || sponsorCropState.isTainted) return;
+      const draft = sponsorDraftImages.find((item) => item.id === sponsorCropDraftId);
+      if (!draft) {
+        closeSponsorCropEditor();
+        return;
+      }
+
+      const applyBtn = document.getElementById("sponsor-crop-apply-btn");
+      if (applyBtn) {
+        applyBtn.disabled = true;
+        applyBtn.textContent = "Applying...";
+      }
+
+      try {
+        clampSponsorCropOffsets();
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = SPONSOR_CROP_EXPORT_W;
+        exportCanvas.height = SPONSOR_CROP_EXPORT_H;
+        const ectx = exportCanvas.getContext("2d");
+        if (!ectx) throw new Error("Canvas context unavailable.");
+
+        renderSponsorCropOnCanvas(
+          ectx,
+          SPONSOR_CROP_EXPORT_W,
+          SPONSOR_CROP_EXPORT_H,
+          SPONSOR_CROP_EXPORT_W / SPONSOR_CROP_PREVIEW_W
+        );
+
+        const blob = await new Promise((resolve, reject) => {
+          exportCanvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error("Could not export cropped photo."))),
+            "image/jpeg",
+            0.9
+          );
+        });
+
+        const croppedFile = new File([blob], `sponsor-aligned-${Date.now()}.jpg`, {
+          type: "image/jpeg"
+        });
+        const newPreviewUrl = URL.createObjectURL(croppedFile);
+
+        if (draft.kind === "existing" && draft.storagePath) {
+          sponsorRemovedStoragePaths.push(draft.storagePath);
+          draft.storagePath = "";
+        }
+        if (draft.previewUrl && draft.previewUrl.startsWith("blob:")) {
+          try {
+            URL.revokeObjectURL(draft.previewUrl);
+          } catch {}
+        }
+
+        if (sponsorCropPendingReplaceFile) {
+          draft.rawFile = sponsorCropPendingReplaceFile;
+          draft.rawUrl = "";
+        } else {
+          if (!draft.rawFile && draft.file) {
+            draft.rawFile = draft.file;
+          }
+          if (!draft.rawUrl && draft.kind === "existing" && draft.url) {
+            draft.rawUrl = draft.url;
+          }
+        }
+
+        draft.kind = "new";
+        draft.url = "";
+        draft.file = croppedFile;
+        draft.previewUrl = newPreviewUrl;
+        draft.isEdited = true;
+        draft.cropState = {
+          fitMode: sponsorCropState.fitMode,
+          zoom: sponsorCropState.zoom,
+          offsetX: sponsorCropState.offsetX,
+          offsetY: sponsorCropState.offsetY,
+          rotation: sponsorCropState.rotation,
+          flipH: sponsorCropState.flipH
+        };
+
+        renderSponsorDraftImagesPreview();
+        closeSponsorCropEditor();
+        showToast("Photo crop & alignment applied!", "success");
+      } catch (err) {
+        showSponsorCropFeedback(err?.message || "Could not apply crop. Try choosing 'Replace Photo' with a local image.");
+      } finally {
+        if (applyBtn) {
+          applyBtn.disabled = false;
+          applyBtn.textContent = "Apply Crop & Alignment";
+        }
+      }
+    }
+
+    function closeSponsorCropEditor() {
+      sponsorCropDraftId = null;
+      sponsorCropImg = null;
+      sponsorCropPendingReplaceFile = null;
+      sponsorCropState.activePointers.clear();
+      sponsorCropState.isTainted = false;
+      releaseSponsorCropObjectUrl();
+      clearSponsorCropFeedback();
+      setSponsorCropLoading(false);
+      const modal = document.getElementById("sponsor-crop-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function revokeSponsorDraftPreviewUrls() {
+      closeSponsorCropEditor();
+      for (const item of sponsorDraftImages) {
+        if (item.previewUrl && item.previewUrl.startsWith("blob:")) {
+          try {
+            URL.revokeObjectURL(item.previewUrl);
+          } catch {}
+        }
+      }
+    }
+
+    function renderSponsorDraftImagesPreview() {
+      const grid = document.getElementById("sponsor-images-preview-grid");
+      const countLabel = document.getElementById("sponsor-images-count-label");
+      const dropzone = document.getElementById("sponsor-dropzone");
+      const count = sponsorDraftImages.length;
+
+      if (countLabel) {
+        countLabel.textContent = `${count} / ${SPONSOR_MAX_IMAGES} photo${count === 1 ? "" : "s"}`;
+      }
+      if (dropzone) {
+        dropzone.classList.toggle("opacity-60", count >= SPONSOR_MAX_IMAGES);
+      }
+      if (!grid) return;
+
+      if (count === 0) {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      grid.innerHTML = sponsorDraftImages
+        .map((item, idx) => {
+          const safeUrl = escapeHtml(item.previewUrl || item.url || "");
+          const safeDraftId = escapeHtml(item.id);
+          return `
+            <div class="group relative flex flex-col overflow-hidden rounded-xl border ${item.isEdited ? "border-emerald-400/55" : "border-slate-700/90"} bg-slate-950">
+              <div onclick="openSponsorCropEditor('${safeDraftId}')"
+                   title="Click to crop, zoom & align photo ${idx + 1}"
+                   class="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-slate-900">
+                <img src="${safeUrl}" alt="Sponsor photo ${idx + 1}" class="h-full w-full object-cover transition duration-200 group-hover:scale-[1.03]" />
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/75 to-transparent"></div>
+                <div class="absolute top-1.5 left-1.5 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-amber-300 backdrop-blur-sm">
+                  ${idx === 0 ? "1 · Main" : String(idx + 1)}
+                </div>
+                ${
+                  item.isEdited
+                    ? `<span class="absolute bottom-1.5 left-1.5 rounded bg-emerald-500/90 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950">Aligned</span>`
+                    : ""
+                }
+                <button type="button"
+                        onclick="event.stopPropagation(); removeSponsorDraftImage('${safeDraftId}')"
+                        aria-label="Remove photo ${idx + 1}"
+                        title="Remove photo"
+                        class="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-950/85 text-[11px] font-bold text-slate-200 backdrop-blur-sm transition hover:bg-red-600 hover:text-white">
+                  ✕
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-1 border-t border-slate-800 bg-slate-950/95 px-1.5 py-1.5">
+                <button type="button"
+                        onclick="openSponsorCropEditor('${safeDraftId}')"
+                        class="inline-flex flex-1 items-center justify-center gap-1 rounded-md border border-amber-400/35 bg-amber-500/15 px-2 py-1 text-[10px] font-extrabold whitespace-nowrap text-amber-300 transition hover:bg-amber-500 hover:text-slate-950">
+                  <svg viewBox="0 0 24 24" class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path>
+                    <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path>
+                  </svg>
+                  <span>Crop &amp; Align</span>
+                </button>
+                ${
+                  count > 1
+                    ? `<div class="flex shrink-0 items-center gap-0.5">
+                         <button type="button"
+                                 onclick="moveSponsorDraftImage('${safeDraftId}', -1)"
+                                 ${idx === 0 ? "disabled" : ""}
+                                 aria-label="Move photo left"
+                                 title="Move left"
+                                 class="rounded px-1.5 py-1 text-[10px] font-bold text-slate-300 transition hover:bg-slate-800 hover:text-amber-300 disabled:opacity-30">
+                           ←
+                         </button>
+                         <button type="button"
+                                 onclick="moveSponsorDraftImage('${safeDraftId}', 1)"
+                                 ${idx === count - 1 ? "disabled" : ""}
+                                 aria-label="Move photo right"
+                                 title="Move right"
+                                 class="rounded px-1.5 py-1 text-[10px] font-bold text-slate-300 transition hover:bg-slate-800 hover:text-amber-300 disabled:opacity-30">
+                           →
+                         </button>
+                       </div>`
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function appendSponsorFiles(fileList) {
+      clearSponsorFeedback();
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      const remaining = SPONSOR_MAX_IMAGES - sponsorDraftImages.length;
+      if (remaining <= 0) {
+        showSponsorFeedback(`Maximum ${SPONSOR_MAX_IMAGES} photos allowed per sponsor entry.`);
+        return;
+      }
+
+      const toProcess = files.slice(0, remaining);
+      let skipped = 0;
+
+      for (const file of toProcess) {
+        if (!file.type || !file.type.startsWith("image/")) {
+          skipped += 1;
+          continue;
+        }
+        if (file.size > SPONSOR_MAX_IMAGE_BYTES) {
+          skipped += 1;
+          continue;
+        }
+        const previewUrl = URL.createObjectURL(file);
+        sponsorDraftImages.push({
+          id: `draft-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          kind: "new",
+          url: "",
+          previewUrl,
+          file,
+          rawFile: file,
+          rawUrl: "",
+          storagePath: "",
+          cropState: null,
+          isEdited: false
+        });
+      }
+
+      if (files.length > remaining) {
+        showSponsorFeedback(`Added ${toProcess.length - skipped} photo(s). Up to ${SPONSOR_MAX_IMAGES} photos allowed per sponsor.`);
+      } else if (skipped > 0) {
+        showSponsorFeedback(`${skipped} file(s) skipped. Please upload JPG, PNG, or WebP images under 10 MB.`);
+      }
+
+      renderSponsorDraftImagesPreview();
+    }
+
+    function handleSponsorImagesChange(event) {
+      const input = event?.target;
+      appendSponsorFiles(input?.files);
+      if (input) input.value = "";
+    }
+
+    function removeSponsorDraftImage(draftId) {
+      const idx = sponsorDraftImages.findIndex((item) => item.id === draftId);
+      if (idx === -1) return;
+      if (sponsorCropDraftId === draftId) {
+        closeSponsorCropEditor();
+      }
+      const [removed] = sponsorDraftImages.splice(idx, 1);
+      if (removed.previewUrl && removed.previewUrl.startsWith("blob:")) {
+        try {
+          URL.revokeObjectURL(removed.previewUrl);
+        } catch {}
+      }
+      if (removed.storagePath) {
+        sponsorRemovedStoragePaths.push(removed.storagePath);
+      }
+      renderSponsorDraftImagesPreview();
+    }
+
+    function moveSponsorDraftImage(draftId, delta) {
+      const idx = sponsorDraftImages.findIndex((item) => item.id === draftId);
+      if (idx === -1) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= sponsorDraftImages.length) return;
+      const tmp = sponsorDraftImages[idx];
+      sponsorDraftImages[idx] = sponsorDraftImages[targetIdx];
+      sponsorDraftImages[targetIdx] = tmp;
+      renderSponsorDraftImagesPreview();
+    }
+
+    function bindSponsorDropzoneEvents() {
+      const dropzone = document.getElementById("sponsor-dropzone");
+      if (!dropzone || dropzone.dataset.dndBound === "true") return;
+      dropzone.dataset.dndBound = "true";
+
+      const setActive = (active) => {
+        dropzone.classList.toggle("border-amber-400", active);
+        dropzone.classList.toggle("bg-amber-500/10", active);
+      };
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        setActive(true);
+      });
+      dropzone.addEventListener("dragleave", () => setActive(false));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        setActive(false);
+        if (e.dataTransfer?.files?.length) {
+          appendSponsorFiles(e.dataTransfer.files);
+        }
+      });
+    }
+
+    function resetSponsorForm() {
+      revokeSponsorDraftPreviewUrls();
+      activeSponsorEditId = null;
+      pendingSponsorDeleteConfirm = false;
+      sponsorDraftImages = [];
+      sponsorRemovedStoragePaths = [];
+
+      const titleEl = document.getElementById("sponsor-modal-title");
+      const subtitleEl = document.getElementById("sponsor-modal-subtitle");
+      const nameInput = document.getElementById("sponsor-name-input");
+      const placeInput = document.getElementById("sponsor-place-input");
+      const captionInput = document.getElementById("sponsor-caption-input");
+      const fileInput = document.getElementById("sponsor-images-input");
+      const saveBtn = document.getElementById("sponsor-save-btn");
+      const deleteBtn = document.getElementById("sponsor-delete-btn");
+
+      if (titleEl) titleEl.textContent = "Add Sponsorship Details";
+      if (subtitleEl) subtitleEl.textContent = "Upload photos, then crop, zoom & align each image cleanly for the sponsor card.";
+      if (nameInput) nameInput.value = "";
+      if (placeInput) placeInput.value = "";
+      if (captionInput) captionInput.value = "";
+      if (fileInput) fileInput.value = "";
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Submit Sponsorship";
+      }
+      if (deleteBtn) {
+        deleteBtn.classList.add("hidden");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.disabled = false;
+      }
+
+      clearSponsorFeedback();
+      setSponsorUploadProgress(false, 0);
+      updateSponsorCaptionCounter();
+      renderSponsorDraftImagesPreview();
+    }
+
+    function openSponsorModal(sponsorId = null) {
+      if (!isAdminUser || !auth?.currentUser) {
+        openAdminPrompt("Sign in as Admin or Co-Admin to manage Sponsors & Supporters");
+        return;
+      }
+
+      bindSponsorDropzoneEvents();
+      resetSponsorForm();
+
+      if (sponsorId) {
+        const liveSponsor = firestoreSponsors.find((item) => item.id === sponsorId);
+        if (liveSponsor) {
+          const titleEl = document.getElementById("sponsor-modal-title");
+          const subtitleEl = document.getElementById("sponsor-modal-subtitle");
+          const nameInput = document.getElementById("sponsor-name-input");
+          const placeInput = document.getElementById("sponsor-place-input");
+          const captionInput = document.getElementById("sponsor-caption-input");
+          const saveBtn = document.getElementById("sponsor-save-btn");
+          const deleteBtn = document.getElementById("sponsor-delete-btn");
+
+          activeSponsorEditId = liveSponsor.id;
+          if (titleEl) titleEl.textContent = "Edit Sponsorship Details";
+          if (subtitleEl) subtitleEl.textContent = "Update details, add photos, or tap Crop & Align to refine image framing.";
+          if (saveBtn) saveBtn.textContent = "Save Changes";
+          if (deleteBtn) deleteBtn.classList.remove("hidden");
+
+          if (nameInput) nameInput.value = liveSponsor.sponsorName || "";
+          if (placeInput) placeInput.value = liveSponsor.place || "";
+          if (captionInput) captionInput.value = liveSponsor.caption || "";
+          updateSponsorCaptionCounter();
+
+          const paths = Array.isArray(liveSponsor.storagePaths) ? liveSponsor.storagePaths : [];
+          sponsorDraftImages = (liveSponsor.images || []).map((url, idx) => ({
+            id: `existing-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+            kind: "existing",
+            url,
+            previewUrl: url,
+            rawFile: null,
+            rawUrl: url,
+            storagePath: paths[idx] || "",
+            cropState: null,
+            isEdited: false
+          }));
+          renderSponsorDraftImagesPreview();
+        }
+      }
+
+      const modal = document.getElementById("sponsor-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+      const nameInput = document.getElementById("sponsor-name-input");
+      if (nameInput && !sponsorId) nameInput.focus();
+    }
+
+    function closeSponsorModal() {
+      if (isSavingSponsor) return;
+      pendingSponsorDeleteConfirm = false;
+      revokeSponsorDraftPreviewUrls();
+      const modal = document.getElementById("sponsor-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    async function compressSponsorImageToCompactDataUrl(file, maxCharsBudget) {
+      const cap = Math.min(SPONSOR_IMAGE_MAX_CHARS - 1000, Math.max(45000, maxCharsBudget));
+      const { img, objectUrl } = await loadImageElementFromFile(file);
+      try {
+        const presets = [
+          { maxDim: 1080, quality: 0.78 },
+          { maxDim: 900, quality: 0.72 },
+          { maxDim: 760, quality: 0.66 },
+          { maxDim: 640, quality: 0.58 },
+          { maxDim: 520, quality: 0.50 },
+          { maxDim: 420, quality: 0.44 }
+        ];
+        for (const preset of presets) {
+          const nw = img.naturalWidth || img.width || 1;
+          const nh = img.naturalHeight || img.height || 1;
+          const scale = Math.min(1, preset.maxDim / Math.max(nw, nh));
+          const width = Math.max(1, Math.round(nw * scale));
+          const height = Math.max(1, Math.round(nh * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) continue;
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(0, 0, width, height);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL("image/jpeg", preset.quality);
+          if (dataUrl.length <= cap) {
+            return dataUrl;
+          }
+        }
+        throw new Error("Could not optimize sponsorship photo within size limit.");
+      } finally {
+        if (objectUrl) {
+          try {
+            URL.revokeObjectURL(objectUrl);
+          } catch {}
+        }
+      }
+    }
+
+    async function uploadSponsorPhotoWithFallback(file, sponsorId, idx, perImageDataBudget) {
+      try {
+        const optimized = await optimizeImageBlobForStorage(file, 1440, 0.84);
+        const rand = Math.random().toString(36).slice(2, 7);
+        const candidateStoragePath = `gallery-media/${sponsorId}/pic-${idx + 1}-${rand}.${optimized.ext}`;
+        const { ref: storageRef, uploadBytesResumable, getDownloadURL } = await getLazyStorageSdk();
+        if (!storage || !auth?.currentUser) {
+          throw new Error("Storage unavailable");
+        }
+        const downloadUrl = await new Promise((resolve, reject) => {
+          const fileRef = storageRef(storage, candidateStoragePath);
+          const task = uploadBytesResumable(fileRef, optimized.blob, {
+            contentType: optimized.contentType,
+            customMetadata: { ownerUid: auth.currentUser.uid }
+          });
+          task.on(
+            "state_changed",
+            null,
+            (err) => reject(err),
+            async () => {
+              try {
+                resolve(await getDownloadURL(task.snapshot.ref));
+              } catch (err) {
+                reject(err);
+              }
+            }
+          );
+        });
+        if (isSafeSponsorImageUrl(downloadUrl)) {
+          return { url: downloadUrl, storagePath: candidateStoragePath };
+        }
+      } catch {
+        // Resilient fallback to compact JPEG data URL when Storage isn't configured yet
+      }
+
+      const compactDataUrl = await compressSponsorImageToCompactDataUrl(file, perImageDataBudget);
+      return { url: compactDataUrl, storagePath: "" };
+    }
+
+    async function saveSponsorForm(event) {
+      event.preventDefault();
+      if (isSavingSponsor) return;
+      if (!isAdminUser || !auth?.currentUser || !db) {
+        openAdminPrompt("Sign in as Admin or Co-Admin to save sponsorship details");
+        return;
+      }
+
+      clearSponsorFeedback();
+      const nameInput = document.getElementById("sponsor-name-input");
+      const placeInput = document.getElementById("sponsor-place-input");
+      const captionInput = document.getElementById("sponsor-caption-input");
+      const saveBtn = document.getElementById("sponsor-save-btn");
+
+      const sponsorName = String(nameInput?.value || "").trim().replace(/\s+/g, " ").slice(0, 80);
+      const place = String(placeInput?.value || "").trim().replace(/\s+/g, " ").slice(0, 80);
+      const caption = String(captionInput?.value || "").trim().slice(0, 240);
+
+      if (sponsorDraftImages.length < 1) {
+        showSponsorFeedback("Please select at least 1 sponsorship image.");
+        return;
+      }
+      if (sponsorName.length < 1 || sponsorName.length > 80) {
+        showSponsorFeedback("Sponsorship Name must be between 1 and 80 characters.");
+        nameInput?.focus();
+        return;
+      }
+      if (place.length < 1 || place.length > 80) {
+        showSponsorFeedback("Place must be between 1 and 80 characters.");
+        placeInput?.focus();
+        return;
+      }
+
+      const isEdit = Boolean(activeSponsorEditId);
+      const docId = isEdit
+        ? activeSponsorEditId
+        : `sponsor-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const docPath = `sponsors/${docId}`;
+
+      isSavingSponsor = true;
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = isEdit ? "Updating..." : "Submitting...";
+      }
+
+      try {
+        const total = sponsorDraftImages.length;
+        const existingDataUrlChars = sponsorDraftImages
+          .filter((d) => d.kind === "existing" && d.url.startsWith("data:image/"))
+          .reduce((sum, d) => sum + d.url.length, 0);
+        const newCount = sponsorDraftImages.filter((d) => d.kind === "new").length;
+        const remainingBudget = Math.max(120000, SPONSOR_TOTAL_DATAURL_BUDGET - existingDataUrlChars);
+        const perImageBudget = Math.min(
+          SPONSOR_IMAGE_MAX_CHARS - 2000,
+          Math.floor(remainingBudget / Math.max(1, newCount))
+        );
+
+        const finalImages = [];
+        const finalStoragePaths = [];
+
+        for (let i = 0; i < total; i++) {
+          const draft = sponsorDraftImages[i];
+          const pct = Math.round(((i + 0.35) / total) * 85);
+          if (draft.kind === "existing" && isSafeSponsorImageUrl(draft.url)) {
+            finalImages.push(draft.url);
+            finalStoragePaths.push(draft.storagePath || "");
+          } else if (draft.kind === "new" && draft.file) {
+            setSponsorUploadProgress(true, pct, `Optimizing photo ${i + 1} of ${total}...`);
+            const uploaded = await uploadSponsorPhotoWithFallback(draft.file, docId, i, perImageBudget);
+            if (!isSafeSponsorImageUrl(uploaded.url)) {
+              throw new Error(`Photo ${i + 1} could not be processed. Please try a different image.`);
+            }
+            finalImages.push(uploaded.url);
+            finalStoragePaths.push(uploaded.storagePath || "");
+          }
+        }
+
+        if (finalImages.length < 1 || finalImages.length > SPONSOR_MAX_IMAGES) {
+          throw new Error("Please include between 1 and 8 valid sponsorship photos.");
+        }
+
+        const serializedSize = finalImages.reduce((sum, u) => sum + u.length, 0);
+        if (serializedSize > 860000) {
+          throw new Error("Total photo payload is too large. Please try fewer photos or smaller image files.");
+        }
+
+        setSponsorUploadProgress(true, 92, "Saving sponsorship to cloud...");
+
+        const ref = doc(db, "sponsors", docId);
+        if (isEdit) {
+          const existingSponsor = firestoreSponsors.find((item) => item.id === docId);
+          const displayOrder = typeof existingSponsor?.displayOrder === "number"
+            ? Math.min(Math.max(Math.trunc(existingSponsor.displayOrder), 1), 1000)
+            : 1;
+          await updateDoc(ref, {
+            sponsorName,
+            place,
+            caption,
+            images: finalImages,
+            storagePaths: finalStoragePaths,
+            displayOrder,
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+
+          // Best-effort cleanup of removed Cloud Storage photos
+          if (sponsorRemovedStoragePaths.length > 0) {
+            try {
+              const { ref: storageRef, deleteObject } = await getLazyStorageSdk();
+              for (const sp of sponsorRemovedStoragePaths) {
+                if (sp && storage) {
+                  await deleteObject(storageRef(storage, sp)).catch(() => {});
+                }
+              }
+            } catch {}
+          }
+
+          showToast(`Updated ${sponsorName}!`, "success");
+        } else {
+          const maxOrder = firestoreSponsors.reduce(
+            (max, item) => Math.max(max, typeof item.displayOrder === "number" ? item.displayOrder : 0),
+            0
+          );
+          const nextOrder = Math.min(maxOrder + 1, 1000);
+          await setDoc(ref, {
+            sponsorName,
+            place,
+            caption,
+            images: finalImages,
+            storagePaths: finalStoragePaths,
+            displayOrder: nextOrder,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+            createdByUid: auth.currentUser.uid,
+            updatedByUid: auth.currentUser.uid
+          });
+          showToast(`Added ${sponsorName} to Sponsors & Supporters!`, "success");
+        }
+
+        setSponsorUploadProgress(true, 100, "Saved!");
+        isSavingSponsor = false;
+        resetSponsorForm();
+        closeSponsorModal();
+      } catch (error) {
+        setSponsorUploadProgress(false, 0);
+        showSponsorFeedback(error?.message || "Could not save sponsorship. Please verify your admin sign-in and try again.");
+        handleFirestoreError(error, isEdit ? OperationType.UPDATE : OperationType.CREATE, docPath);
+      } finally {
+        isSavingSponsor = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = activeSponsorEditId ? "Save Changes" : "Submit Sponsorship";
+        }
+      }
+    }
+
+    async function confirmDeleteActiveSponsor() {
+      if (!activeSponsorEditId || !isAdminUser || !auth?.currentUser || !db) return;
+      const deleteBtn = document.getElementById("sponsor-delete-btn");
+      if (!pendingSponsorDeleteConfirm) {
+        pendingSponsorDeleteConfirm = true;
+        if (deleteBtn) deleteBtn.textContent = "Confirm Delete?";
+        return;
+      }
+
+      const targetId = activeSponsorEditId;
+      const targetSponsor = firestoreSponsors.find((item) => item.id === targetId);
+      const path = `sponsors/${targetId}`;
+      if (deleteBtn) {
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "Deleting...";
+      }
+
+      try {
+        await deleteDoc(doc(db, "sponsors", targetId));
+        if (Array.isArray(targetSponsor?.storagePaths) && targetSponsor.storagePaths.length > 0) {
+          try {
+            const { ref: storageRef, deleteObject } = await getLazyStorageSdk();
+            for (const sp of targetSponsor.storagePaths) {
+              if (sp && storage) {
+                await deleteObject(storageRef(storage, sp)).catch(() => {});
+              }
+            }
+          } catch {}
+        }
+        showToast("Sponsor removed.", "info");
+        resetSponsorForm();
+        closeSponsorModal();
+      } catch (error) {
+        pendingSponsorDeleteConfirm = false;
+        showSponsorFeedback("Failed to delete sponsor.");
+        handleFirestoreError(error, OperationType.DELETE, path);
+      } finally {
+        if (deleteBtn) {
+          deleteBtn.disabled = false;
+          deleteBtn.textContent = "Delete";
+        }
+      }
+    }
+
+    async function shuffleSponsorsOrder() {
+      if (isShufflingSponsors) return;
+      const currentDisplayed = getDisplayedSponsors();
+      if (currentDisplayed.length < 2) {
+        showToast("At least 2 sponsors are needed to shuffle order.", "info");
+        return;
+      }
+
+      const previousOrderIds = currentDisplayed.map((item) => item.id);
+      const previousList = firestoreSponsors.map((item) => ({ ...item }));
+      const nextOrderIds = shuffleOrganiserIdList(previousOrderIds, previousOrderIds);
+
+      sponsorUiOrderIds = nextOrderIds;
+      saveLastSponsorOrderIds(nextOrderIds);
+
+      const byId = new Map(firestoreSponsors.map((item) => [item.id, item]));
+      const nextList = nextOrderIds
+        .map((id, idx) => {
+          const match = byId.get(id);
+          return match ? { ...match, displayOrder: Math.min(idx + 1, 1000) } : null;
+        })
+        .filter(Boolean);
+
+      firestoreSponsors = nextList;
+      renderSponsors(true);
+
+      if (!isAdminUser || !auth?.currentUser || !db) {
+        showToast("Sponsors slideshow shuffled!", "success");
+        return;
+      }
+
+      const shuffleBtn = document.getElementById("shuffle-sponsors-btn");
+      isShufflingSponsors = true;
+      if (shuffleBtn) shuffleBtn.disabled = true;
+
+      try {
+        const batch = writeBatch(db);
+        nextList.forEach((item) => {
+          batch.update(doc(db, "sponsors", item.id), {
+            displayOrder: item.displayOrder,
+            updatedAt: serverTimestamp(),
+            updatedByUid: auth.currentUser.uid
+          });
+        });
+        await batch.commit();
+        showToast("Sponsors slideshow shuffled!", "success");
+      } catch (error) {
+        sponsorUiOrderIds = previousOrderIds;
+        saveLastSponsorOrderIds(previousOrderIds);
+        firestoreSponsors = previousList;
+        renderSponsors(true);
+        showToast("Could not save shuffled order. Please try again.", "error");
+        handleFirestoreError(error, OperationType.WRITE, "sponsors");
+      } finally {
+        isShufflingSponsors = false;
         if (shuffleBtn) shuffleBtn.disabled = false;
       }
     }
@@ -16333,6 +18664,30 @@
     window.saveOrganiserForm = saveOrganiserForm;
     window.confirmDeleteActiveOrganiser = confirmDeleteActiveOrganiser;
     window.shuffleOrganisersOrder = shuffleOrganisersOrder;
+    window.openSponsorModal = openSponsorModal;
+    window.closeSponsorModal = closeSponsorModal;
+    window.handleSponsorImagesChange = handleSponsorImagesChange;
+    window.removeSponsorDraftImage = removeSponsorDraftImage;
+    window.moveSponsorDraftImage = moveSponsorDraftImage;
+    window.openSponsorCropEditor = openSponsorCropEditor;
+    window.closeSponsorCropEditor = closeSponsorCropEditor;
+    window.setSponsorCropFitMode = setSponsorCropFitMode;
+    window.setSponsorCropZoom = setSponsorCropZoom;
+    window.nudgeSponsorCropZoom = nudgeSponsorCropZoom;
+    window.alignSponsorCrop = alignSponsorCrop;
+    window.rotateSponsorCrop = rotateSponsorCrop;
+    window.toggleSponsorCropFlip = toggleSponsorCropFlip;
+    window.resetSponsorCropState = resetSponsorCropState;
+    window.handleSponsorCropReplaceFile = handleSponsorCropReplaceFile;
+    window.applySponsorCropEdit = applySponsorCropEdit;
+    window.updateSponsorCaptionCounter = updateSponsorCaptionCounter;
+    window.saveSponsorForm = saveSponsorForm;
+    window.confirmDeleteActiveSponsor = confirmDeleteActiveSponsor;
+    window.shuffleSponsorsOrder = shuffleSponsorsOrder;
+    window.stepSponsorCardPhoto = stepSponsorCardPhoto;
+    window.selectSponsorCardPhoto = selectSponsorCardPhoto;
+    window.openSponsorLightbox = openSponsorLightbox;
+    window.stepLightboxSponsorPhoto = stepLightboxSponsorPhoto;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
     window.seedTournamentHistoryToFirebase = () => seedTournamentHistoryToFirebase(false);
@@ -17767,6 +20122,7 @@
     renderTeams();
     renderPublicPublishedFixtures();
     renderOrganisers();
+    renderSponsors();
     renderTournamentHistory();
 
     // Apply parallel head REST prefetch as soon as it resolves (speeds up brand-new cold visits)
@@ -17843,6 +20199,45 @@
                 return;
               }
               handleFirestoreError(error, OperationType.LIST, "organisers");
+            }
+          );
+        };
+
+        const sponsorsQuery = query(collection(db, "sponsors"), orderBy("displayOrder", "asc"), limit(50));
+        let sponsorsRetryCount = 0;
+        const subscribeSponsors = () => {
+          onSnapshot(
+            sponsorsQuery,
+            (snapshot) => {
+              sponsorsRetryCount = 0;
+              const items = [];
+              snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const images = sanitizeSponsorImagesList(data.images);
+                if (images.length === 0) return;
+                items.push({
+                  id: docSnap.id,
+                  sponsorName: data.sponsorName || "Valued Sponsor",
+                  place: data.place || "",
+                  caption: data.caption || "",
+                  images,
+                  storagePaths: sanitizeSponsorStoragePaths(data.storagePaths),
+                  displayOrder: typeof data.displayOrder === "number" ? data.displayOrder : 999,
+                  createdAtMs: data.createdAt?.toMillis ? data.createdAt.toMillis() : 0
+                });
+              });
+              items.sort((a, b) => a.displayOrder - b.displayOrder || a.createdAtMs - b.createdAtMs);
+              firestoreSponsors = items;
+              const didInitialShuffle = syncSponsorUiOrderOnSnapshot(items);
+              renderSponsors(didInitialShuffle);
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && sponsorsRetryCount < 1) {
+                sponsorsRetryCount += 1;
+                setTimeout(subscribeSponsors, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "sponsors");
             }
           );
         };
@@ -17942,6 +20337,7 @@
           }
           subscribeCksHistory();
           subscribeOrganisers();
+          subscribeSponsors();
           window.setTimeout(startGallerySubscription, 180);
         };
 
@@ -18283,6 +20679,7 @@
                 updateAdminAuthUI();
                 renderTeams();
                 renderOrganisers();
+                renderSponsors();
                 renderTournamentHistory();
                 renderGalleryMedia();
                 syncCoAdminLiveListener(result.user);
@@ -18302,6 +20699,7 @@
                 updateAdminAuthUI();
                 renderTeams();
                 renderOrganisers();
+                renderSponsors();
                 renderTournamentHistory();
                 renderGalleryMedia();
                 syncCoAdminLiveListener(null);
@@ -18348,6 +20746,7 @@
           if (authChanged) {
             renderTeams();
             renderOrganisers();
+            renderSponsors();
             renderTournamentHistory();
             renderGalleryMedia();
           }
@@ -18415,7 +20814,7 @@
       if (!menuBtn || !menuDrawer) return;
 
       const menuLinks = Array.from(menuDrawer.querySelectorAll(".site-menu-link"));
-      const sectionIds = ["dates", "prizes", "teams", "schedule", "venue", "history", "register", "sponsors"];
+      const sectionIds = ["sponsors", "dates", "prizes", "teams", "schedule", "venue", "history", "register"];
 
       function setMenuOpen(isOpen, restoreFocus = false) {
         if (isOpen && typeof window.refreshAdminMenuState === "function") {

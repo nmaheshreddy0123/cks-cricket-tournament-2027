@@ -156,6 +156,76 @@
         "updatedByUid"
       ]
     },
+    "CksSponsor": {
+      "title": "CksSponsor",
+      "description": "Sponsor or supporter showcase card displayed in the Special Thanks to Our Sponsors & Supporters carousel above Important Dates, supporting single or multiple sponsorship images and managed exclusively by verified CKS Super Admins and Co-Admins.",
+      "type": "object",
+      "properties": {
+        "sponsorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Official sponsor, business, or supporter name."
+        },
+        "place": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Town, village, or city location of the sponsor or supporter."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional appreciation caption or sponsorship contribution highlight."
+        },
+        "images": {
+          "type": "array",
+          "description": "Ordered list of 1 to 8 sponsorship photo URLs (HTTPS Cloud Storage URLs or compact base64 image data URLs)."
+        },
+        "storagePaths": {
+          "type": "array",
+          "description": "Optional list of up to 8 Firebase Cloud Storage paths corresponding to uploaded images for cleanup on edit or delete."
+        },
+        "displayOrder": {
+          "type": "integer",
+          "description": "Display sequence number (1 to 1000) controlling carousel order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sponsor entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sponsor entry update."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who created this sponsor entry."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who last updated this sponsor entry."
+        }
+      },
+      "required": [
+        "sponsorName",
+        "place",
+        "caption",
+        "images",
+        "storagePaths",
+        "displayOrder",
+        "createdAt",
+        "updatedAt",
+        "createdByUid",
+        "updatedByUid"
+      ]
+    },
     "CaptainsDrawSlot": {
       "title": "CaptainsDrawSlot",
       "description": "A single drawn card assignment (A1 through H3) from the admin-only Digital Captains Draw assigning one of the 24 teams to a group slot.",
@@ -628,6 +698,10 @@
     "/organisers/{organiserId}": {
       "schema": { "$ref": "#/entities/CksOrganiser" },
       "description": "Public Founders & Organisers directory cards (profile pic, name, contact number) managed dynamically by verified Super Admins and Co-Admins."
+    },
+    "/sponsors/{sponsorId}": {
+      "schema": { "$ref": "#/entities/CksSponsor" },
+      "description": "Public Sponsors & Supporters showcase cards (single or multiple sponsorship images, sponsor name, place, and caption) displayed in the Special Thanks carousel above Important Dates, managed by verified Super Admins and Co-Admins."
     },
     "/captainsDraw/{cardCode}": {
       "schema": { "$ref": "#/entities/CaptainsDrawSlot" },

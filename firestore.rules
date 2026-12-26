@@ -208,6 +208,79 @@ service cloud.firestore {
         && data.updatedByUid == request.auth.uid;
     }
 
+    function isValidSponsorImageItem(images, idx) {
+      return images.size() <= idx || (
+        images[idx] is string
+        && images[idx].size() >= 10
+        && images[idx].size() <= 220000
+        && (
+          images[idx].matches('^https://.+')
+          || images[idx].matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        )
+      );
+    }
+
+    function isValidSponsorStoragePathItem(paths, idx) {
+      return paths.size() <= idx || (
+        paths[idx] is string
+        && paths[idx].size() <= 240
+        && (
+          paths[idx] == ''
+          || paths[idx].matches('^gallery-media/[a-zA-Z0-9_\\-]+/[a-zA-Z0-9_.\\-]+$')
+        )
+      );
+    }
+
+    function isValidCksSponsor(data) {
+      return data.keys().hasAll([
+          'sponsorName', 'place', 'caption', 'images', 'storagePaths', 'displayOrder', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'sponsorName', 'place', 'caption', 'images', 'storagePaths', 'displayOrder', 'createdAt', 'updatedAt', 'createdByUid', 'updatedByUid'
+        ])
+        && data.sponsorName is string
+        && data.sponsorName.size() >= 1
+        && data.sponsorName.size() <= 80
+        && data.place is string
+        && data.place.size() >= 1
+        && data.place.size() <= 80
+        && data.caption is string
+        && data.caption.size() <= 240
+        && data.images is list
+        && data.images.size() >= 1
+        && data.images.size() <= 8
+        && isValidSponsorImageItem(data.images, 0)
+        && isValidSponsorImageItem(data.images, 1)
+        && isValidSponsorImageItem(data.images, 2)
+        && isValidSponsorImageItem(data.images, 3)
+        && isValidSponsorImageItem(data.images, 4)
+        && isValidSponsorImageItem(data.images, 5)
+        && isValidSponsorImageItem(data.images, 6)
+        && isValidSponsorImageItem(data.images, 7)
+        && data.storagePaths is list
+        && data.storagePaths.size() <= 8
+        && isValidSponsorStoragePathItem(data.storagePaths, 0)
+        && isValidSponsorStoragePathItem(data.storagePaths, 1)
+        && isValidSponsorStoragePathItem(data.storagePaths, 2)
+        && isValidSponsorStoragePathItem(data.storagePaths, 3)
+        && isValidSponsorStoragePathItem(data.storagePaths, 4)
+        && isValidSponsorStoragePathItem(data.storagePaths, 5)
+        && isValidSponsorStoragePathItem(data.storagePaths, 6)
+        && isValidSponsorStoragePathItem(data.storagePaths, 7)
+        && data.displayOrder is int
+        && data.displayOrder >= 1
+        && data.displayOrder <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.createdByUid is string
+        && data.createdByUid.size() >= 1
+        && data.createdByUid.size() <= 128
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
     function cardCodeMatchesGroupPos(cardCode, group, pos) {
       return cardCode == (group + string(pos));
     }
@@ -491,6 +564,31 @@ service cloud.firestore {
         && isAdmin();
       allow delete: if isSignedIn()
         && isValidId(organiserId)
+        && isAdmin();
+    }
+
+    match /sponsors/{sponsorId} {
+      allow get: if isValidId(sponsorId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidId(sponsorId)
+        && isValidCksSponsor(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidId(sponsorId)
+        && isValidCksSponsor(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'sponsorName', 'place', 'caption', 'images', 'storagePaths', 'displayOrder', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidId(sponsorId)
         && isAdmin();
     }
 
