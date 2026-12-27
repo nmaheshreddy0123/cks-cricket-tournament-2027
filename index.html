@@ -144,6 +144,7 @@
   <!-- Fast-Load Resource Hints (Preconnect + Firebase SDK Preload) -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js" crossorigin />
@@ -370,10 +371,19 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
     }
+    .gallery-carousel-track.gallery-track-single {
+      justify-content: center;
+    }
     .gallery-slide-card {
       flex: 0 0 calc((100% - 0.75rem) / 2);
       min-width: 0;
       scroll-snap-align: start;
+    }
+    .gallery-carousel-track.gallery-track-single .gallery-slide-card {
+      flex: 0 0 min(100%, 24rem);
+    }
+    .gallery-carousel-track.gallery-track-two .gallery-slide-card {
+      flex: 0 0 82%;
     }
     @media (min-width: 1024px) {
       .gallery-carousel-track {
@@ -381,6 +391,15 @@
       }
       .gallery-slide-card {
         flex: 0 0 calc((100% - 3rem) / 4);
+      }
+      .gallery-carousel-track.gallery-track-single .gallery-slide-card {
+        flex: 0 0 min(100%, 24rem);
+      }
+      .gallery-carousel-track.gallery-track-two .gallery-slide-card {
+        flex: 0 0 68%;
+      }
+      .gallery-carousel-track.gallery-track-medium .gallery-slide-card {
+        flex: 0 0 calc((100% - 1rem) / 2);
       }
     }
     .cks-select {
@@ -2192,8 +2211,8 @@
         <div id="public-published-fixtures-content" class="space-y-5"></div>
       </div>
 
-      <!-- ==================== ADMIN-ONLY EXPANDABLE DIGITAL CAPTAINS DRAW STUDIO ==================== -->
-      <div id="captains-draw-admin-wrapper" data-schedule-filter="schedule" class="hidden mt-6">
+      <!-- ==================== EXPANDABLE DIGITAL CAPTAINS DRAW STUDIO (DEMO MODE) ==================== -->
+      <div id="captains-draw-admin-wrapper" data-schedule-filter="schedule" class="mt-6">
         <div class="rounded-2xl border border-amber-400/45 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 shadow-2xl">
           <!-- Expandable Header Bar -->
           <button id="captains-draw-toggle-btn"
@@ -2212,9 +2231,9 @@
               </div>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-semibold text-amber-300">
-                  <span>Admin Only</span>
+                  <span id="draw-studio-mode-badge">Demo Mode</span>
                   <span aria-hidden="true">·</span>
-                  <span class="text-emerald-300">Captains Meet Live Ceremony</span>
+                  <span id="draw-studio-mode-subtitle" class="text-emerald-300">Interactive Captains Draw Preview</span>
                 </div>
                 <h3 class="font-display mt-0.5 text-2xl tracking-wider text-white sm:text-3xl">DIGITAL CAPTAINS DRAW (A1 – H3)</h3>
               </div>
@@ -2273,18 +2292,19 @@
                 <button id="draw-reset-btn"
                         type="button"
                         onclick="resetFullCaptainsDraw()"
-                        title="Reset all draw picks, reshuffle the 24-card deck, and delete published public sections for all visitors"
+                        title="Reset local demo draw to 0 / 24 (does not affect the published schedule)"
                         class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-500/40 bg-rose-950/35 px-3.5 py-2 text-xs font-bold text-rose-300 transition hover:border-rose-400 hover:bg-rose-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-45">
                   <span>Reset Draw</span>
                 </button>
                 <button id="draw-publish-btn"
                         type="button"
                         disabled
+                        aria-disabled="true"
                         onclick="publishCaptainsDrawToPublic()"
-                        title="Draw all 24 teams to enable Publish (0/24 drawn)"
-                        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-300/60 bg-emerald-500 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-emerald-500/25 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-45">
-                  <span aria-hidden="true">📢</span>
-                  <span id="draw-publish-btn-label">Publish</span>
+                        title="Publish is disabled — official schedule is already published (Demo Mode)"
+                        class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2 text-xs font-extrabold text-slate-400 shadow-none transition disabled:cursor-not-allowed disabled:opacity-55">
+                  <span aria-hidden="true">🔒</span>
+                  <span id="draw-publish-btn-label">Publish Disabled</span>
                 </button>
               </div>
 
@@ -3384,10 +3404,18 @@
                 type="button"
                 onclick="stepLightboxSponsorPhoto(-1)"
                 aria-label="Previous photo"
-                class="hidden absolute left-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:left-4 sm:h-11 sm:w-11">
+                class="hidden touch-manipulation absolute left-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:left-4 sm:h-11 sm:w-11">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>
-        <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" draggable="false" class="hidden max-h-[76vh] max-w-full select-none object-contain transition-transform duration-150 ease-out" />
+        <div id="lightbox-loading-spinner"
+             aria-hidden="true"
+             class="pointer-events-none hidden absolute inset-0 z-10 items-center justify-center bg-slate-950/35 backdrop-blur-[1px]">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-slate-950/90 px-3 py-1.5 text-[11px] font-bold text-amber-200 shadow-lg">
+            <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-amber-400/35 border-t-amber-300"></span>
+            Loading photo...
+          </span>
+        </div>
+        <img id="lightbox-img" src="" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false" class="hidden max-h-[76vh] max-w-full select-none object-contain transition-transform duration-150 ease-out" />
         <video id="lightbox-video" controls playsinline class="hidden max-h-[76vh] w-full bg-black"></video>
         <div id="lightbox-youtube-wrap" class="hidden aspect-video w-full bg-black">
           <iframe id="lightbox-youtube-frame"
@@ -3402,7 +3430,7 @@
                 type="button"
                 onclick="stepLightboxSponsorPhoto(1)"
                 aria-label="Next photo"
-                class="hidden absolute right-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:right-4 sm:h-11 sm:w-11">
+                class="hidden touch-manipulation absolute right-2.5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-amber-400/50 bg-slate-950/85 text-amber-300 shadow-lg backdrop-blur-sm transition hover:bg-amber-500 hover:text-slate-950 sm:right-4 sm:h-11 sm:w-11">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
       </div>
@@ -5244,7 +5272,12 @@
     let galleryScrollSyncTimer = null;
 
     function getGalleryItemsPerSlide() {
-      return window.innerWidth >= 1024 ? 4 : 2;
+      if (galleryVisibleItemCount <= 1) return 1;
+      if (galleryVisibleItemCount === 2) return 1;
+      if (window.innerWidth >= 1024) {
+        return galleryVisibleItemCount <= 4 ? 2 : 4;
+      }
+      return 2;
     }
 
     function getGalleryTrackStepPx(track) {
@@ -5273,8 +5306,13 @@
           (lightbox && !lightbox.classList.contains("hidden")) ||
           (uploadModal && !uploadModal.classList.contains("hidden"));
         if (modalOpen || document.hidden || galleryHoverPaused || galleryUserPaused) return;
+        const wrap = document.getElementById("gallery-carousel-wrap");
+        if (wrap) {
+          const rect = wrap.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+        }
         stepGalleryCarousel(1);
-      }, 4500);
+      }, 4000);
     }
 
     function setGalleryHoverPause(paused) {
@@ -5316,7 +5354,14 @@
       const controls = document.getElementById("gallery-carousel-controls");
       const dotsEl = document.getElementById("gallery-carousel-dots");
       const statusEl = document.getElementById("gallery-carousel-status");
+      const track = document.getElementById("gallery-uploaded-grid");
       if (!controls) return;
+
+      if (track) {
+        track.classList.toggle("gallery-track-single", galleryVisibleItemCount === 1);
+        track.classList.toggle("gallery-track-two", galleryVisibleItemCount === 2);
+        track.classList.toggle("gallery-track-medium", galleryVisibleItemCount >= 3 && galleryVisibleItemCount <= 4);
+      }
 
       const perSlide = getGalleryItemsPerSlide();
       galleryCarouselTotalPages = Math.max(1, Math.ceil(galleryVisibleItemCount / perSlide));
@@ -5354,7 +5399,9 @@
       galleryCarouselPage = clamped;
       const stepPx = getGalleryTrackStepPx(track);
       const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft = Math.min(maxScroll, clamped * stepPx);
+      const targetLeft = galleryVisibleItemCount === 2
+        ? (clamped === 0 ? 0 : maxScroll)
+        : Math.min(maxScroll, clamped * stepPx);
       track.scrollTo({
         left: targetLeft,
         behavior: instant ? "auto" : "smooth"
@@ -5373,12 +5420,19 @@
       galleryScrollSyncTimer = setTimeout(() => {
         const track = document.getElementById("gallery-uploaded-grid");
         if (!track || galleryCarouselTotalPages <= 1) return;
-        const stepPx = getGalleryTrackStepPx(track);
-        if (stepPx <= 0) return;
-        const nextPage = Math.max(
-          0,
-          Math.min(galleryCarouselTotalPages - 1, Math.round(track.scrollLeft / stepPx))
-        );
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll <= 0) return;
+        let nextPage = 0;
+        if (galleryVisibleItemCount === 2) {
+          nextPage = track.scrollLeft >= maxScroll * 0.5 ? 1 : 0;
+        } else {
+          const stepPx = getGalleryTrackStepPx(track);
+          if (stepPx <= 0) return;
+          nextPage = Math.max(
+            0,
+            Math.min(galleryCarouselTotalPages - 1, Math.round(track.scrollLeft / stepPx))
+          );
+        }
         if (nextPage !== galleryCarouselPage) {
           galleryCarouselPage = nextPage;
           renderGalleryCarouselControls();
@@ -5789,6 +5843,20 @@
       });
     }
 
+    let lightboxPhotoLoadToken = 0;
+    let lightboxSpinnerTimer = null;
+
+    function setLightboxImageLoading(visible) {
+      if (lightboxSpinnerTimer) {
+        clearTimeout(lightboxSpinnerTimer);
+        lightboxSpinnerTimer = null;
+      }
+      const spinner = document.getElementById("lightbox-loading-spinner");
+      if (!spinner) return;
+      spinner.classList.toggle("hidden", !visible);
+      spinner.classList.toggle("flex", visible);
+    }
+
     function openMediaLightbox({ mediaType = "image", src = "", youtubeId = "", title = "", caption = "", meta = "", gallery = null }) {
       const modal = document.getElementById("lightbox");
       const imgEl = document.getElementById("lightbox-img");
@@ -5802,6 +5870,9 @@
       const zoomControls = document.getElementById("lightbox-zoom-controls");
 
       if (!modal) return;
+
+      lightboxPhotoLoadToken += 1;
+      setLightboxImageLoading(false);
 
       bindLightboxZoomInteractions();
       resetLightboxZoom();
@@ -5858,6 +5929,9 @@
           zoomControls.classList.add("inline-flex");
         }
         activeLightboxDownload = { url: src, title: title || "CKS-Cricket-Photo", mediaType: "image" };
+        if (activeLightboxGallery) {
+          preloadSponsorGalleryImages(activeLightboxGallery.images, activeLightboxGallery.index || 0, { eagerAll: true });
+        }
       } else {
         return;
       }
@@ -5883,10 +5957,9 @@
       const nextSrc = activeLightboxGallery.images[nextIdx];
       const imgEl = document.getElementById("lightbox-img");
       const metaEl = document.getElementById("lightbox-meta");
+      const token = ++lightboxPhotoLoadToken;
+
       resetLightboxZoom();
-      if (imgEl && nextSrc) {
-        imgEl.src = nextSrc;
-      }
       if (metaEl) {
         const baseMeta = activeLightboxGallery.baseMeta ? `${activeLightboxGallery.baseMeta} · ` : "";
         metaEl.textContent = `${baseMeta}Photo ${nextIdx + 1} of ${total}`;
@@ -5894,6 +5967,32 @@
       if (activeLightboxDownload && nextSrc) {
         activeLightboxDownload.url = nextSrc;
       }
+
+      // Immediately prioritize upcoming adjacent photos
+      preloadSponsorGalleryImages(activeLightboxGallery.images, nextIdx, { eagerAll: true });
+
+      if (!imgEl || !nextSrc) return;
+
+      if (isSponsorImageReady(nextSrc)) {
+        setLightboxImageLoading(false);
+        imgEl.src = nextSrc;
+        return;
+      }
+
+      if (lightboxSpinnerTimer) {
+        clearTimeout(lightboxSpinnerTimer);
+      }
+      lightboxSpinnerTimer = setTimeout(() => {
+        if (token === lightboxPhotoLoadToken) {
+          setLightboxImageLoading(true);
+        }
+      }, 80);
+
+      preloadSponsorImage(nextSrc, "high").then(() => {
+        if (token !== lightboxPhotoLoadToken) return;
+        setLightboxImageLoading(false);
+        imgEl.src = nextSrc;
+      });
     }
 
     function openCardLightbox(cardEl, caption) {
@@ -5909,6 +6008,8 @@
     }
 
     function closeLightbox() {
+      lightboxPhotoLoadToken += 1;
+      setLightboxImageLoading(false);
       activeLightboxDownload = null;
       activeLightboxGallery = null;
       resetLightboxZoom();
@@ -7008,7 +7109,9 @@
     // - true  (override): Force-hides & locks the Digital Captains Draw Studio for all admins.
     // =========================================================================
     const CAPTAINS_DRAW_LOCK_CONFIG = {
-      isPublished: null // null = auto-hide once published in Firestore; false = force unlock; true = force lock
+      isPublished: false,        // Keep Digital Captains Draw Studio visible alongside published schedule
+      demoMode: true,            // Visible to everyone as an interactive local demo (never mutates Firestore/published schedule)
+      disablePublishAlways: true // Permanently disable Publish button so the already-published schedule cannot be duplicated
     };
     let drawAudioCtx = null;
     let firestoreOrganisers = [];
@@ -7481,6 +7584,10 @@
       }, Math.min(remainingMs + 250, 2147483647));
     }
 
+    function isCaptainsDrawDemoMode() {
+      return Boolean(CAPTAINS_DRAW_LOCK_CONFIG.demoMode);
+    }
+
     function isCaptainsDrawLockedByPublish() {
       if (typeof CAPTAINS_DRAW_LOCK_CONFIG.isPublished === "boolean") {
         return CAPTAINS_DRAW_LOCK_CONFIG.isPublished;
@@ -7491,11 +7598,33 @@
       return Boolean(publishedFixturesData?.isPublished);
     }
 
+    function canAccessCaptainsDrawStudio() {
+      if (isCaptainsDrawDemoMode()) return true;
+      return Boolean(isAdminUser) && !isCaptainsDrawLockedByPublish();
+    }
+
     function syncCaptainsDrawStudioVisibility() {
       const drawWrapper = document.getElementById("captains-draw-admin-wrapper");
       if (!drawWrapper) return;
-      const shouldShowStudio = Boolean(isAdminUser) && !isCaptainsDrawLockedByPublish();
+      const demoMode = isCaptainsDrawDemoMode();
+      const shouldShowStudio = canAccessCaptainsDrawStudio();
       drawWrapper.classList.toggle("hidden", !shouldShowStudio);
+
+      const modeBadge = document.getElementById("draw-studio-mode-badge");
+      const modeSubtitle = document.getElementById("draw-studio-mode-subtitle");
+      const resetBtn = document.getElementById("draw-reset-btn");
+      if (modeBadge) {
+        modeBadge.textContent = demoMode ? "Demo Mode" : "Admin Only";
+      }
+      if (modeSubtitle) {
+        modeSubtitle.textContent = demoMode ? "Interactive Captains Draw Preview" : "Captains Meet Live Ceremony";
+      }
+      if (resetBtn) {
+        resetBtn.title = demoMode
+          ? "Reset local demo draw to 0 / 24 (does not affect the published schedule)"
+          : "Reset all draw picks, reshuffle the 24-card deck, and delete published public sections for all visitors";
+      }
+
       if (!shouldShowStudio) {
         isCaptainsDrawExpanded = false;
         const drawPanel = document.getElementById("captains-draw-panel");
@@ -10229,10 +10358,273 @@
       return ordered;
     }
 
+    const sponsorImagePreloadCache = new Map();
+    let sponsorsPreloadObserver = null;
+    let sponsorsIdleWarmTimer = null;
+
+    function isSponsorImageReady(url) {
+      if (!url) return false;
+      const entry = sponsorImagePreloadCache.get(url);
+      if (entry && entry.loaded) return true;
+      return Boolean(entry && entry.img && entry.img.complete && entry.img.naturalWidth > 0);
+    }
+
+    function preloadSponsorImage(url, priority = "low") {
+      if (!url || typeof url !== "string") return Promise.resolve(false);
+      const existing = sponsorImagePreloadCache.get(url);
+      if (existing) {
+        return existing.promise;
+      }
+
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.decoding = "async";
+      try {
+        if ("fetchPriority" in img) {
+          img.fetchPriority = priority;
+        }
+      } catch {}
+
+      const entry = {
+        img,
+        loaded: false,
+        failed: false,
+        promise: null
+      };
+
+      entry.promise = new Promise((resolve) => {
+        const markDone = (ok) => {
+          entry.loaded = ok;
+          entry.failed = !ok;
+          resolve(ok);
+        };
+        img.onload = () => {
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {}).finally(() => markDone(true));
+          } else {
+            markDone(true);
+          }
+        };
+        img.onerror = () => markDone(false);
+        img.src = url;
+        if (img.complete && img.naturalWidth > 0) {
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {}).finally(() => markDone(true));
+          } else {
+            markDone(true);
+          }
+        }
+      });
+
+      sponsorImagePreloadCache.set(url, entry);
+      return entry.promise;
+    }
+
+    function getSponsorSlidePriorityOrder(total, activeIdx = 0) {
+      if (!total || total <= 0) return [];
+      const clamped = ((activeIdx % total) + total) % total;
+      const order = [clamped];
+      const seen = new Set(order);
+      if (total > 1) {
+        const next = (clamped + 1) % total;
+        if (!seen.has(next)) {
+          order.push(next);
+          seen.add(next);
+        }
+        const prev = (clamped - 1 + total) % total;
+        if (!seen.has(prev)) {
+          order.push(prev);
+          seen.add(prev);
+        }
+        for (let offset = 2; offset < total; offset++) {
+          const idx = (clamped + offset) % total;
+          if (!seen.has(idx)) {
+            order.push(idx);
+            seen.add(idx);
+          }
+        }
+      }
+      return order;
+    }
+
+    function preloadSponsorGalleryImages(images, activeIdx = 0, { eagerAll = false } = {}) {
+      if (!Array.isArray(images) || images.length === 0) return;
+      const order = getSponsorSlidePriorityOrder(images.length, activeIdx);
+      const immediateCount = eagerAll ? order.length : Math.min(order.length, 3);
+      for (let i = 0; i < immediateCount; i++) {
+        const url = images[order[i]];
+        const priority = i <= 2 ? "high" : "low";
+        preloadSponsorImage(url, priority);
+      }
+      if (!eagerAll && order.length > immediateCount) {
+        const remaining = order.slice(immediateCount).map((idx) => images[idx]);
+        const warmRest = () => {
+          remaining.forEach((url) => preloadSponsorImage(url, "low"));
+        };
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(warmRest, { timeout: 1200 });
+        } else {
+          setTimeout(warmRest, 250);
+        }
+      }
+    }
+
+    function promoteSponsorSlideImgSrc(imgEl, priority = "auto") {
+      if (!imgEl) return;
+      const pendingSrc = imgEl.getAttribute("data-src");
+      if (pendingSrc && !imgEl.getAttribute("src")) {
+        try {
+          if ("fetchPriority" in imgEl) {
+            imgEl.fetchPriority = priority;
+          }
+        } catch {}
+        imgEl.setAttribute("src", pendingSrc);
+        imgEl.removeAttribute("data-src");
+      }
+    }
+
+    function warmSponsorCardDomImages(cardEl, images, activeIdx, eagerAll = false) {
+      if (!cardEl || !Array.isArray(images) || images.length <= 1) return;
+      const order = getSponsorSlidePriorityOrder(images.length, activeIdx);
+      const limitCount = eagerAll ? order.length : Math.min(order.length, 3);
+      for (let i = 0; i < limitCount; i++) {
+        const slideIdx = order[i];
+        const slideImg = cardEl.querySelector(`[data-sponsor-slide-img="${slideIdx}"]`);
+        if (slideImg) {
+          promoteSponsorSlideImgSrc(slideImg, i <= 2 ? "high" : "low");
+        }
+      }
+    }
+
+    function warmSponsorGallery(sponsorId) {
+      const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
+      if (!sponsor || !Array.isArray(sponsor.images) || sponsor.images.length < 2) return;
+      const activeIdx = getSponsorActiveSlideIndex(sponsorId, sponsor.images.length);
+      preloadSponsorGalleryImages(sponsor.images, activeIdx, { eagerAll: true });
+      document.querySelectorAll(`[data-sponsor-card="${CSS.escape(sponsorId)}"]`).forEach((cardEl) => {
+        warmSponsorCardDomImages(cardEl, sponsor.images, activeIdx, true);
+      });
+    }
+
+    function handleSponsorSlideImgError(imgEl) {
+      if (!imgEl) return;
+      imgEl.dataset.failed = "true";
+      imgEl.classList.add("opacity-0", "pointer-events-none");
+      imgEl.classList.remove("opacity-100");
+      if (imgEl.dataset.active === "true") {
+        const frame = imgEl.closest("[data-sponsor-photo-frame]");
+        const fallback = frame?.querySelector("[data-sponsor-fallback]");
+        const spinner = frame?.querySelector("[data-sponsor-loading-pill]");
+        if (spinner) {
+          spinner.classList.add("hidden");
+          spinner.classList.remove("inline-flex");
+        }
+        if (fallback) {
+          fallback.classList.remove("hidden");
+          fallback.classList.add("flex");
+        }
+      }
+    }
+
+    function scheduleAllSponsorsImagePreload(list) {
+      if (sponsorsPreloadObserver) {
+        sponsorsPreloadObserver.disconnect();
+        sponsorsPreloadObserver = null;
+      }
+      if (sponsorsIdleWarmTimer) {
+        clearTimeout(sponsorsIdleWarmTimer);
+        sponsorsIdleWarmTimer = null;
+      }
+      if (!Array.isArray(list) || list.length === 0) return;
+
+      const warmAllSponsors = () => {
+        // First pass: immediately preload active + next + prev photos for every sponsor card
+        list.forEach((sponsor) => {
+          if (!Array.isArray(sponsor.images) || sponsor.images.length === 0) return;
+          const activeIdx = getSponsorActiveSlideIndex(sponsor.id, sponsor.images.length);
+          preloadSponsorGalleryImages(sponsor.images, activeIdx, { eagerAll: false });
+          document.querySelectorAll(`[data-sponsor-card="${CSS.escape(sponsor.id)}"]`).forEach((cardEl) => {
+            warmSponsorCardDomImages(cardEl, sponsor.images, activeIdx, false);
+          });
+        });
+
+        // Second pass: gently warm all remaining photos (4th..8th) into DOM + memory cache
+        sponsorsIdleWarmTimer = setTimeout(() => {
+          list.forEach((sponsor) => {
+            if (!Array.isArray(sponsor.images) || sponsor.images.length <= 3) return;
+            const activeIdx = getSponsorActiveSlideIndex(sponsor.id, sponsor.images.length);
+            preloadSponsorGalleryImages(sponsor.images, activeIdx, { eagerAll: true });
+            document.querySelectorAll(`[data-sponsor-card="${CSS.escape(sponsor.id)}"]`).forEach((cardEl) => {
+              warmSponsorCardDomImages(cardEl, sponsor.images, activeIdx, true);
+            });
+          });
+        }, 300);
+      };
+
+      const carousel = document.getElementById("sponsors-carousel");
+      if (!carousel || typeof IntersectionObserver !== "function") {
+        warmAllSponsors();
+        return;
+      }
+
+      const rect = carousel.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 700 && rect.bottom > -700) {
+        warmAllSponsors();
+        return;
+      }
+
+      sponsorsPreloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            if (sponsorsPreloadObserver) {
+              sponsorsPreloadObserver.disconnect();
+              sponsorsPreloadObserver = null;
+            }
+            warmAllSponsors();
+          }
+        },
+        { rootMargin: "700px 0px" }
+      );
+      sponsorsPreloadObserver.observe(carousel);
+    }
+
     function getSponsorActiveSlideIndex(sponsorId, totalImages) {
       if (!totalImages || totalImages <= 1) return 0;
       const saved = sponsorCardSlideIndexById.get(sponsorId) || 0;
       return ((saved % totalImages) + totalImages) % totalImages;
+    }
+
+    function revealSponsorSlideInCard(cardEl, targetIdx) {
+      const slideImgs = cardEl.querySelectorAll("[data-sponsor-slide-img]");
+      const fallback = cardEl.querySelector("[data-sponsor-fallback]");
+      const spinner = cardEl.querySelector("[data-sponsor-loading-pill]");
+      let targetFailed = false;
+
+      slideImgs.forEach((img) => {
+        const imgIdx = Number(img.getAttribute("data-sponsor-slide-img"));
+        const isTarget = imgIdx === targetIdx;
+        img.dataset.active = isTarget ? "true" : "false";
+        if (isTarget) {
+          targetFailed = img.dataset.failed === "true";
+          img.classList.toggle("opacity-100", !targetFailed);
+          img.classList.toggle("opacity-0", targetFailed);
+          img.classList.toggle("z-[1]", !targetFailed);
+          img.classList.toggle("z-0", targetFailed);
+          img.classList.toggle("pointer-events-none", targetFailed);
+        } else {
+          img.classList.remove("opacity-100", "z-[1]");
+          img.classList.add("opacity-0", "z-0", "pointer-events-none");
+        }
+      });
+
+      if (spinner) {
+        spinner.classList.add("hidden");
+        spinner.classList.remove("inline-flex");
+      }
+      if (fallback) {
+        fallback.classList.toggle("hidden", !targetFailed);
+        fallback.classList.toggle("flex", targetFailed);
+      }
     }
 
     function updateSponsorCardPhotoDom(sponsorId, nextIndex) {
@@ -10243,15 +10635,14 @@
       sponsorCardSlideIndexById.set(sponsorId, idx);
       const nextSrc = sponsor.images[idx];
 
+      // Immediately warm the target and upcoming adjacent photos at high priority
+      preloadSponsorGalleryImages(sponsor.images, idx, { eagerAll: true });
+
       document.querySelectorAll(`[data-sponsor-card="${CSS.escape(sponsorId)}"]`).forEach((cardEl) => {
-        const imgEl = cardEl.querySelector("[data-sponsor-active-img]");
-        if (imgEl && imgEl.getAttribute("src") !== nextSrc) {
-          imgEl.style.opacity = "0.55";
-          imgEl.src = nextSrc;
-          requestAnimationFrame(() => {
-            imgEl.style.opacity = "1";
-          });
-        }
+        const token = String((Number(cardEl.dataset.slideToken || "0") || 0) + 1);
+        cardEl.dataset.slideToken = token;
+
+        // Instant feedback on counter & dots
         const counterEl = cardEl.querySelector("[data-sponsor-photo-counter]");
         if (counterEl) {
           counterEl.textContent = `${idx + 1} / ${total}`;
@@ -10265,13 +10656,74 @@
           dotEl.classList.toggle("w-1.5", !isActive);
           dotEl.setAttribute("aria-current", isActive ? "true" : "false");
         });
+
+        // Promote target + all remaining slide images into DOM so subsequent clicks are 0ms
+        warmSponsorCardDomImages(cardEl, sponsor.images, idx, true);
+
+        const targetImg = cardEl.querySelector(`[data-sponsor-slide-img="${idx}"]`);
+        if (!targetImg) return;
+        promoteSponsorSlideImgSrc(targetImg, "high");
+
+        const isDomReady = targetImg.dataset.failed === "true" || (targetImg.complete && targetImg.naturalWidth > 0);
+        if (isDomReady || isSponsorImageReady(nextSrc)) {
+          revealSponsorSlideInCard(cardEl, idx);
+          return;
+        }
+
+        // Slow-network fallback: keep current photo visible until target finishes decoding,
+        // showing a subtle loading pill only if it takes > 90ms.
+        const spinner = cardEl.querySelector("[data-sponsor-loading-pill]");
+        const spinnerTimer = setTimeout(() => {
+          if (cardEl.dataset.slideToken === token && spinner) {
+            spinner.classList.remove("hidden");
+            spinner.classList.add("inline-flex");
+          }
+        }, 90);
+
+        const finishSwap = () => {
+          clearTimeout(spinnerTimer);
+          if (cardEl.dataset.slideToken !== token) return;
+          revealSponsorSlideInCard(cardEl, idx);
+        };
+
+        const onLoad = () => {
+          if (typeof targetImg.decode === "function") {
+            targetImg.decode().catch(() => {}).finally(finishSwap);
+          } else {
+            finishSwap();
+          }
+        };
+
+        targetImg.addEventListener("load", onLoad, { once: true });
+        targetImg.addEventListener("error", finishSwap, { once: true });
       });
+    }
+
+    const SPONSOR_SLIDESHOW_INTERVAL_MS = 3500;
+    const SPONSOR_MANUAL_COOLDOWN_MS = 6000;
+    const sponsorCardPausedIds = new Set();
+    const sponsorCardCooldownUntil = new Map();
+
+    function setSponsorCardSlideshowPaused(sponsorId, paused, event = null) {
+      if (!sponsorId) return;
+      if (event && event.pointerType && event.pointerType !== "mouse") return;
+      if (paused) {
+        sponsorCardPausedIds.add(sponsorId);
+      } else {
+        sponsorCardPausedIds.delete(sponsorId);
+      }
+    }
+
+    function holdSponsorCardSlideshowCooldown(sponsorId, durationMs = SPONSOR_MANUAL_COOLDOWN_MS) {
+      if (!sponsorId) return;
+      sponsorCardCooldownUntil.set(sponsorId, Date.now() + durationMs);
     }
 
     function stepSponsorCardPhoto(event, sponsorId, delta) {
       if (event) event.stopPropagation();
       const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
       if (!sponsor || !sponsor.images || sponsor.images.length < 2) return;
+      holdSponsorCardSlideshowCooldown(sponsorId);
       const current = getSponsorActiveSlideIndex(sponsorId, sponsor.images.length);
       updateSponsorCardPhotoDom(sponsorId, current + delta);
     }
@@ -10280,6 +10732,7 @@
       if (event) event.stopPropagation();
       const sponsor = firestoreSponsors.find((s) => s.id === sponsorId);
       if (!sponsor || !sponsor.images || sponsor.images.length < 2) return;
+      holdSponsorCardSlideshowCooldown(sponsorId);
       updateSponsorCardPhotoDom(sponsorId, targetIdx);
     }
 
@@ -10291,6 +10744,10 @@
       const activeSrc = sponsor.images[activeIdx];
       const baseMeta = sponsor.place ? `Sponsor · ${sponsor.place}` : "Official Sponsor";
       const metaText = total > 1 ? `${baseMeta} · Photo ${activeIdx + 1} of ${total}` : baseMeta;
+
+      if (total > 1) {
+        preloadSponsorGalleryImages(sponsor.images, activeIdx, { eagerAll: true });
+      }
 
       openMediaLightbox({
         mediaType: "image",
@@ -10310,10 +10767,12 @@
       const images = Array.isArray(sponsor.images) ? sponsor.images : [];
       const total = images.length;
       const activeIdx = getSponsorActiveSlideIndex(sponsor.id, total);
-      const activeUrl = total > 0 ? escapeHtml(images[activeIdx]) : "";
+      const nextIdx = total > 1 ? (activeIdx + 1) % total : -1;
+      const prevIdx = total > 1 ? (activeIdx - 1 + total) % total : -1;
       const cloneAttr = isClone ? ' aria-hidden="true"' : "";
       const tabAttr = isClone ? ' tabindex="-1"' : "";
       const cloneClass = isClone ? " sponsor-slide-clone" : "";
+      const safeAlt = `${safeName}${safePlace ? ` — ${safePlace}` : ""}`;
 
       const editBtnHtml = isAdminUser
         ? `<button type="button"${tabAttr}
@@ -10330,16 +10789,16 @@
           <button type="button"${tabAttr}
                   onclick="stepSponsorCardPhoto(event, '${safeId}', -1)"
                   aria-label="Previous photo of ${safeName}"
-                  class="absolute left-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
+                  class="touch-manipulation absolute left-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
             <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
           <button type="button"${tabAttr}
                   onclick="stepSponsorCardPhoto(event, '${safeId}', 1)"
                   aria-label="Next photo of ${safeName}"
-                  class="absolute right-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
+                  class="touch-manipulation absolute right-2 top-1/2 z-10 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/75 text-white backdrop-blur-sm transition hover:border-amber-400 hover:bg-amber-500 hover:text-slate-950">
             <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2">
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3 pt-6 pb-2">
             <div class="pointer-events-auto flex items-center gap-1">
               ${images
                 .map((_, i) => {
@@ -10349,7 +10808,7 @@
                                   onclick="selectSponsorCardPhoto(event, '${safeId}', ${i})"
                                   aria-label="Show photo ${i + 1} of ${total}"
                                   aria-current="${isActive ? "true" : "false"}"
-                                  class="h-1.5 rounded-full transition-all duration-200 ${isActive ? "w-4 bg-amber-400" : "w-1.5 bg-white/45 hover:bg-white/80"}"></button>`;
+                                  class="touch-manipulation h-1.5 rounded-full transition-all duration-200 ${isActive ? "w-4 bg-amber-400" : "w-1.5 bg-white/45 hover:bg-white/80"}"></button>`;
                 })
                 .join("")}
             </div>
@@ -10358,19 +10817,42 @@
             </span>
           </div>
         `
-        : `<div class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/60 to-transparent"></div>`;
+        : `<div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-black/60 to-transparent"></div>`;
 
-      const photoFrameHtml = activeUrl
-        ? `<div onclick="openSponsorLightbox('${safeId}')"
+      const stackedImgsHtml = images
+        .map((url, i) => {
+          const safeUrl = escapeHtml(url);
+          const isActive = i === activeIdx;
+          const isImmediate = isActive || i === nextIdx || i === prevIdx || isSponsorImageReady(url);
+          const srcAttr = isImmediate ? `src="${safeUrl}"` : `data-src="${safeUrl}"`;
+          const priorityAttr = isActive ? ' fetchpriority="high"' : "";
+          const visibilityClasses = isActive
+            ? "opacity-100 z-[1]"
+            : "opacity-0 z-0 pointer-events-none";
+          return `<img data-sponsor-slide-img="${i}"
+                       data-active="${isActive ? "true" : "false"}"
+                       ${srcAttr}
+                       alt="${safeAlt}${total > 1 ? ` (Photo ${i + 1} of ${total})` : ""}"
+                       loading="eager"
+                       decoding="async"${priorityAttr}
+                       referrerpolicy="no-referrer"
+                       onerror="handleSponsorSlideImgError(this)"
+                       class="absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-200 ease-out group-hover:scale-[1.03] ${visibilityClasses}" />`;
+        })
+        .join("");
+
+      const photoFrameHtml = total > 0
+        ? `<div data-sponsor-photo-frame
+                onclick="openSponsorLightbox('${safeId}')"
                 class="group relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-slate-950">
-             <img data-sponsor-active-img
-                  src="${activeUrl}"
-                  alt="${safeName}${safePlace ? ` — ${safePlace}` : ""}"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                  onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');"
-                  class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
-             <div class="hidden h-full w-full flex-col items-center justify-center bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-500/15 px-4 text-center">
+             ${stackedImgsHtml}
+             <div data-sponsor-loading-pill
+                  aria-hidden="true"
+                  class="pointer-events-none hidden absolute top-2.5 left-2.5 z-20 items-center gap-1.5 rounded-full border border-amber-400/40 bg-slate-950/85 px-2.5 py-1 text-[10px] font-bold text-amber-200 shadow-md backdrop-blur-sm">
+               <span class="h-2.5 w-2.5 animate-spin rounded-full border-2 border-amber-400/35 border-t-amber-300"></span>
+               Loading...
+             </div>
+             <div data-sponsor-fallback class="hidden absolute inset-0 z-[2] h-full w-full flex-col items-center justify-center bg-gradient-to-br from-amber-500/15 via-slate-900 to-emerald-500/15 px-4 text-center">
                <span class="font-display text-2xl tracking-wider text-amber-300">${escapeHtml(getOrganiserInitials(sponsor.sponsorName))}</span>
                <span class="mt-1 text-[11px] font-semibold text-slate-400">${safeName}</span>
              </div>
@@ -10385,6 +10867,9 @@
       return `
         <div class="sponsor-slide${cloneClass}"${cloneAttr}>
           <article data-sponsor-card="${safeId}"
+                   onpointerenter="warmSponsorGallery('${safeId}'); setSponsorCardSlideshowPaused('${safeId}', true, event)"
+                   onpointerleave="setSponsorCardSlideshowPaused('${safeId}', false, event)"
+                   ontouchstart="warmSponsorGallery('${safeId}'); holdSponsorCardSlideshowCooldown('${safeId}')"
                    class="relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-b from-slate-900/95 to-slate-950 text-left shadow-xl shadow-black/40 transition duration-200 hover:border-amber-400/60 hover:shadow-amber-500/10">
             <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-amber-400/75 to-transparent" aria-hidden="true"></div>
             ${photoFrameHtml}
@@ -10435,6 +10920,40 @@
         clearInterval(sponsorAutoSlideTimer);
         sponsorAutoSlideTimer = null;
       }
+
+      const list = getDisplayedSponsors();
+      const hasMultiPhotoSponsor = list.some((s) => Array.isArray(s.images) && s.images.length > 1);
+      if (!hasMultiPhotoSponsor) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      sponsorAutoSlideTimer = setInterval(() => {
+        if (document.hidden) return;
+
+        const lightbox = document.getElementById("lightbox");
+        const sponsorModal = document.getElementById("sponsor-modal");
+        const cropModal = document.getElementById("sponsor-crop-modal");
+        const modalOpen =
+          (lightbox && !lightbox.classList.contains("hidden")) ||
+          (sponsorModal && !sponsorModal.classList.contains("hidden")) ||
+          (cropModal && !cropModal.classList.contains("hidden"));
+        if (modalOpen) return;
+
+        const carousel = document.getElementById("sponsors-carousel");
+        if (!carousel || carousel.classList.contains("hidden")) return;
+        const rect = carousel.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+
+        const now = Date.now();
+        const activeList = getDisplayedSponsors();
+        activeList.forEach((sponsor) => {
+          if (!Array.isArray(sponsor.images) || sponsor.images.length < 2) return;
+          if (sponsorCardPausedIds.has(sponsor.id)) return;
+          const cooldownUntil = sponsorCardCooldownUntil.get(sponsor.id) || 0;
+          if (now < cooldownUntil) return;
+          const current = getSponsorActiveSlideIndex(sponsor.id, sponsor.images.length);
+          updateSponsorCardPhotoDom(sponsor.id, current + 1);
+        });
+      }, SPONSOR_SLIDESHOW_INTERVAL_MS);
     }
 
     function renderSponsors() {
@@ -10473,6 +10992,7 @@
       } else {
         if (carousel) carousel.classList.remove("hidden");
         track.innerHTML = list.map((s) => buildSponsorSlideHtml(s, false)).join("");
+        scheduleAllSponsorsImagePreload(list);
       }
 
       syncSponsorsAutoPhotoSlideshow();
@@ -11539,6 +12059,7 @@
           const fileRef = storageRef(storage, candidateStoragePath);
           const task = uploadBytesResumable(fileRef, optimized.blob, {
             contentType: optimized.contentType,
+            cacheControl: "public, max-age=31536000, immutable",
             customMetadata: { ownerUid: auth.currentUser.uid }
           });
           task.on(
@@ -14184,6 +14705,7 @@
     }
 
     function maybeSyncDeletedDrawDeckCleanup() {
+      if (isCaptainsDrawDemoMode()) return;
       if (!isAdminUser || !auth?.currentUser || !db) return;
       if (hasAutoCleanedOrphanedDraw || isSavingDrawAction || isPublishingFixtures) return;
       if (CAPTAINS_DRAW_LOCK_CONFIG.isPublished === true) return;
@@ -14223,6 +14745,20 @@
     }
 
     function syncCaptainsDrawListeners(user) {
+      if (isCaptainsDrawDemoMode()) {
+        if (typeof unsubscribeCaptainsDrawSlots === "function") {
+          unsubscribeCaptainsDrawSlots();
+          unsubscribeCaptainsDrawSlots = null;
+        }
+        if (typeof unsubscribeCaptainsDrawDeck === "function") {
+          unsubscribeCaptainsDrawDeck();
+          unsubscribeCaptainsDrawDeck = null;
+        }
+        ensureLocalDrawDeck();
+        syncCaptainsDrawStudioVisibility();
+        renderCaptainsDrawStudio();
+        return;
+      }
       if (!isAdminUser || !user || !db) {
         detachCaptainsDrawListeners();
         return;
@@ -14426,11 +14962,11 @@
     }
 
     function toggleCaptainsDrawPanel() {
-      if (!isAdminUser) {
-        openAdminPrompt("Digital Captains Draw is available only for Tournament Admins.");
-        return;
-      }
-      if (isCaptainsDrawLockedByPublish()) {
+      if (!canAccessCaptainsDrawStudio()) {
+        if (!isAdminUser) {
+          openAdminPrompt("Digital Captains Draw is available only for Tournament Admins.");
+          return;
+        }
         syncCaptainsDrawStudioVisibility();
         showToast("Final fixtures are published and Draw Studio is locked.", "info");
         return;
@@ -14471,7 +15007,7 @@
     }
 
     function selectCaptainForDraw(teamSlot) {
-      if (!isAdminUser || isSpinningCaptainRoulette || isSavingDrawAction) return;
+      if (!canAccessCaptainsDrawStudio() || isSpinningCaptainRoulette || isSavingDrawAction) return;
       const alreadyDrawn = Array.from(captainsDrawByCode.values()).some((d) => d.teamSlot === teamSlot);
       if (alreadyDrawn) return;
       selectedDrawTeamSlot = teamSlot;
@@ -14495,7 +15031,7 @@
     }
 
     function pickRandomCaptainForDraw() {
-      if (!isAdminUser || isSpinningCaptainRoulette || isSavingDrawAction) return;
+      if (!canAccessCaptainsDrawStudio() || isSpinningCaptainRoulette || isSavingDrawAction) return;
       const remaining = getUndrawnTeams();
       if (remaining.length === 0) {
         showToast("All 24 captains have already drawn their group cards!", "success");
@@ -14548,7 +15084,9 @@
     }
 
     async function drawSealedCard(deckIndex) {
-      if (!isAdminUser || !auth?.currentUser || isSpinningCaptainRoulette || isSavingDrawAction || isCaptainsDrawLockedByPublish()) return;
+      const demoMode = isCaptainsDrawDemoMode();
+      if (!demoMode && (!isAdminUser || !auth?.currentUser || isCaptainsDrawLockedByPublish())) return;
+      if (isSpinningCaptainRoulette || isSavingDrawAction) return;
       if (!Number.isInteger(deckIndex) || deckIndex < 0 || deckIndex > 23) return;
       ensureLocalDrawDeck();
       if (drawDeckOrder.length !== 24) return;
@@ -14584,7 +15122,6 @@
       const safeTeamName = String(team.teamName || `Team ${team.slot}`).trim().slice(0, 60);
       const safeCaptainName = String(team.captainName || "").trim().slice(0, 60);
 
-      isSavingDrawAction = true;
       const slotPayload = {
         cardCode,
         group,
@@ -14594,9 +15131,39 @@
         teamName: safeTeamName,
         captainName: safeCaptainName,
         drawOrder: nextDrawOrder,
-        drawnAt: serverTimestamp(),
-        drawnByUid: auth.currentUser.uid
+        drawnAt: demoMode ? Date.now() : serverTimestamp(),
+        drawnByUid: demoMode ? "demo" : auth.currentUser.uid
       };
+
+      if (demoMode) {
+        captainsDrawByCode.set(cardCode, { ...slotPayload });
+        lastHighlightedDrawCode = cardCode;
+        lastDrawRevealMessage = safeCaptainName
+          ? `${safeTeamName} (Captain: ${safeCaptainName}) drew ${cardCode} → Placed in Group ${group}, Slot ${cardCode}!`
+          : `${safeTeamName} drew ${cardCode} → Placed in Group ${group}, Slot ${cardCode}!`;
+        selectedDrawTeamSlot = null;
+
+        const groupCount = DRAW_GROUPS.includes(group)
+          ? [`${group}1`, `${group}2`, `${group}3`].filter((code) => captainsDrawByCode.has(code)).length
+          : 0;
+        if (isFinalDraw) {
+          drawStageOpenState.groups = true;
+          drawStageOpenState.leagueMatches = true;
+          drawStageOpenState.league = true;
+        }
+        playDrawChime(isFinalDraw || groupCount === 3 ? "complete" : "flip");
+        showToast(`${safeTeamName} → Group ${group} (${cardCode})`, "success");
+        renderCaptainsDrawStudio();
+
+        setTimeout(() => {
+          if (lastHighlightedDrawCode === cardCode) {
+            lastHighlightedDrawCode = null;
+          }
+        }, 1600);
+        return;
+      }
+
+      isSavingDrawAction = true;
 
       try {
         const batch = writeBatch(db);
@@ -14646,7 +15213,9 @@
     }
 
     async function reshuffleClosedDrawCards() {
-      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
+      const demoMode = isCaptainsDrawDemoMode();
+      if (!demoMode && (!isAdminUser || !auth?.currentUser || isCaptainsDrawLockedByPublish())) return;
+      if (isSavingDrawAction || isSpinningCaptainRoulette) return;
       ensureLocalDrawDeck();
 
       const openIndices = [];
@@ -14668,6 +15237,14 @@
       openIndices.forEach((deckIdx, i) => {
         nextDeck[deckIdx] = shuffledOpen[i];
       });
+
+      if (demoMode) {
+        drawDeckOrder = nextDeck;
+        playDrawChime("tick");
+        showToast(`Reshuffled ${openCodes.length} remaining sealed cards!`, "success");
+        renderCaptainsDrawStudio();
+        return;
+      }
 
       isSavingDrawAction = true;
       try {
@@ -14691,7 +15268,9 @@
     }
 
     async function undoLastCaptainDraw() {
-      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
+      const demoMode = isCaptainsDrawDemoMode();
+      if (!demoMode && (!isAdminUser || !auth?.currentUser || isCaptainsDrawLockedByPublish())) return;
+      if (isSavingDrawAction || isSpinningCaptainRoulette) return;
       const drawnEntries = Array.from(captainsDrawByCode.values());
       if (drawnEntries.length === 0) {
         showToast("No drawn cards to undo.", "info");
@@ -14699,6 +15278,15 @@
       }
       drawnEntries.sort((a, b) => (b.drawOrder || 0) - (a.drawOrder || 0));
       const latest = drawnEntries[0];
+
+      if (demoMode) {
+        captainsDrawByCode.delete(latest.cardCode);
+        selectedDrawTeamSlot = latest.teamSlot;
+        lastDrawRevealMessage = `Re-sealed card ${latest.cardCode}. ${latest.teamName} is back on stage to draw again.`;
+        showToast(`Undid ${latest.teamName} (${latest.cardCode}).`, "info");
+        renderCaptainsDrawStudio();
+        return;
+      }
 
       isSavingDrawAction = true;
       try {
@@ -14872,7 +15460,9 @@
     }
 
     async function resetFullCaptainsDraw() {
-      if (!isAdminUser || !auth?.currentUser || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
+      const demoMode = isCaptainsDrawDemoMode();
+      if (!demoMode && (!isAdminUser || !auth?.currentUser || isCaptainsDrawLockedByPublish())) return;
+      if (isSavingDrawAction || isSpinningCaptainRoulette) return;
       const resetBtn = document.getElementById("draw-reset-btn");
 
       if (!pendingDrawResetConfirm) {
@@ -14886,6 +15476,20 @@
         return;
       }
 
+      if (demoMode) {
+        pendingDrawResetConfirm = false;
+        clearTimeout(pendingDrawResetTimer);
+        if (resetBtn) resetBtn.textContent = "Reset Draw";
+        captainsDrawByCode = new Map();
+        drawDeckOrder = [];
+        resetLocalDrawStudioUIState();
+        ensureLocalDrawDeck();
+        playDrawChime("tick");
+        renderCaptainsDrawStudio();
+        showToast("Demo draw reset to 0 / 24. Official published schedule is untouched.", "success");
+        return;
+      }
+
       await executeFullCaptainsDrawReset({ allowWhenPublished: false, openStudioAfter: false });
     }
 
@@ -14894,10 +15498,21 @@
       const publishLabel = document.getElementById("draw-publish-btn-label");
       const isPublished = Boolean(publishedFixturesData?.isPublished);
       const drawnCount = captainsDrawByCode.size;
+      const isPublishLockedAlways = Boolean(CAPTAINS_DRAW_LOCK_CONFIG.disablePublishAlways) || isCaptainsDrawDemoMode();
 
       if (publishBtn) {
+        if (isPublishLockedAlways) {
+          publishBtn.disabled = true;
+          publishBtn.setAttribute("aria-disabled", "true");
+          publishBtn.title = "Publish is disabled — official schedule is already published (Demo Mode)";
+          if (publishLabel) {
+            publishLabel.textContent = "Publish Disabled";
+          }
+          return;
+        }
         const all24Drawn = drawnCount >= 24;
         publishBtn.disabled = isSavingDrawAction || isPublishingFixtures || isSpinningCaptainRoulette || !all24Drawn;
+        publishBtn.setAttribute("aria-disabled", String(publishBtn.disabled));
         publishBtn.title = all24Drawn
           ? "Publish Groups A–H, Knockout Stage Progression, and Track Live Matches publicly under Opening Fixtures"
           : `Draw all 24 teams to enable Publish (${drawnCount}/24 drawn)`;
@@ -14912,6 +15527,10 @@
     }
 
     async function publishCaptainsDrawToPublic() {
+      if (CAPTAINS_DRAW_LOCK_CONFIG.disablePublishAlways || isCaptainsDrawDemoMode()) {
+        showToast("Publish is disabled — the official schedule is already published (Demo Mode).", "info");
+        return;
+      }
       if (!isAdminUser || !auth?.currentUser || isPublishingFixtures || isSavingDrawAction || isSpinningCaptainRoulette || isCaptainsDrawLockedByPublish()) return;
       if (captainsDrawByCode.size < 24) {
         showToast(`Complete all 24 team draws (${captainsDrawByCode.size}/24) before publishing.`, "info");
@@ -14982,7 +15601,7 @@
       publicFixturesRenderRaf = window.requestAnimationFrame(() => {
         publicFixturesRenderRaf = null;
         renderPublicPublishedFixtures();
-        if (isAdminUser) {
+        if (canAccessCaptainsDrawStudio()) {
           renderCaptainsDrawStudio();
         }
       });
@@ -18176,7 +18795,7 @@
 
       const wrapper = document.getElementById("captains-draw-admin-wrapper");
       syncCaptainsDrawStudioVisibility();
-      if (!wrapper || !isAdminUser || isCaptainsDrawLockedByPublish()) return;
+      if (!wrapper || !canAccessCaptainsDrawStudio()) return;
 
       ensureLocalDrawDeck();
       const drawnCount = captainsDrawByCode.size;
@@ -18688,6 +19307,10 @@
     window.selectSponsorCardPhoto = selectSponsorCardPhoto;
     window.openSponsorLightbox = openSponsorLightbox;
     window.stepLightboxSponsorPhoto = stepLightboxSponsorPhoto;
+    window.warmSponsorGallery = warmSponsorGallery;
+    window.handleSponsorSlideImgError = handleSponsorSlideImgError;
+    window.setSponsorCardSlideshowPaused = setSponsorCardSlideshowPaused;
+    window.holdSponsorCardSlideshowCooldown = holdSponsorCardSlideshowCooldown;
     window.adminSignOut = adminSignOut;
     window.seedConfirmedTeamsToFirebase = () => seedConfirmedTeamsToFirebase(false);
     window.seedTournamentHistoryToFirebase = () => seedTournamentHistoryToFirebase(false);
@@ -19592,7 +20215,7 @@
       }
 
       grid.innerHTML = allItems
-        .map((item) => {
+        .map((item, idx) => {
           const safeId = escapeHtml(item.id);
           const safeTitle = escapeHtml(item.title || "Tournament Media");
           const safeCaption = escapeHtml(item.caption || "");
@@ -19600,6 +20223,7 @@
           const safeThumb = escapeHtml(
             item.thumbnailUrl || (item.youtubeId ? `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg` : "")
           );
+          const imgLoadingAttr = idx < 8 ? "eager" : "lazy";
           const filterType = item.mediaType === "image" ? "image" : "video";
           const categoryKey = item.mediaType === "image"
             ? (GALLERY_PIC_CATEGORIES.includes(item.category) ? item.category : "posters")
@@ -19617,7 +20241,8 @@
                       class="group/media relative block aspect-[16/10] w-full overflow-hidden bg-slate-950 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
                 <img src="${safeThumb}"
                      alt="${safeTitle}"
-                     loading="lazy"
+                     loading="${imgLoadingAttr}"
+                     decoding="async"
                      referrerpolicy="no-referrer"
                      onerror="this.style.display='none'"
                      class="h-full w-full object-cover transition duration-300 group-hover/media:scale-[1.04]" />
@@ -19631,7 +20256,8 @@
             const videoVisual = safeThumb
               ? `<img src="${safeThumb}"
                       alt="${safeTitle}"
-                      loading="lazy"
+                      loading="${imgLoadingAttr}"
+                      decoding="async"
                       referrerpolicy="no-referrer"
                       onerror="this.style.display='none'"
                       class="h-full w-full object-cover transition duration-300 group-hover/media:scale-[1.04]" />`
@@ -19659,7 +20285,8 @@
                 </div>
                 <img src="${safeUrl}"
                      alt="${safeTitle}"
-                     loading="lazy"
+                     loading="${imgLoadingAttr}"
+                     decoding="async"
                      referrerpolicy="no-referrer"
                      onerror="this.style.display='none'"
                      class="relative h-full w-full object-cover transition duration-300 group-hover/media:scale-[1.04]" />
@@ -20365,7 +20992,7 @@
             coreTeamsReady = true;
             renderTeams();
             updateAdminAuthUI();
-            if (isAdminUser) {
+            if (canAccessCaptainsDrawStudio()) {
               renderCaptainsDrawStudio();
             }
             schedulePersistWarmCache();
