@@ -684,6 +684,210 @@
         "viewerId",
         "lastSeen"
       ]
+    },
+    "PointsTableEntry": {
+      "title": "PointsTableEntry",
+      "description": "Publicly readable, admin-editable Top 10 tournament points table standing row (rank-1 through rank-10).",
+      "type": "object",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "description": "Standing rank from 1 to 10 matching document ID rank-<rank>."
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Official team name in the Top 10 points table."
+        },
+        "group": {
+          "type": "string",
+          "maxLength": 1,
+          "pattern": "^(|[A-H])$",
+          "description": "Optional league group letter (A through H) or empty string."
+        },
+        "played": {
+          "type": "integer",
+          "description": "Total matches played (0 to 50)."
+        },
+        "won": {
+          "type": "integer",
+          "description": "Total matches won (0 to 50)."
+        },
+        "lost": {
+          "type": "integer",
+          "description": "Total matches lost (0 to 50)."
+        },
+        "tiedOrNr": {
+          "type": "integer",
+          "description": "Total tied or no-result matches (0 to 50)."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total tournament points (0 to 200)."
+        },
+        "nrr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "pattern": "^[+-]?[0-9]{1,2}(\\.[0-9]{1,3})?$",
+          "description": "Formatted Net Run Rate string (e.g., +1.450, -0.320, 0.000)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest points table update."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who updated this standing."
+        }
+      },
+      "required": [
+        "rank",
+        "teamName",
+        "group",
+        "played",
+        "won",
+        "lost",
+        "tiedOrNr",
+        "points",
+        "nrr",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    },
+    "LeaderboardBatsman": {
+      "title": "LeaderboardBatsman",
+      "description": "Publicly readable, admin-editable Top 5 Batsmen leaderboard row (rank-1 through rank-5).",
+      "type": "object",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "description": "Leaderboard rank from 1 to 5 matching document ID rank-<rank>."
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Batsman full name."
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Batsman team name."
+        },
+        "innings": {
+          "type": "integer",
+          "description": "Number of innings batted (0 to 50)."
+        },
+        "runs": {
+          "type": "integer",
+          "description": "Total runs scored (0 to 5000)."
+        },
+        "highScore": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^(|[0-9]{1,3}\\*?)$",
+          "description": "Optional highest individual score (e.g., 78* or 64) or empty string."
+        },
+        "strikeRate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|[0-9]{1,3}(\\.[0-9]{1,2})?)$",
+          "description": "Optional batting strike rate (e.g., 168.40) or empty string."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest batting leaderboard update."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who updated this batsman entry."
+        }
+      },
+      "required": [
+        "rank",
+        "playerName",
+        "teamName",
+        "innings",
+        "runs",
+        "highScore",
+        "strikeRate",
+        "updatedAt",
+        "updatedByUid"
+      ]
+    },
+    "LeaderboardBowler": {
+      "title": "LeaderboardBowler",
+      "description": "Publicly readable, admin-editable Top 5 Bowlers leaderboard row (rank-1 through rank-5).",
+      "type": "object",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "description": "Leaderboard rank from 1 to 5 matching document ID rank-<rank>."
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Bowler full name."
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Bowler team name."
+        },
+        "innings": {
+          "type": "integer",
+          "description": "Number of innings bowled (0 to 50)."
+        },
+        "wickets": {
+          "type": "integer",
+          "description": "Total wickets taken (0 to 200)."
+        },
+        "bestFigures": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^(|[0-9]{1,2}/[0-9]{1,3})$",
+          "description": "Optional best bowling figures (e.g., 4/12) or empty string."
+        },
+        "economy": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|[0-9]{1,2}(\\.[0-9]{1,2})?)$",
+          "description": "Optional bowling economy rate (e.g., 5.40) or empty string."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest bowling leaderboard update."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the verified admin who updated this bowler entry."
+        }
+      },
+      "required": [
+        "rank",
+        "playerName",
+        "teamName",
+        "innings",
+        "wickets",
+        "bestFigures",
+        "economy",
+        "updatedAt",
+        "updatedByUid"
+      ]
     }
   },
   "firestore": {
@@ -738,6 +942,18 @@
     "/liveViewers/{viewerId}": {
       "schema": { "$ref": "#/entities/LiveViewer" },
       "description": "Ephemeral real-time online viewer presence documents storing viewerId and server lastSeen timestamp to display concurrent online viewers."
+    },
+    "/pointsTable/{rankId}": {
+      "schema": { "$ref": "#/entities/PointsTableEntry" },
+      "description": "Publicly readable, admin-editable Top 10 teams points table standings (rank-1 through rank-10)."
+    },
+    "/leaderboardBatsmen/{rankId}": {
+      "schema": { "$ref": "#/entities/LeaderboardBatsman" },
+      "description": "Publicly readable, admin-editable Top 5 Batsmen tournament leaderboard (rank-1 through rank-5)."
+    },
+    "/leaderboardBowlers/{rankId}": {
+      "schema": { "$ref": "#/entities/LeaderboardBowler" },
+      "description": "Publicly readable, admin-editable Top 5 Bowlers tournament leaderboard (rank-1 through rank-5)."
     }
   }
 }

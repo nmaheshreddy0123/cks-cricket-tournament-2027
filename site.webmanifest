@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "images/cks_logo.png",
-      "sizes": "512x512",
+      "sizes": "1280x1282",
       "type": "image/png",
       "purpose": "any"
     },

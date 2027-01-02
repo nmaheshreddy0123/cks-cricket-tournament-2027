@@ -230,49 +230,104 @@
         .then((cfg) => {
           if (!cfg || !cfg.projectId || !cfg.apiKey) return null;
           const dbId = cfg.firestoreDatabaseId || "(default)";
-          const base =
+          const docRoot =
+            "projects/" +
+            cfg.projectId +
+            "/databases/" +
+            dbId +
+            "/documents";
+          const docsEndpoint =
             "https://firestore.googleapis.com/v1/projects/" +
             encodeURIComponent(cfg.projectId) +
             "/databases/" +
             encodeURIComponent(dbId) +
-            "/documents/";
+            "/documents";
           const qsKey = "key=" + encodeURIComponent(cfg.apiKey);
 
-          const fetchRest = (url) =>
-            fetch(url, { mode: "cors", credentials: "omit" })
-              .then((r) => {
-                if (r.status === 404) return { __notFound: true };
-                return r.ok ? r.json() : null;
-              })
+          const postFirestoreRest = (suffix, payload) =>
+            fetch(docsEndpoint + suffix + "?" + qsKey, {
+              method: "POST",
+              mode: "cors",
+              credentials: "omit",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            })
+              .then((r) => (r.ok ? r.json() : null))
               .catch(() => null);
 
+          const runQueryRest = (collectionId, limitCount) =>
+            postFirestoreRest(":runQuery", {
+              structuredQuery: {
+                from: [{ collectionId }],
+                limit: limitCount
+              }
+            });
+
+          const batchGetRest = (relativePaths) =>
+            postFirestoreRest(":batchGet", {
+              documents: relativePaths.map((rel) => docRoot + "/" + rel)
+            });
+
+          const decodeRunQueryDocs = (rows, includeId) => {
+            if (!Array.isArray(rows)) return null;
+            const out = [];
+            for (let i = 0; i < rows.length; i += 1) {
+              const docObj = rows[i] && rows[i].document;
+              if (!docObj || !docObj.fields) continue;
+              const decoded = decodeRestFields(docObj.fields);
+              out.push(includeId ? { id: extractDocId(docObj.name), ...decoded } : decoded);
+            }
+            return out;
+          };
+
           return Promise.all([
-            fetchRest(base + "cksTeams?pageSize=24&" + qsKey),
-            fetchRest(base + "publishedFixtures/current?" + qsKey),
-            fetchRest(base + "knockoutMatches/current?" + qsKey),
-            fetchRest(base + "matchScheduleOverrides?pageSize=40&" + qsKey),
-            fetchRest(base + "matchDetails?pageSize=40&" + qsKey)
-          ]).then(([teamsRes, pubRes, koRes, overridesRes, detailsRes]) => {
-            const teams = Array.isArray(teamsRes?.documents)
-              ? teamsRes.documents.map((d) => decodeRestFields(d.fields))
-              : null;
-            const hasPublishedFixtures = Boolean(pubRes && (pubRes.__notFound || pubRes.fields));
-            const publishedFixtures = pubRes && pubRes.fields ? decodeRestFields(pubRes.fields) : null;
-            const knockoutMatches = koRes && koRes.fields ? decodeRestFields(koRes.fields) : null;
-            const scheduleOverrides = Array.isArray(overridesRes?.documents)
-              ? overridesRes.documents.map((d) => ({ id: extractDocId(d.name), ...decodeRestFields(d.fields) }))
-              : null;
-            const matchDetails = Array.isArray(detailsRes?.documents)
-              ? detailsRes.documents.map((d) => ({ id: extractDocId(d.name), ...decodeRestFields(d.fields) }))
-              : null;
+            runQueryRest("cksTeams", 24),
+            batchGetRest(["publishedFixtures/current", "knockoutMatches/current"]),
+            runQueryRest("matchScheduleOverrides", 40),
+            runQueryRest("matchDetails", 40),
+            runQueryRest("pointsTable", 10),
+            runQueryRest("leaderboardBatsmen", 5),
+            runQueryRest("leaderboardBowlers", 5)
+          ]).then(([teamsRows, batchRows, overridesRows, detailsRows, ptsRows, batRows, bowlRows]) => {
+            const teams = decodeRunQueryDocs(teamsRows, false);
+            let hasPublishedFixtures = false;
+            let publishedFixtures = null;
+            let knockoutMatches = null;
+
+            if (Array.isArray(batchRows)) {
+              for (let i = 0; i < batchRows.length; i += 1) {
+                const item = batchRows[i];
+                const foundName = item && item.found && typeof item.found.name === "string" ? item.found.name : "";
+                const missingName = item && typeof item.missing === "string" ? item.missing : "";
+                if (foundName.endsWith("/publishedFixtures/current")) {
+                  hasPublishedFixtures = true;
+                  publishedFixtures = item.found.fields ? decodeRestFields(item.found.fields) : null;
+                } else if (missingName.endsWith("/publishedFixtures/current")) {
+                  hasPublishedFixtures = true;
+                  publishedFixtures = null;
+                } else if (foundName.endsWith("/knockoutMatches/current")) {
+                  knockoutMatches = item.found.fields ? decodeRestFields(item.found.fields) : null;
+                }
+              }
+            }
+
+            const scheduleOverrides = decodeRunQueryDocs(overridesRows, true);
+            const matchDetails = decodeRunQueryDocs(detailsRows, true);
+            const pointsTable = decodeRunQueryDocs(ptsRows, true);
+            const leaderboardBatsmen = decodeRunQueryDocs(batRows, true);
+            const leaderboardBowlers = decodeRunQueryDocs(bowlRows, true);
+
             return {
-              hasTeams: Boolean(teamsRes && !teamsRes.__notFound),
+              hasTeams: Array.isArray(teams),
               hasPublishedFixtures,
               teams,
               publishedFixtures,
               knockoutMatches,
               scheduleOverrides,
-              matchDetails
+              matchDetails,
+              pointsTable,
+              leaderboardBatsmen,
+              leaderboardBowlers
             };
           });
         })
@@ -1360,7 +1415,17 @@
       animation: cks-loader-bail-right 1.55s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
+    .cks-arena-tab-btn {
+      position: relative;
+      transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+    }
+    .cks-arena-tab-btn .cks-arena-tab-bar {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .cks-arena-tab-btn,
+      .cks-arena-tab-btn .cks-arena-tab-bar,
       .cks-finale-trophy,
       .cks-schedule-card,
       .cks-crazy-emblem,
@@ -1431,11 +1496,7 @@
     function handleLogoError(img) {
       const candidates = [
         "images/cks_logo.png",
-        "cks_logo.png",
-        "images/cks-logo.jpg",
-        "cks-logo.jpg",
-        "images/cks-logo.jpeg",
-        "cks-logo.jpeg"
+        "images/cks_og_logo.jpg"
       ];
       let attempt = parseInt(img.getAttribute("data-attempt") || "0", 10) + 1;
       if (attempt < candidates.length) {
@@ -2304,8 +2365,8 @@
         <div id="public-published-fixtures-content" class="space-y-5"></div>
       </div>
 
-      <!-- ==================== EXPANDABLE DIGITAL CAPTAINS DRAW STUDIO (DEMO MODE) ==================== -->
-      <div id="captains-draw-admin-wrapper" data-schedule-filter="schedule" class="mt-6">
+      <!-- ==================== EXPANDABLE DIGITAL CAPTAINS DRAW STUDIO (HIDDEN) ==================== -->
+      <div id="captains-draw-admin-wrapper" data-schedule-filter="schedule" class="hidden mt-6">
         <div class="rounded-2xl border border-amber-400/45 bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 shadow-2xl">
           <!-- Expandable Header Bar -->
           <button id="captains-draw-toggle-btn"
@@ -5130,6 +5191,187 @@
     </div>
   </div>
 
+  <!-- Shared Datalist for 24 Confirmed CKS Teams (used by Points Table & Leaderboards Editors) -->
+  <datalist id="cks-all-teams-datalist"></datalist>
+
+  <!-- ==================== POINTS TABLE EDITOR MODAL (ADMIN & CO-ADMIN ONLY) ==================== -->
+  <div id="points-table-editor-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="points-table-editor-title"
+       onclick="closePointsTableEditorModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-2.5 backdrop-blur-md sm:p-4">
+    <div class="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-amber-400/50 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+         onclick="event.stopPropagation()">
+      <div class="h-1.5 w-full shrink-0 bg-gradient-to-r from-amber-300 via-yellow-300 to-emerald-400" aria-hidden="true"></div>
+
+      <!-- Modal Header -->
+      <div class="flex shrink-0 items-start justify-between gap-3 border-b border-slate-800/90 bg-slate-900/85 px-4 py-3.5 sm:px-5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-amber-300">
+            <span>Admin Editor</span>
+            <span class="text-slate-600" aria-hidden="true">·</span>
+            <span class="font-mono tabular-nums text-slate-300" id="points-table-editor-count-label">0 / 10 Teams</span>
+          </div>
+          <h3 id="points-table-editor-title" class="font-display mt-0.5 text-xl tracking-wider text-white sm:text-2xl">
+            EDIT TOP 10 POINTS TABLE
+          </h3>
+          <p class="mt-0.5 text-xs text-slate-400">
+            Update team standings, matches played, wins, losses, points &amp; net run rate. Visible live to all visitors.
+          </p>
+        </div>
+        <button type="button"
+                onclick="closePointsTableEditorModal()"
+                aria-label="Close points table editor"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/90 text-sm font-bold text-slate-300 transition hover:border-rose-400/60 hover:bg-rose-600 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Utility Toolbar -->
+      <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-900/50 px-4 py-2.5 sm:px-5">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="points-editor-add-row-btn"
+                  type="button"
+                  onclick="addPointsTableEditorRow()"
+                  class="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-45">
+            <span>+ Add Team</span>
+          </button>
+          <button type="button"
+                  onclick="autoFillPointsTableFromMatches()"
+                  title="Calculate Top 10 standings from completed matches"
+                  class="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-cyan-400/45 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold text-cyan-200 transition hover:bg-cyan-400 hover:text-slate-950">
+            <span>Auto-Fill from Matches</span>
+          </button>
+          <button type="button"
+                  onclick="sortPointsTableEditorRows()"
+                  title="Sort rows by Points and NRR"
+                  class="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/45 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950">
+            <span>Sort by Pts &amp; NRR</span>
+          </button>
+        </div>
+        <button type="button"
+                onclick="clearPointsTableEditorRows()"
+                class="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-200 transition hover:bg-rose-600 hover:text-white">
+          Clear Rows
+        </button>
+      </div>
+
+      <!-- Scrollable Rows -->
+      <form id="points-table-editor-form"
+            onsubmit="event.preventDefault(); savePointsTableFromEditor();"
+            class="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div class="flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3.5 py-3.5 sm:px-5 sm:py-4">
+          <div id="points-table-editor-rows" class="space-y-2.5"></div>
+          <p id="points-table-editor-error" class="hidden rounded-xl border border-red-500/40 bg-red-950/35 px-3 py-2 text-xs font-semibold text-red-200"></p>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 bg-slate-900/95 px-4 py-3 sm:px-5 sm:py-3.5">
+          <p class="text-[11px] text-slate-400">Tip: Select any of the 24 teams to auto-detect Group (A–H).</p>
+          <div class="ml-auto flex items-center gap-2">
+            <button type="button"
+                    onclick="closePointsTableEditorModal()"
+                    class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-slate-300 transition hover:border-slate-500 hover:text-white">
+              Cancel
+            </button>
+            <button id="points-table-editor-save-btn"
+                    type="submit"
+                    class="gold-gradient rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-50">
+              Save Points Table
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LEADERBOARD EDITOR MODAL (ADMIN & CO-ADMIN ONLY) ==================== -->
+  <div id="leaderboard-editor-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="leaderboard-editor-title"
+       onclick="closeLeaderboardEditorModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-2.5 backdrop-blur-md sm:p-4">
+    <div class="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-violet-400/50 bg-slate-950 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+         onclick="event.stopPropagation()">
+      <div id="leaderboard-editor-accent-bar" class="h-1.5 w-full shrink-0 bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300" aria-hidden="true"></div>
+
+      <!-- Modal Header -->
+      <div class="flex shrink-0 items-start justify-between gap-3 border-b border-slate-800/90 bg-slate-900/85 px-4 py-3.5 sm:px-5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-amber-300">
+            <span id="leaderboard-editor-kicker">Admin Editor · Batsmen</span>
+            <span class="text-slate-600" aria-hidden="true">·</span>
+            <span class="font-mono tabular-nums text-slate-300" id="leaderboard-editor-count-label">0 / 5 Players</span>
+          </div>
+          <h3 id="leaderboard-editor-title" class="font-display mt-0.5 text-xl tracking-wider text-white sm:text-2xl">
+            EDIT TOP 5 BATSMEN
+          </h3>
+          <p id="leaderboard-editor-subtitle" class="mt-0.5 text-xs text-slate-400">
+            Manage Top 5 tournament performers. Saved changes appear immediately on the public Leaderboards tab.
+          </p>
+        </div>
+        <button type="button"
+                onclick="closeLeaderboardEditorModal()"
+                aria-label="Close leaderboard editor"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/90 text-sm font-bold text-slate-300 transition hover:border-rose-400/60 hover:bg-rose-600 hover:text-white">
+          ✕
+        </button>
+      </div>
+
+      <!-- Mode Switcher & Utility Toolbar -->
+      <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 bg-slate-900/50 px-4 py-2.5 sm:px-5">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="leaderboard-editor-add-row-btn"
+                  type="button"
+                  onclick="addLeaderboardEditorRow()"
+                  class="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 text-xs font-extrabold text-emerald-200 transition hover:bg-emerald-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-45">
+            <span>+ Add Player</span>
+          </button>
+          <button id="leaderboard-editor-sort-btn"
+                  type="button"
+                  onclick="sortLeaderboardEditorRows()"
+                  class="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/45 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950">
+            <span>Sort by Runs</span>
+          </button>
+        </div>
+        <button type="button"
+                onclick="clearLeaderboardEditorRows()"
+                class="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-200 transition hover:bg-rose-600 hover:text-white">
+          Clear Rows
+        </button>
+      </div>
+
+      <!-- Scrollable Rows -->
+      <form id="leaderboard-editor-form"
+            onsubmit="event.preventDefault(); saveLeaderboardFromEditor();"
+            class="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div class="flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-3.5 py-3.5 sm:px-5 sm:py-4">
+          <div id="leaderboard-editor-rows" class="space-y-2.5"></div>
+          <p id="leaderboard-editor-error" class="hidden rounded-xl border border-red-500/40 bg-red-950/35 px-3 py-2 text-xs font-semibold text-red-200"></p>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-800/90 bg-slate-900/95 px-4 py-3 sm:px-5 sm:py-3.5">
+          <p id="leaderboard-editor-hint" class="text-[11px] text-slate-400">Rank #1 automatically earns the leader crown.</p>
+          <div class="ml-auto flex items-center gap-2">
+            <button type="button"
+                    onclick="closeLeaderboardEditorModal()"
+                    class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-slate-300 transition hover:border-slate-500 hover:text-white">
+              Cancel
+            </button>
+            <button id="leaderboard-editor-save-btn"
+                    type="submit"
+                    class="gold-gradient rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 disabled:opacity-50">
+              Save Top 5 Batsmen
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== KNOCKOUT TEAM SEARCH & SELECTOR MODAL (ADMIN ONLY) ==================== -->
   <div id="knockout-team-picker-modal"
        role="dialog"
@@ -7051,8 +7293,8 @@
     // - true  (override): Force-hides & locks the Digital Captains Draw Studio for all admins.
     // =========================================================================
     const CAPTAINS_DRAW_LOCK_CONFIG = {
-      isPublished: false,        // Keep Digital Captains Draw Studio visible alongside published schedule
-      demoMode: true,            // Visible to everyone as an interactive local demo (never mutates Firestore/published schedule)
+      isPublished: true,         // Hide & lock Digital Captains Draw Studio for everyone, including admins
+      demoMode: false,           // Disable public/admin demo visibility
       disablePublishAlways: true // Permanently disable Publish button so the already-published schedule cannot be duplicated
     };
     let drawAudioCtx = null;
@@ -14745,8 +14987,9 @@
         renderCaptainsDrawStudio();
         return;
       }
-      if (!isAdminUser || !user || !db) {
+      if (!canAccessCaptainsDrawStudio() || !isAdminUser || !user || !db) {
         detachCaptainsDrawListeners();
+        syncCaptainsDrawStudioVisibility();
         return;
       }
       ensureLocalDrawDeck();
@@ -15642,6 +15885,18 @@
     let drawScheduleSortMode = "match";
     let publicScheduleGroupFilter = "ALL";
     let publicScheduleSortMode = "match";
+    let publicScheduleActiveTab = "matches"; // "matches" | "pointsTable" | "leaderboards"
+    let pointsTableByRank = new Map();
+    let leaderboardBatsmenByRank = new Map();
+    let leaderboardBowlersByRank = new Map();
+    let hasLivePointsTableSnapshot = false;
+    let hasLiveBatsmenSnapshot = false;
+    let hasLiveBowlersSnapshot = false;
+    let pointsTableEditorDraft = [];
+    let isSavingPointsTable = false;
+    let activeLeaderboardEditorMode = "batsmen"; // "batsmen" | "bowlers"
+    let leaderboardEditorDraft = [];
+    let isSavingLeaderboard = false;
     const publicScheduleOpenState = {
       groups: true,
       leagueMatches: true,
@@ -15651,6 +15906,162 @@
       grandFinale: true,
       league: true
     };
+
+    const POINTS_RANK_ID_REGEX = /^rank-([1-9]|10)$/;
+    const TOP5_RANK_ID_REGEX = /^rank-[1-5]$/;
+    const POINTS_GROUP_REGEX = /^(|[A-H])$/;
+    const POINTS_NRR_REGEX = /^[+-]?[0-9]{1,2}(\.[0-9]{1,3})?$/;
+    const BATSMAN_HS_REGEX = /^(|[0-9]{1,3}\*?)$/;
+    const BATSMAN_SR_REGEX = /^(|[0-9]{1,3}(\.[0-9]{1,2})?)$/;
+    const BOWLER_BEST_REGEX = /^(|[0-9]{1,2}\/[0-9]{1,3})$/;
+    const BOWLER_ECON_REGEX = /^(|[0-9]{1,2}(\.[0-9]{1,2})?)$/;
+
+    function clampInt(val, min, max, fallback = 0) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      const r = Math.trunc(n);
+      if (r < min) return min;
+      if (r > max) return max;
+      return r;
+    }
+
+    function normalizeNrrString(raw) {
+      const str = String(raw ?? "").trim().replace(/\s+/g, "");
+      if (!str) return "0.000";
+      const num = Number(str);
+      if (!Number.isFinite(num)) return null;
+      const clamped = Math.max(-99.999, Math.min(99.999, num));
+      const fixed = Math.abs(clamped).toFixed(3);
+      if (Number(fixed) === 0) return "0.000";
+      return `${clamped > 0 ? "+" : "-"}${fixed}`;
+    }
+
+    function parseNrrNumeric(nrrStr) {
+      const n = Number(String(nrrStr ?? "0").trim());
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function normalizeDecimalStatString(raw, maxIntVal) {
+      const str = String(raw ?? "").trim();
+      if (!str) return "";
+      const num = Number(str);
+      if (!Number.isFinite(num) || num < 0 || num > maxIntVal) return null;
+      return num.toFixed(2);
+    }
+
+    function sanitizePointsTableEntry(docId, data) {
+      if (!data || typeof data !== "object") return null;
+      let rank = Number(data.rank);
+      if (!Number.isInteger(rank) && typeof docId === "string" && POINTS_RANK_ID_REGEX.test(docId)) {
+        rank = Number(docId.slice(5));
+      }
+      if (!Number.isInteger(rank) || rank < 1 || rank > 10) return null;
+      const teamName = String(data.teamName || "").trim().slice(0, 60);
+      if (!teamName) return null;
+      const rawGroup = String(data.group || "").trim().toUpperCase().slice(0, 1);
+      const group = POINTS_GROUP_REGEX.test(rawGroup) ? rawGroup : "";
+      const played = clampInt(data.played, 0, 50, 0);
+      const won = clampInt(data.won, 0, 50, 0);
+      const lost = clampInt(data.lost, 0, 50, 0);
+      const tiedOrNr = clampInt(data.tiedOrNr, 0, 50, 0);
+      const points = clampInt(data.points, 0, 200, 0);
+      const nrr = normalizeNrrString(data.nrr) || "0.000";
+      return { rank, teamName, group, played, won, lost, tiedOrNr, points, nrr };
+    }
+
+    function sanitizeLeaderboardBatsmanEntry(docId, data) {
+      if (!data || typeof data !== "object") return null;
+      let rank = Number(data.rank);
+      if (!Number.isInteger(rank) && typeof docId === "string" && TOP5_RANK_ID_REGEX.test(docId)) {
+        rank = Number(docId.slice(5));
+      }
+      if (!Number.isInteger(rank) || rank < 1 || rank > 5) return null;
+      const playerName = String(data.playerName || "").trim().slice(0, 60);
+      const teamName = String(data.teamName || "").trim().slice(0, 60);
+      if (!playerName || !teamName) return null;
+      const innings = clampInt(data.innings, 0, 50, 0);
+      const runs = clampInt(data.runs, 0, 5000, 0);
+      const rawHs = String(data.highScore || "").trim().slice(0, 12);
+      const highScore = BATSMAN_HS_REGEX.test(rawHs) ? rawHs : "";
+      const rawSr = String(data.strikeRate || "").trim().slice(0, 10);
+      const strikeRate = BATSMAN_SR_REGEX.test(rawSr) ? rawSr : "";
+      return { rank, playerName, teamName, innings, runs, highScore, strikeRate };
+    }
+
+    function sanitizeLeaderboardBowlerEntry(docId, data) {
+      if (!data || typeof data !== "object") return null;
+      let rank = Number(data.rank);
+      if (!Number.isInteger(rank) && typeof docId === "string" && TOP5_RANK_ID_REGEX.test(docId)) {
+        rank = Number(docId.slice(5));
+      }
+      if (!Number.isInteger(rank) || rank < 1 || rank > 5) return null;
+      const playerName = String(data.playerName || "").trim().slice(0, 60);
+      const teamName = String(data.teamName || "").trim().slice(0, 60);
+      if (!playerName || !teamName) return null;
+      const innings = clampInt(data.innings, 0, 50, 0);
+      const wickets = clampInt(data.wickets, 0, 200, 0);
+      const rawBest = String(data.bestFigures || "").trim().slice(0, 12);
+      const bestFigures = BOWLER_BEST_REGEX.test(rawBest) ? rawBest : "";
+      const rawEcon = String(data.economy || "").trim().slice(0, 10);
+      const economy = BOWLER_ECON_REGEX.test(rawEcon) ? rawEcon : "";
+      return { rank, playerName, teamName, innings, wickets, bestFigures, economy };
+    }
+
+    function getSortedPointsTableList() {
+      return Array.from(pointsTableByRank.values()).sort((a, b) => a.rank - b.rank).slice(0, 10);
+    }
+
+    function getSortedBatsmenList() {
+      return Array.from(leaderboardBatsmenByRank.values()).sort((a, b) => a.rank - b.rank).slice(0, 5);
+    }
+
+    function getSortedBowlersList() {
+      return Array.from(leaderboardBowlersByRank.values()).sort((a, b) => a.rank - b.rank).slice(0, 5);
+    }
+
+    function detectGroupForTeamName(teamName) {
+      const target = String(teamName || "").trim().toLowerCase();
+      if (!target) return "";
+      const slots = publishedFixturesData?.slots || {};
+      for (const code of Object.keys(slots)) {
+        const name = String(slots[code] || "").trim().toLowerCase();
+        if (name && name === target && /^[A-H][1-3]$/.test(code)) {
+          return code.charAt(0);
+        }
+      }
+      return "";
+    }
+
+    function refreshAllTeamsDatalist() {
+      const datalist = document.getElementById("cks-all-teams-datalist");
+      if (!datalist) return;
+      const seen = new Set();
+      const names = [];
+      const slots = publishedFixturesData?.slots || {};
+      Object.values(slots).forEach((name) => {
+        const clean = String(name || "").trim();
+        if (clean && !seen.has(clean.toLowerCase())) {
+          seen.add(clean.toLowerCase());
+          names.push(clean);
+        }
+      });
+      const merged = typeof buildMergedTeams === "function" ? buildMergedTeams() : [];
+      merged.forEach((t) => {
+        const clean = String(t?.teamName || "").trim();
+        if (clean && !seen.has(clean.toLowerCase())) {
+          seen.add(clean.toLowerCase());
+          names.push(clean);
+        }
+      });
+      datalist.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+    }
+
+    function setPublicScheduleActiveTab(tabKey) {
+      if (!["matches", "pointsTable", "leaderboards"].includes(tabKey)) return;
+      if (publicScheduleActiveTab === tabKey) return;
+      publicScheduleActiveTab = tabKey;
+      renderPublicPublishedFixtures();
+    }
 
     const CKS_MODEL_LEAGUE_TIMINGS = {
       1:  { time: "09:00 AM", date: "10.01.2027", dayLabel: "Day 1 · 10 Jan" },
@@ -18539,15 +18950,101 @@
         }
       ];
 
-      return `
-        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-300">
-            <span class="font-extrabold text-emerald-300">Official Published Schedule</span>
-            <span class="text-slate-600" aria-hidden="true">·</span>
-            <span class="font-mono font-bold tabular-nums text-amber-300">${drawnCount} / 24 Teams</span>
-            <span class="text-slate-600" aria-hidden="true">·</span>
-            <span class="text-slate-400">Groups A–H to Grand Finale</span>
+      const isMatchesTab = publicScheduleActiveTab === "matches";
+      const isPointsTab = publicScheduleActiveTab === "pointsTable";
+      const isLeaderboardsTab = publicScheduleActiveTab === "leaderboards";
+
+      const tabBarHtml = `
+        <div role="tablist"
+             aria-label="Tournament Matches, Points Table and Leaderboards"
+             class="mb-5 mt-4 border-b border-slate-700/80">
+          <div class="grid grid-cols-3">
+            <button id="cks-public-tab-matches"
+                    type="button"
+                    role="tab"
+                    aria-selected="${isMatchesTab}"
+                    aria-controls="cks-public-tabpanel-matches"
+                    onclick="setPublicScheduleActiveTab('matches')"
+                    class="cks-arena-tab-btn group flex min-h-[48px] w-full min-w-0 items-center justify-center gap-1 rounded-t-lg px-1 pb-3 pt-2.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:gap-2.5 sm:px-4 ${
+                      isMatchesTab
+                        ? "bg-gradient-to-t from-cyan-400/[0.12] via-cyan-400/[0.03] to-transparent text-cyan-300"
+                        : "text-slate-400 hover:bg-slate-800/35 hover:text-slate-100"
+                    }">
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-[18px] sm:w-[18px] ${isMatchesTab ? "text-cyan-300" : "text-slate-500 transition-colors group-hover:text-cyan-300/80"}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="m9 16 2 2 4-4"></path>
+              </svg>
+              <span class="whitespace-nowrap text-[11px] tracking-tight sm:text-sm sm:tracking-wide ${isMatchesTab ? "font-extrabold" : "font-semibold"}">Matches</span>
+              <span aria-hidden="true"
+                    class="cks-arena-tab-bar pointer-events-none absolute inset-x-2 -bottom-px h-[3px] rounded-t-full sm:inset-x-5 ${
+                      isMatchesTab
+                        ? "scale-x-100 bg-gradient-to-r from-cyan-400 via-sky-300 to-emerald-400 opacity-100 shadow-[0_-2px_12px_rgba(34,211,238,0.65)]"
+                        : "scale-x-50 bg-slate-500/50 opacity-0 group-hover:scale-x-75 group-hover:opacity-60"
+                    }"></span>
+            </button>
+
+            <button id="cks-public-tab-pointsTable"
+                    type="button"
+                    role="tab"
+                    aria-selected="${isPointsTab}"
+                    aria-controls="cks-public-tabpanel-pointsTable"
+                    onclick="setPublicScheduleActiveTab('pointsTable')"
+                    class="cks-arena-tab-btn group flex min-h-[48px] w-full min-w-0 items-center justify-center gap-1 rounded-t-lg px-1 pb-3 pt-2.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:gap-2.5 sm:px-4 ${
+                      isPointsTab
+                        ? "bg-gradient-to-t from-amber-400/[0.13] via-amber-400/[0.03] to-transparent text-amber-300"
+                        : "text-slate-400 hover:bg-slate-800/35 hover:text-slate-100"
+                    }">
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-[18px] sm:w-[18px] ${isPointsTab ? "text-amber-300" : "text-slate-500 transition-colors group-hover:text-amber-300/80"}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"></path>
+                <path d="M3 16h18"></path>
+                <path d="M9 4v16"></path>
+                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+              </svg>
+              <span class="whitespace-nowrap text-[11px] tracking-tight sm:text-sm sm:tracking-wide ${isPointsTab ? "font-extrabold" : "font-semibold"}">Points Table</span>
+              <span aria-hidden="true"
+                    class="cks-arena-tab-bar pointer-events-none absolute inset-x-2 -bottom-px h-[3px] rounded-t-full sm:inset-x-5 ${
+                      isPointsTab
+                        ? "scale-x-100 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 opacity-100 shadow-[0_-2px_12px_rgba(251,191,36,0.7)]"
+                        : "scale-x-50 bg-slate-500/50 opacity-0 group-hover:scale-x-75 group-hover:opacity-60"
+                    }"></span>
+            </button>
+
+            <button id="cks-public-tab-leaderboards"
+                    type="button"
+                    role="tab"
+                    aria-selected="${isLeaderboardsTab}"
+                    aria-controls="cks-public-tabpanel-leaderboards"
+                    onclick="setPublicScheduleActiveTab('leaderboards')"
+                    class="cks-arena-tab-btn group flex min-h-[48px] w-full min-w-0 items-center justify-center gap-1 rounded-t-lg px-1 pb-3 pt-2.5 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 sm:gap-2.5 sm:px-4 ${
+                      isLeaderboardsTab
+                        ? "bg-gradient-to-t from-violet-400/[0.14] via-violet-400/[0.03] to-transparent text-violet-300"
+                        : "text-slate-400 hover:bg-slate-800/35 hover:text-slate-100"
+                    }">
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 sm:h-[18px] sm:w-[18px] ${isLeaderboardsTab ? "text-violet-300" : "text-slate-500 transition-colors group-hover:text-violet-300/80"}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+              <span class="whitespace-nowrap text-[11px] tracking-tight sm:text-sm sm:tracking-wide ${isLeaderboardsTab ? "font-extrabold" : "font-semibold"}">Leaderboards</span>
+              <span aria-hidden="true"
+                    class="cks-arena-tab-bar pointer-events-none absolute inset-x-2 -bottom-px h-[3px] rounded-t-full sm:inset-x-5 ${
+                      isLeaderboardsTab
+                        ? "scale-x-100 bg-gradient-to-r from-violet-400 via-fuchsia-400 to-amber-300 opacity-100 shadow-[0_-2px_12px_rgba(192,132,252,0.68)]"
+                        : "scale-x-50 bg-slate-500/50 opacity-0 group-hover:scale-x-75 group-hover:opacity-60"
+                    }"></span>
+            </button>
           </div>
+        </div>
+      `;
+
+      const topBarActionsHtml = isMatchesTab
+        ? `
           <div class="flex shrink-0 items-center gap-1.5">
             <button type="button"
                     onclick="setAllPublicScheduleStages(true)"
@@ -18568,11 +19065,106 @@
               <span>Collapse All</span>
             </button>
           </div>
+        `
+        : "";
+
+      const activeTabBodyHtml = isPointsTab
+        ? buildPublicPointsTablePanelHtml()
+        : isLeaderboardsTab
+          ? buildPublicLeaderboardsPanelHtml()
+          : `
+            <div id="cks-public-tabpanel-matches" role="tabpanel" aria-labelledby="cks-public-tab-matches" class="space-y-3">
+              ${stages.map((st) => {
+                const isOpen = Boolean(publicScheduleOpenState[st.key]);
+                const emblemHtml = getCrazyStageEmblemHtml(st.key);
+                const stageLiveBadgeHtml = buildStageHeaderLiveBadgeHtml(st.key);
+                const isStageLive = Boolean(stageLiveBadgeHtml);
+                return `
+                  <section id="public-stage-panel-${st.key}" data-open="${isOpen}" class="draw-stage-panel ${isStageLive ? "cks-stage-panel-live" : ""} rounded-2xl border ${st.border} bg-slate-950/85 shadow-lg">
+                    <div class="draw-stage-horizon bg-gradient-to-r ${isStageLive ? "from-red-500 via-rose-400 to-red-500" : st.horizon}" aria-hidden="true"></div>
+                    ${
+                      st.headerActionHtml
+                        ? `
+                    <div class="flex min-h-[68px] w-full items-center justify-between gap-2.5 px-3.5 py-3 sm:gap-3 sm:px-5">
+                      <button id="public-stage-btn-${st.key}"
+                              type="button"
+                              onclick="togglePublicScheduleStage('${st.key}')"
+                              aria-expanded="${isOpen}"
+                              class="flex min-w-0 flex-1 items-center gap-3 text-left transition hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                        ${emblemHtml}
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">${st.title}</h4>
+                            ${stageLiveBadgeHtml}
+                          </div>
+                          <p class="mt-0.5 font-mono text-[10.5px] font-medium leading-snug text-slate-400 sm:text-[11px]">${st.meta}</p>
+                        </div>
+                      </button>
+                      <div class="flex shrink-0 items-center gap-2">
+                        ${st.headerActionHtml}
+                        <button type="button"
+                                onclick="togglePublicScheduleStage('${st.key}')"
+                                aria-label="Toggle ${st.title} panel"
+                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${st.orb} transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                          <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                        `
+                        : `
+                    <button id="public-stage-btn-${st.key}"
+                            type="button"
+                            onclick="togglePublicScheduleStage('${st.key}')"
+                            aria-expanded="${isOpen}"
+                            class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] sm:px-5">
+                      <div class="flex min-w-0 items-center gap-3">
+                        ${emblemHtml}
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">${st.title}</h4>
+                            ${stageLiveBadgeHtml}
+                          </div>
+                          <p class="mt-0.5 font-mono text-[10.5px] font-medium leading-snug text-slate-400 sm:text-[11px]">${st.meta}</p>
+                        </div>
+                      </div>
+                      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${st.orb}">
+                        <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
+                          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
+                        </svg>
+                      </span>
+                    </button>
+                        `
+                    }
+                    <div class="draw-stage-collapse">
+                      <div class="draw-stage-collapse-inner">
+                        <div class="draw-stage-collapse-content border-t border-slate-800/80 ${st.key === "groups" ? "px-1.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 sm:pt-3" : "px-2 pb-3 pt-2.5 sm:px-5 sm:pb-5 sm:pt-4"}">
+                          ${st.body}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                `;
+              }).join("")}
+            </div>
+          `;
+
+      return `
+        <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-slate-300">
+            <span class="font-extrabold text-emerald-300">Official Published Schedule</span>
+            <span class="text-slate-600" aria-hidden="true">·</span>
+            <span class="font-mono font-bold tabular-nums text-amber-300">${drawnCount} / 24 Teams</span>
+            <span class="text-slate-600" aria-hidden="true">·</span>
+            <span class="text-slate-400">Groups A–H to Grand Finale</span>
+          </div>
+          ${topBarActionsHtml}
         </div>
 
         <div role="toolbar"
              aria-label="Export Official Published Schedule PDFs"
-             class="mb-3.5 rounded-2xl border border-slate-800/90 bg-slate-900/75 p-1.5 shadow-inner shadow-black/25 sm:p-2">
+             class="mb-3 rounded-2xl border border-slate-800/90 bg-slate-900/75 p-1.5 shadow-inner shadow-black/25 sm:p-2">
           <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5">
             <button id="export-public-groups-pdf-btn"
                     type="button"
@@ -18635,82 +19227,1243 @@
           </div>
         </div>
 
-        <div class="space-y-3">
-          ${stages.map((st) => {
-            const isOpen = Boolean(publicScheduleOpenState[st.key]);
-            const emblemHtml = getCrazyStageEmblemHtml(st.key);
-            const stageLiveBadgeHtml = buildStageHeaderLiveBadgeHtml(st.key);
-            const isStageLive = Boolean(stageLiveBadgeHtml);
-            return `
-              <section id="public-stage-panel-${st.key}" data-open="${isOpen}" class="draw-stage-panel ${isStageLive ? "cks-stage-panel-live" : ""} rounded-2xl border ${st.border} bg-slate-950/85 shadow-lg">
-                <div class="draw-stage-horizon bg-gradient-to-r ${isStageLive ? "from-red-500 via-rose-400 to-red-500" : st.horizon}" aria-hidden="true"></div>
-                ${
-                  st.headerActionHtml
-                    ? `
-                <div class="flex min-h-[68px] w-full items-center justify-between gap-2.5 px-3.5 py-3 sm:gap-3 sm:px-5">
-                  <button id="public-stage-btn-${st.key}"
-                          type="button"
-                          onclick="togglePublicScheduleStage('${st.key}')"
-                          aria-expanded="${isOpen}"
-                          class="flex min-w-0 flex-1 items-center gap-3 text-left transition hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-                    ${emblemHtml}
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">${st.title}</h4>
-                        ${stageLiveBadgeHtml}
-                      </div>
-                      <p class="mt-0.5 font-mono text-[10.5px] font-medium leading-snug text-slate-400 sm:text-[11px]">${st.meta}</p>
-                    </div>
-                  </button>
-                  <div class="flex shrink-0 items-center gap-2">
-                    ${st.headerActionHtml}
-                    <button type="button"
-                            onclick="togglePublicScheduleStage('${st.key}')"
-                            aria-label="Toggle ${st.title} panel"
-                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${st.orb} transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
-                      <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                    `
-                    : `
-                <button id="public-stage-btn-${st.key}"
-                        type="button"
-                        onclick="togglePublicScheduleStage('${st.key}')"
-                        aria-expanded="${isOpen}"
-                        class="flex min-h-[68px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition hover:bg-white/[0.025] sm:px-5">
+        ${tabBarHtml}
+
+        ${activeTabBodyHtml}
+      `;
+    }
+
+    function getRankMedallionHtml(rank, accent = "amber") {
+      if (rank === 1) {
+        return `<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-amber-300 via-yellow-300 to-amber-500 font-mono text-xs font-extrabold tabular-nums text-slate-950 shadow-md shadow-amber-500/25">1</span>`;
+      }
+      if (rank === 2) {
+        return `<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400 font-mono text-xs font-extrabold tabular-nums text-slate-950 shadow-sm">2</span>`;
+      }
+      if (rank === 3) {
+        return `<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-orange-300 via-amber-400 to-orange-500 font-mono text-xs font-extrabold tabular-nums text-slate-950 shadow-sm">3</span>`;
+      }
+      const muted = accent === "violet"
+        ? "border-violet-500/25 bg-slate-900 text-violet-200"
+        : "border-slate-700/80 bg-slate-900 text-slate-300";
+      return `<span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${muted} font-mono text-xs font-bold tabular-nums">${rank}</span>`;
+    }
+
+    function buildPublicPointsTablePanelHtml() {
+      const rows = getSortedPointsTableList();
+      const adminEditBtnHtml = isAdminUser
+        ? `
+          <button type="button"
+                  onclick="openPointsTableEditorModal()"
+                  class="gold-gradient inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <span>Edit Points Table</span>
+          </button>
+        `
+        : "";
+
+      const bodyHtml = rows.length === 0
+        ? `
+          <div class="flex flex-col items-center justify-center px-4 py-10 text-center sm:py-12">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-500/10 text-amber-300">
+              <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10h18"></path>
+                <path d="M3 16h18"></path>
+                <path d="M9 4v16"></path>
+                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+              </svg>
+            </div>
+            <h5 class="font-display mt-3.5 text-xl tracking-wider text-white sm:text-2xl">TOP 10 POINTS TABLE</h5>
+            <p class="mt-1 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Top 10 team standings will be updated live here by CKS Tournament Admins as matches conclude.
+            </p>
+            ${
+              isAdminUser
+                ? `
+              <button type="button"
+                      onclick="openPointsTableEditorModal()"
+                      class="gold-gradient mt-4 inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110">
+                <span>+ Add Top 10 Teams</span>
+              </button>
+                `
+                : ""
+            }
+          </div>
+        `
+        : `
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[540px] border-collapse text-left">
+              <thead>
+                <tr class="border-b border-slate-800/90 bg-slate-900/70 font-mono text-[11px] font-bold text-slate-400">
+                  <th scope="col" class="w-12 py-3 pl-4 pr-2 text-center">Pos</th>
+                  <th scope="col" class="py-3 px-3">Team</th>
+                  <th scope="col" class="py-3 px-2.5 text-center">M</th>
+                  <th scope="col" class="py-3 px-2.5 text-center">W</th>
+                  <th scope="col" class="py-3 px-2.5 text-center">L</th>
+                  <th scope="col" class="py-3 px-2.5 text-center">T/NR</th>
+                  <th scope="col" class="py-3 px-3 text-center text-amber-300">Pts</th>
+                  <th scope="col" class="py-3 pl-2.5 pr-4 text-right">NRR</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/75 text-xs sm:text-sm">
+                ${rows.map((entry) => {
+                  const nrrNum = parseNrrNumeric(entry.nrr);
+                  const nrrColor = nrrNum > 0
+                    ? "text-emerald-300"
+                    : nrrNum < 0
+                      ? "text-rose-300"
+                      : "text-slate-400";
+                  const rowHighlight = entry.rank === 1
+                    ? "bg-gradient-to-r from-amber-500/[0.11] via-amber-500/[0.04] to-transparent"
+                    : entry.rank <= 3
+                      ? "bg-slate-900/45"
+                      : "hover:bg-slate-900/60";
+                  return `
+                    <tr class="transition-colors ${rowHighlight}">
+                      <td class="py-3 pl-4 pr-2 text-center">
+                        ${getRankMedallionHtml(entry.rank, "amber")}
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="min-w-0">
+                          <p class="truncate font-bold text-white" title="${escapeHtml(entry.teamName)}">${escapeHtml(entry.teamName)}</p>
+                          ${
+                            entry.group
+                              ? `<p class="mt-0.5 font-mono text-[10.5px] font-medium text-slate-400">Group ${escapeHtml(entry.group)}</p>`
+                              : ""
+                          }
+                        </div>
+                      </td>
+                      <td class="py-3 px-2.5 text-center font-mono font-semibold tabular-nums text-slate-200">${entry.played}</td>
+                      <td class="py-3 px-2.5 text-center font-mono font-bold tabular-nums text-emerald-300">${entry.won}</td>
+                      <td class="py-3 px-2.5 text-center font-mono font-semibold tabular-nums text-rose-300">${entry.lost}</td>
+                      <td class="py-3 px-2.5 text-center font-mono font-medium tabular-nums text-slate-400">${entry.tiedOrNr}</td>
+                      <td class="py-3 px-3 text-center font-mono text-sm font-extrabold tabular-nums text-amber-300 sm:text-base">${entry.points}</td>
+                      <td class="py-3 pl-2.5 pr-4 text-right font-mono text-xs font-bold tabular-nums ${nrrColor}">${escapeHtml(entry.nrr)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 bg-slate-900/45 px-4 py-2.5 text-[11px] text-slate-400">
+            <span>M: Played · W: Won · L: Lost · T/NR: Tied / No Result · Pts: Points · NRR: Net Run Rate</span>
+            <span class="font-mono font-semibold tabular-nums text-amber-300/90">Top ${rows.length} of 10</span>
+          </div>
+        `;
+
+      return `
+        <section id="cks-public-tabpanel-pointsTable"
+                 role="tabpanel"
+                 aria-labelledby="cks-public-tab-pointsTable"
+                 class="overflow-hidden rounded-2xl border border-amber-400/40 bg-slate-950/90 shadow-xl">
+          <div class="h-[3px] w-full bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-400" aria-hidden="true"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/85 bg-slate-900/60 px-4 py-3.5 sm:px-5">
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="cks-crazy-emblem flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300/55 bg-gradient-to-br from-amber-400/30 via-slate-900 to-yellow-950/90 text-amber-300 shadow-lg shadow-amber-500/20" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="cks-icon-float h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" fill="rgba(251,191,36,0.2)"></rect>
+                  <path d="M3 10h18"></path>
+                  <path d="M3 15.5h18"></path>
+                  <path d="M9 4v16"></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">Top 10 Points Table</h4>
+                <p class="mt-0.5 text-[11px] font-medium text-slate-400 sm:text-xs">
+                  CKS Cricket Fever 2027 · Leading 10 Teams Standings
+                </p>
+              </div>
+            </div>
+            ${adminEditBtnHtml}
+          </div>
+          ${bodyHtml}
+        </section>
+      `;
+    }
+
+    function buildPublicLeaderboardsPanelHtml() {
+      const batsmen = getSortedBatsmenList();
+      const bowlers = getSortedBowlersList();
+
+      const editBatsmenBtn = isAdminUser
+        ? `
+          <button type="button"
+                  onclick="openLeaderboardEditorModal('batsmen')"
+                  class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-amber-300/60 bg-amber-400/15 px-3 py-1.5 text-xs font-extrabold text-amber-200 transition hover:bg-amber-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <span>Edit Batsmen</span>
+          </button>
+        `
+        : "";
+
+      const editBowlersBtn = isAdminUser
+        ? `
+          <button type="button"
+                  onclick="openLeaderboardEditorModal('bowlers')"
+                  class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-violet-300/60 bg-violet-400/15 px-3 py-1.5 text-xs font-extrabold text-violet-200 transition hover:bg-violet-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <span>Edit Bowlers</span>
+          </button>
+        `
+        : "";
+
+      const batsmenListHtml = batsmen.length === 0
+        ? `
+          <div class="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
+            <p class="text-sm font-bold text-slate-200">Top 5 Batsmen Not Published Yet</p>
+            <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-400">
+              Leading run scorers will appear here as tournament matches are updated by CKS Admins.
+            </p>
+            ${
+              isAdminUser
+                ? `
+              <button type="button"
+                      onclick="openLeaderboardEditorModal('batsmen')"
+                      class="gold-gradient mt-4 inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:brightness-110">
+                + Add Top 5 Batsmen
+              </button>
+                `
+                : ""
+            }
+          </div>
+        `
+        : `
+          <div class="divide-y divide-slate-800/80">
+            ${batsmen.map((p) => {
+              const isLeader = p.rank === 1;
+              const metaParts = [`Inn ${p.innings}`];
+              if (p.highScore) metaParts.push(`HS ${escapeHtml(p.highScore)}`);
+              if (p.strikeRate) metaParts.push(`SR ${escapeHtml(p.strikeRate)}`);
+              return `
+                <div class="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors ${
+                  isLeader
+                    ? "bg-gradient-to-r from-amber-500/[0.14] via-orange-500/[0.06] to-transparent"
+                    : "hover:bg-slate-900/60"
+                }">
                   <div class="flex min-w-0 items-center gap-3">
-                    ${emblemHtml}
+                    ${getRankMedallionHtml(p.rank, "amber")}
                     <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">${st.title}</h4>
-                        ${stageLiveBadgeHtml}
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <p class="truncate text-sm font-extrabold text-white" title="${escapeHtml(p.playerName)}">${escapeHtml(p.playerName)}</p>
+                        ${isLeader ? `<span class="text-[10.5px] font-bold text-amber-300">Top Scorer</span>` : ""}
                       </div>
-                      <p class="mt-0.5 font-mono text-[10.5px] font-medium leading-snug text-slate-400 sm:text-[11px]">${st.meta}</p>
+                      <p class="mt-0.5 truncate text-xs font-semibold text-slate-300" title="${escapeHtml(p.teamName)}">${escapeHtml(p.teamName)}</p>
+                      <p class="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">${metaParts.join(" · ")}</p>
                     </div>
                   </div>
-                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${st.orb}">
-                    <svg viewBox="0 0 20 20" class="draw-stage-orb-chevron h-5 w-5 transition-transform duration-200" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
-                    </svg>
-                  </span>
-                </button>
-                    `
-                }
-                <div class="draw-stage-collapse">
-                  <div class="draw-stage-collapse-inner">
-                    <div class="draw-stage-collapse-content border-t border-slate-800/80 ${st.key === "groups" ? "px-1.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 sm:pt-3" : "px-2 pb-3 pt-2.5 sm:px-5 sm:pb-5 sm:pt-4"}">
-                      ${st.body}
-                    </div>
+                  <div class="shrink-0 text-right">
+                    <p class="font-mono text-xl font-extrabold leading-none tabular-nums ${isLeader ? "text-amber-300" : "text-white"}">${p.runs}</p>
+                    <p class="mt-1 text-[10.5px] font-semibold text-slate-400">Runs</p>
                   </div>
                 </div>
-              </section>
-            `;
-          }).join("")}
+              `;
+            }).join("")}
+          </div>
+        `;
+
+      const bowlersListHtml = bowlers.length === 0
+        ? `
+          <div class="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
+            <p class="text-sm font-bold text-slate-200">Top 5 Bowlers Not Published Yet</p>
+            <p class="mt-1 max-w-xs text-xs leading-relaxed text-slate-400">
+              Leading wicket takers will appear here as tournament matches are updated by CKS Admins.
+            </p>
+            ${
+              isAdminUser
+                ? `
+              <button type="button"
+                      onclick="openLeaderboardEditorModal('bowlers')"
+                      class="mt-4 inline-flex min-h-[40px] items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-violet-400 to-fuchsia-400 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-violet-500/20 transition hover:brightness-110">
+                + Add Top 5 Bowlers
+              </button>
+                `
+                : ""
+            }
+          </div>
+        `
+        : `
+          <div class="divide-y divide-slate-800/80">
+            ${bowlers.map((p) => {
+              const isLeader = p.rank === 1;
+              const metaParts = [`Inn ${p.innings}`];
+              if (p.bestFigures) metaParts.push(`Best ${escapeHtml(p.bestFigures)}`);
+              if (p.economy) metaParts.push(`Econ ${escapeHtml(p.economy)}`);
+              return `
+                <div class="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors ${
+                  isLeader
+                    ? "bg-gradient-to-r from-violet-500/[0.15] via-fuchsia-500/[0.06] to-transparent"
+                    : "hover:bg-slate-900/60"
+                }">
+                  <div class="flex min-w-0 items-center gap-3">
+                    ${getRankMedallionHtml(p.rank, "violet")}
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <p class="truncate text-sm font-extrabold text-white" title="${escapeHtml(p.playerName)}">${escapeHtml(p.playerName)}</p>
+                        ${isLeader ? `<span class="text-[10.5px] font-bold text-violet-300">Top Wicket-Taker</span>` : ""}
+                      </div>
+                      <p class="mt-0.5 truncate text-xs font-semibold text-slate-300" title="${escapeHtml(p.teamName)}">${escapeHtml(p.teamName)}</p>
+                      <p class="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">${metaParts.join(" · ")}</p>
+                    </div>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="font-mono text-xl font-extrabold leading-none tabular-nums ${isLeader ? "text-violet-300" : "text-white"}">${p.wickets}</p>
+                    <p class="mt-1 text-[10.5px] font-semibold text-slate-400">Wickets</p>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+      return `
+        <div id="cks-public-tabpanel-leaderboards"
+             role="tabpanel"
+             aria-labelledby="cks-public-tab-leaderboards"
+             class="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+          <!-- Subsection 1: Top 5 Batsmen -->
+          <section class="flex flex-col overflow-hidden rounded-2xl border border-amber-400/40 bg-slate-950/90 shadow-xl">
+            <div class="h-[3px] w-full bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-300" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/85 bg-slate-900/65 px-4 py-3.5 sm:px-5">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="cks-crazy-emblem flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-300/55 bg-gradient-to-br from-orange-500/30 via-slate-900 to-amber-950/90 text-amber-300 shadow-lg shadow-amber-500/20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="cks-icon-float h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <g transform="rotate(45 12 12)">
+                      <path d="M9.4 4.2a1.4 1.4 0 0 1 1.4-1.4h2.4a1.4 1.4 0 0 1 1.4 1.4v8.4l-1.55 2h-2.1l-1.55-2V4.2Z" fill="rgba(251,191,36,0.3)"></path>
+                      <path d="M12 5v7.6" stroke-opacity="0.7"></path>
+                      <path d="M12 14.8v6.1" stroke-width="2.3"></path>
+                      <path d="M10.7 21h2.6" stroke-width="2"></path>
+                    </g>
+                    <circle cx="17.8" cy="17.8" r="2.7" fill="#fb923c" stroke="#fef08a" stroke-width="1.25"></circle>
+                    <path d="M16.2 16.2l3.2 3.2" stroke="#fef08a" stroke-width="1" stroke-dasharray="1.1 1"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">Top 5 Batsmen</h4>
+                  <p class="mt-0.5 text-[11px] font-medium text-amber-200/80">Leading Run Scorers · CKS 2027</p>
+                </div>
+              </div>
+              ${editBatsmenBtn}
+            </div>
+            <div class="flex flex-1 flex-col">
+              ${batsmenListHtml}
+            </div>
+          </section>
+
+          <!-- Subsection 2: Top 5 Bowlers -->
+          <section class="flex flex-col overflow-hidden rounded-2xl border border-violet-400/40 bg-slate-950/90 shadow-xl">
+            <div class="h-[3px] w-full bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/85 bg-slate-900/65 px-4 py-3.5 sm:px-5">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="cks-crazy-emblem flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-300/55 bg-gradient-to-br from-violet-500/30 via-slate-900 to-purple-950/90 text-violet-300 shadow-lg shadow-violet-500/20" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="cks-icon-zap h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.8" cy="10.6" r="7.2" fill="rgba(192,132,252,0.3)"></circle>
+                    <g transform="rotate(-45 13.8 10.6)">
+                      <path d="M12.5 3.9v13.4" stroke="#f5d0fe" stroke-width="1.35" stroke-dasharray="1.7 1.4"></path>
+                      <path d="M15.1 3.9v13.4" stroke="#f5d0fe" stroke-width="1.35" stroke-dasharray="1.7 1.4"></path>
+                    </g>
+                    <path d="M3 16.2 6.2 13" stroke-opacity="0.85"></path>
+                    <path d="M4.2 19.8 8 16" stroke-opacity="0.9"></path>
+                    <path d="M8.2 21 10.8 18.4" stroke-opacity="0.8"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <h4 class="truncate text-sm font-extrabold tracking-wide text-white sm:text-base">Top 5 Bowlers</h4>
+                  <p class="mt-0.5 text-[11px] font-medium text-violet-200/80">Leading Wicket Takers · CKS 2027</p>
+                </div>
+              </div>
+              ${editBowlersBtn}
+            </div>
+            <div class="flex flex-1 flex-col">
+              ${bowlersListHtml}
+            </div>
+          </section>
         </div>
       `;
+    }
+
+    // ==================== ADMIN-ONLY POINTS TABLE EDITOR ====================
+    function setPointsTableEditorError(msg) {
+      const errEl = document.getElementById("points-table-editor-error");
+      if (!errEl) return;
+      if (!msg) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      } else {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function openPointsTableEditorModal() {
+      if (!isAdminUser) {
+        openAdminPrompt("Only verified CKS Admins can edit the Points Table. Sign in below.");
+        return;
+      }
+      refreshAllTeamsDatalist();
+      const current = getSortedPointsTableList();
+      pointsTableEditorDraft = current.length > 0
+        ? current.map((item) => ({ ...item }))
+        : [
+            { teamName: "", group: "", played: 0, won: 0, lost: 0, tiedOrNr: 0, points: 0, nrr: "0.000" }
+          ];
+      setPointsTableEditorError("");
+      renderPointsTableEditorRows();
+      const modal = document.getElementById("points-table-editor-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closePointsTableEditorModal() {
+      const modal = document.getElementById("points-table-editor-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      setPointsTableEditorError("");
+    }
+
+    function renderPointsTableEditorRows() {
+      const container = document.getElementById("points-table-editor-rows");
+      const countEl = document.getElementById("points-table-editor-count-label");
+      const addBtn = document.getElementById("points-editor-add-row-btn");
+      if (!container) return;
+
+      if (countEl) countEl.textContent = `${pointsTableEditorDraft.length} / 10 Teams`;
+      if (addBtn) addBtn.disabled = pointsTableEditorDraft.length >= 10 || isSavingPointsTable;
+
+      if (pointsTableEditorDraft.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 px-4 py-6 text-center text-xs text-slate-400">
+            No teams listed. Click <strong class="text-emerald-300">+ Add Team</strong> or <strong class="text-cyan-300">Auto-Fill from Matches</strong>, or save empty to clear the public Points Table.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = pointsTableEditorDraft.map((row, idx) => {
+        const rank = idx + 1;
+        const groupOptions = ["", ...DRAW_GROUPS]
+          .map((g) => `<option value="${g}" ${row.group === g ? "selected" : ""}>${g ? `Grp ${g}` : "—"}</option>`)
+          .join("");
+        return `
+          <div class="rounded-xl border border-slate-800/95 bg-slate-900/75 p-3">
+            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${getRankMedallionHtml(rank, "amber")}
+                <span class="font-mono text-xs font-bold text-slate-300">Rank #${rank}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button"
+                        onclick="movePointsTableEditorRow(${idx}, -1)"
+                        ${idx === 0 ? "disabled" : ""}
+                        aria-label="Move rank ${rank} up"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200 disabled:opacity-35">
+                  ↑
+                </button>
+                <button type="button"
+                        onclick="movePointsTableEditorRow(${idx}, 1)"
+                        ${idx === pointsTableEditorDraft.length - 1 ? "disabled" : ""}
+                        aria-label="Move rank ${rank} down"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200 disabled:opacity-35">
+                  ↓
+                </button>
+                <button type="button"
+                        onclick="removePointsTableEditorRow(${idx})"
+                        aria-label="Remove rank ${rank}"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/35 bg-rose-500/10 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+              <div class="sm:col-span-9">
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Team Name</label>
+                <input type="text"
+                       list="cks-all-teams-datalist"
+                       maxlength="60"
+                       value="${escapeHtml(row.teamName || "")}"
+                       placeholder="Select or type team name"
+                       oninput="updatePointsTableDraftField(${idx}, 'teamName', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-bold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Group</label>
+                <select onchange="updatePointsTableDraftField(${idx}, 'group', this.value)"
+                        class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs font-bold text-white [color-scheme:dark] focus:border-amber-400 focus:outline-none">
+                  ${groupOptions}
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">M</label>
+                <input type="number" min="0" max="50" inputmode="numeric"
+                       value="${row.played ?? 0}"
+                       oninput="updatePointsTableDraftField(${idx}, 'played', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-white focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-emerald-300">W</label>
+                <input type="number" min="0" max="50" inputmode="numeric"
+                       value="${row.won ?? 0}"
+                       oninput="updatePointsTableDraftField(${idx}, 'won', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-emerald-300 focus:border-emerald-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-rose-300">L</label>
+                <input type="number" min="0" max="50" inputmode="numeric"
+                       value="${row.lost ?? 0}"
+                       oninput="updatePointsTableDraftField(${idx}, 'lost', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-rose-300 focus:border-rose-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">T/NR</label>
+                <input type="number" min="0" max="50" inputmode="numeric"
+                       value="${row.tiedOrNr ?? 0}"
+                       oninput="updatePointsTableDraftField(${idx}, 'tiedOrNr', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-slate-200 focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-amber-300">Pts</label>
+                <input type="number" min="0" max="200" inputmode="numeric"
+                       value="${row.points ?? 0}"
+                       oninput="updatePointsTableDraftField(${idx}, 'points', this.value)"
+                       class="w-full rounded-lg border border-amber-400/50 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-extrabold tabular-nums text-amber-300 focus:border-amber-300 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-cyan-300">NRR</label>
+                <input type="text" maxlength="12" inputmode="decimal"
+                       value="${escapeHtml(row.nrr ?? "0.000")}"
+                       placeholder="+0.000"
+                       oninput="updatePointsTableDraftField(${idx}, 'nrr', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-cyan-200 focus:border-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updatePointsTableDraftField(idx, field, value) {
+      const row = pointsTableEditorDraft[idx];
+      if (!row) return;
+      if (field === "teamName") {
+        row.teamName = String(value || "").slice(0, 60);
+        const detected = detectGroupForTeamName(row.teamName);
+        if (detected && !row.group) {
+          row.group = detected;
+          renderPointsTableEditorRows();
+        }
+      } else if (field === "group") {
+        const cleanG = String(value || "").toUpperCase().slice(0, 1);
+        row.group = POINTS_GROUP_REGEX.test(cleanG) ? cleanG : "";
+      } else if (field === "nrr") {
+        row.nrr = String(value || "").slice(0, 12);
+      } else if (["played", "won", "lost", "tiedOrNr", "points"].includes(field)) {
+        row[field] = value === "" ? 0 : Number(value);
+      }
+    }
+
+    function addPointsTableEditorRow() {
+      if (pointsTableEditorDraft.length >= 10) return;
+      pointsTableEditorDraft.push({
+        teamName: "",
+        group: "",
+        played: 0,
+        won: 0,
+        lost: 0,
+        tiedOrNr: 0,
+        points: 0,
+        nrr: "0.000"
+      });
+      renderPointsTableEditorRows();
+    }
+
+    function removePointsTableEditorRow(idx) {
+      if (idx < 0 || idx >= pointsTableEditorDraft.length) return;
+      pointsTableEditorDraft.splice(idx, 1);
+      renderPointsTableEditorRows();
+    }
+
+    function movePointsTableEditorRow(idx, delta) {
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= pointsTableEditorDraft.length) return;
+      const tmp = pointsTableEditorDraft[idx];
+      pointsTableEditorDraft[idx] = pointsTableEditorDraft[target];
+      pointsTableEditorDraft[target] = tmp;
+      renderPointsTableEditorRows();
+    }
+
+    function sortPointsTableEditorRows() {
+      pointsTableEditorDraft.sort((a, b) => {
+        const ptsDiff = (Number(b.points) || 0) - (Number(a.points) || 0);
+        if (ptsDiff !== 0) return ptsDiff;
+        const nrrDiff = parseNrrNumeric(b.nrr) - parseNrrNumeric(a.nrr);
+        if (Math.abs(nrrDiff) > 1e-6) return nrrDiff;
+        const wonDiff = (Number(b.won) || 0) - (Number(a.won) || 0);
+        if (wonDiff !== 0) return wonDiff;
+        return String(a.teamName || "").localeCompare(String(b.teamName || ""));
+      });
+      renderPointsTableEditorRows();
+      showToast("Sorted rows by Points & NRR.", "info");
+    }
+
+    function clearPointsTableEditorRows() {
+      pointsTableEditorDraft = [];
+      setPointsTableEditorError("");
+      renderPointsTableEditorRows();
+    }
+
+    function parseScoreForNrr(scoreStr) {
+      const match = String(scoreStr || "").trim().match(/^(\d+)\s*(?:\/\s*\d+)?\s*\(\s*(\d+(?:\.\d+)?)\s*\)/);
+      if (!match) return null;
+      const runs = Number(match[1]);
+      const oversRaw = match[2];
+      const parts = oversRaw.split(".");
+      const completedOvers = Number(parts[0]) || 0;
+      const balls = parts[1] ? Number(parts[1]) || 0 : 0;
+      const oversFloat = completedOvers + Math.min(balls, 5) / 6;
+      if (!Number.isFinite(runs) || !Number.isFinite(oversFloat) || oversFloat <= 0) return null;
+      return { runs, overs: oversFloat };
+    }
+
+    function autoFillPointsTableFromMatches() {
+      const slots = publishedFixturesData?.slots || {};
+      const leagueMatches = buildLeagueMatchesFromDraw(slots);
+      const statsByTeam = new Map();
+
+      const ensureTeam = (name, group) => {
+        const clean = String(name || "").trim();
+        if (!clean) return null;
+        const key = clean.toLowerCase();
+        if (!statsByTeam.has(key)) {
+          statsByTeam.set(key, {
+            teamName: clean.slice(0, 60),
+            group: group || detectGroupForTeamName(clean),
+            played: 0,
+            won: 0,
+            lost: 0,
+            tiedOrNr: 0,
+            points: 0,
+            runsFor: 0,
+            oversFor: 0,
+            runsAgainst: 0,
+            oversAgainst: 0
+          });
+        }
+        return statsByTeam.get(key);
+      };
+
+      let completedFound = 0;
+      leagueMatches.forEach((m) => {
+        const det = matchDetailsById.get(m.matchCode);
+        if (!det || det.status !== "completed") return;
+        const nameA = det.teamAOverride || m.teamA;
+        const nameB = det.teamBOverride || m.teamB;
+        if (!nameA || !nameB) return;
+        completedFound += 1;
+
+        const grpA = (det.teamACodeOverride || m.codeA || "").charAt(0);
+        const grpB = (det.teamBCodeOverride || m.codeB || "").charAt(0);
+        const stA = ensureTeam(nameA, POINTS_GROUP_REGEX.test(grpA) ? grpA : "");
+        const stB = ensureTeam(nameB, POINTS_GROUP_REGEX.test(grpB) ? grpB : "");
+        if (!stA || !stB) return;
+
+        stA.played += 1;
+        stB.played += 1;
+        if (det.winnerSide === "A") {
+          stA.won += 1;
+          stA.points += 2;
+          stB.lost += 1;
+        } else if (det.winnerSide === "B") {
+          stB.won += 1;
+          stB.points += 2;
+          stA.lost += 1;
+        } else if (det.winnerSide === "tie") {
+          stA.tiedOrNr += 1;
+          stB.tiedOrNr += 1;
+          stA.points += 1;
+          stB.points += 1;
+        }
+
+        const scA = parseScoreForNrr(det.scoreA);
+        const scB = parseScoreForNrr(det.scoreB);
+        if (scA && scB) {
+          stA.runsFor += scA.runs;
+          stA.oversFor += scA.overs;
+          stA.runsAgainst += scB.runs;
+          stA.oversAgainst += scB.overs;
+          stB.runsFor += scB.runs;
+          stB.oversFor += scB.overs;
+          stB.runsAgainst += scA.runs;
+          stB.oversAgainst += scA.overs;
+        }
+      });
+
+      if (completedFound === 0 || statsByTeam.size === 0) {
+        showToast("No completed league matches found yet. Enter standings manually or complete matches first.", "info");
+        return;
+      }
+
+      const computed = Array.from(statsByTeam.values()).map((st) => {
+        const rrFor = st.oversFor > 0 ? st.runsFor / st.oversFor : 0;
+        const rrAgainst = st.oversAgainst > 0 ? st.runsAgainst / st.oversAgainst : 0;
+        const nrrVal = st.oversFor > 0 && st.oversAgainst > 0 ? rrFor - rrAgainst : 0;
+        return {
+          teamName: st.teamName,
+          group: st.group,
+          played: clampInt(st.played, 0, 50, 0),
+          won: clampInt(st.won, 0, 50, 0),
+          lost: clampInt(st.lost, 0, 50, 0),
+          tiedOrNr: clampInt(st.tiedOrNr, 0, 50, 0),
+          points: clampInt(st.points, 0, 200, 0),
+          nrr: normalizeNrrString(nrrVal) || "0.000"
+        };
+      });
+
+      computed.sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        const nrrDiff = parseNrrNumeric(b.nrr) - parseNrrNumeric(a.nrr);
+        if (Math.abs(nrrDiff) > 1e-6) return nrrDiff;
+        if (b.won !== a.won) return b.won - a.won;
+        return a.teamName.localeCompare(b.teamName);
+      });
+
+      pointsTableEditorDraft = computed.slice(0, 10);
+      setPointsTableEditorError("");
+      renderPointsTableEditorRows();
+      showToast(`Auto-filled Top ${pointsTableEditorDraft.length} teams from ${completedFound} completed match${completedFound === 1 ? "" : "es"}. Review & click Save!`, "success");
+    }
+
+    async function savePointsTableFromEditor() {
+      if (isSavingPointsTable) return;
+      if (!isAdminUser || !db || !auth?.currentUser?.uid) {
+        openAdminPrompt("Only verified CKS Admins can save the Points Table.");
+        return;
+      }
+
+      const cleaned = [];
+      for (let i = 0; i < pointsTableEditorDraft.length && cleaned.length < 10; i += 1) {
+        const raw = pointsTableEditorDraft[i];
+        const teamName = String(raw?.teamName || "").trim().slice(0, 60);
+        if (!teamName) {
+          setPointsTableEditorError(`Row #${i + 1}: Please enter a Team Name or remove the empty row.`);
+          return;
+        }
+        const nrrFormatted = normalizeNrrString(raw?.nrr);
+        if (nrrFormatted === null || !POINTS_NRR_REGEX.test(nrrFormatted)) {
+          setPointsTableEditorError(`Row #${i + 1} (${teamName}): Invalid Net Run Rate. Example: +1.450 or -0.320.`);
+          return;
+        }
+        const groupClean = String(raw?.group || "").trim().toUpperCase().slice(0, 1);
+        const group = POINTS_GROUP_REGEX.test(groupClean) ? groupClean : "";
+        cleaned.push({
+          rank: cleaned.length + 1,
+          teamName,
+          group,
+          played: clampInt(raw?.played, 0, 50, 0),
+          won: clampInt(raw?.won, 0, 50, 0),
+          lost: clampInt(raw?.lost, 0, 50, 0),
+          tiedOrNr: clampInt(raw?.tiedOrNr, 0, 50, 0),
+          points: clampInt(raw?.points, 0, 200, 0),
+          nrr: nrrFormatted
+        });
+      }
+
+      const saveBtn = document.getElementById("points-table-editor-save-btn");
+      isSavingPointsTable = true;
+      setPointsTableEditorError("");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+      }
+
+      try {
+        const batch = writeBatch(db);
+        const uid = auth.currentUser.uid;
+        cleaned.forEach((entry) => {
+          const ref = doc(db, "pointsTable", `rank-${entry.rank}`);
+          batch.set(ref, {
+            rank: entry.rank,
+            teamName: entry.teamName,
+            group: entry.group,
+            played: entry.played,
+            won: entry.won,
+            lost: entry.lost,
+            tiedOrNr: entry.tiedOrNr,
+            points: entry.points,
+            nrr: entry.nrr,
+            updatedAt: serverTimestamp(),
+            updatedByUid: uid
+          });
+        });
+        for (let r = cleaned.length + 1; r <= 10; r += 1) {
+          if (pointsTableByRank.has(r)) {
+            batch.delete(doc(db, "pointsTable", `rank-${r}`));
+          }
+        }
+        await batch.commit();
+        showToast(
+          cleaned.length > 0
+            ? `Saved Top ${cleaned.length} Points Table standings!`
+            : "Cleared Points Table standings.",
+          "success"
+        );
+        closePointsTableEditorModal();
+      } catch (error) {
+        setPointsTableEditorError("Could not save Points Table. Please verify admin access and try again.");
+        handleFirestoreError(error, OperationType.WRITE, "pointsTable");
+      } finally {
+        isSavingPointsTable = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Points Table";
+        }
+      }
+    }
+
+    // ==================== ADMIN-ONLY LEADERBOARDS EDITOR (TOP 5 BATSMEN & BOWLERS) ====================
+    function setLeaderboardEditorError(msg) {
+      const errEl = document.getElementById("leaderboard-editor-error");
+      if (!errEl) return;
+      if (!msg) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      } else {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function openLeaderboardEditorModal(mode = "batsmen") {
+      if (!isAdminUser) {
+        openAdminPrompt("Only verified CKS Admins can edit Leaderboards. Sign in below.");
+        return;
+      }
+      activeLeaderboardEditorMode = mode === "bowlers" ? "bowlers" : "batsmen";
+      const isBatsmen = activeLeaderboardEditorMode === "batsmen";
+      refreshAllTeamsDatalist();
+
+      const accentBar = document.getElementById("leaderboard-editor-accent-bar");
+      const kickerEl = document.getElementById("leaderboard-editor-kicker");
+      const titleEl = document.getElementById("leaderboard-editor-title");
+      const sortBtn = document.getElementById("leaderboard-editor-sort-btn");
+      const saveBtn = document.getElementById("leaderboard-editor-save-btn");
+      const hintEl = document.getElementById("leaderboard-editor-hint");
+
+      if (accentBar) {
+        accentBar.className = isBatsmen
+          ? "h-1.5 w-full shrink-0 bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-300"
+          : "h-1.5 w-full shrink-0 bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400";
+      }
+      if (kickerEl) {
+        kickerEl.textContent = isBatsmen ? "Admin Editor · Top 5 Batsmen" : "Admin Editor · Top 5 Bowlers";
+        kickerEl.className = isBatsmen ? "text-amber-300" : "text-violet-300";
+      }
+      if (titleEl) titleEl.textContent = isBatsmen ? "EDIT TOP 5 BATSMEN" : "EDIT TOP 5 BOWLERS";
+      if (sortBtn) sortBtn.textContent = isBatsmen ? "Sort by Runs" : "Sort by Wickets";
+      if (saveBtn) saveBtn.textContent = isBatsmen ? "Save Top 5 Batsmen" : "Save Top 5 Bowlers";
+      if (hintEl) {
+        hintEl.textContent = isBatsmen
+          ? "Rank #1 is highlighted as Top Scorer on the public Leaderboards tab."
+          : "Rank #1 is highlighted as Top Wicket-Taker on the public Leaderboards tab.";
+      }
+
+      const current = isBatsmen ? getSortedBatsmenList() : getSortedBowlersList();
+      if (current.length > 0) {
+        leaderboardEditorDraft = current.map((item) => ({ ...item }));
+      } else {
+        leaderboardEditorDraft = [
+          isBatsmen
+            ? { playerName: "", teamName: "", innings: 0, runs: 0, highScore: "", strikeRate: "" }
+            : { playerName: "", teamName: "", innings: 0, wickets: 0, bestFigures: "", economy: "" }
+        ];
+      }
+
+      setLeaderboardEditorError("");
+      renderLeaderboardEditorRows();
+
+      const modal = document.getElementById("leaderboard-editor-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeLeaderboardEditorModal() {
+      const modal = document.getElementById("leaderboard-editor-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+      setLeaderboardEditorError("");
+    }
+
+    function renderLeaderboardEditorRows() {
+      const container = document.getElementById("leaderboard-editor-rows");
+      const countEl = document.getElementById("leaderboard-editor-count-label");
+      const addBtn = document.getElementById("leaderboard-editor-add-row-btn");
+      if (!container) return;
+
+      const isBatsmen = activeLeaderboardEditorMode === "batsmen";
+      if (countEl) countEl.textContent = `${leaderboardEditorDraft.length} / 5 Players`;
+      if (addBtn) addBtn.disabled = leaderboardEditorDraft.length >= 5 || isSavingLeaderboard;
+
+      if (leaderboardEditorDraft.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 px-4 py-6 text-center text-xs text-slate-400">
+            No players listed. Click <strong class="text-emerald-300">+ Add Player</strong> to add Top 5 ${isBatsmen ? "batsmen" : "bowlers"}, or save empty to clear this subsection.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = leaderboardEditorDraft.map((row, idx) => {
+        const rank = idx + 1;
+        const statFieldsHtml = isBatsmen
+          ? `
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Innings</label>
+              <input type="number" min="0" max="50" inputmode="numeric"
+                     value="${row.innings ?? 0}"
+                     oninput="updateLeaderboardDraftField(${idx}, 'innings', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-amber-300">Runs</label>
+              <input type="number" min="0" max="5000" inputmode="numeric"
+                     value="${row.runs ?? 0}"
+                     oninput="updateLeaderboardDraftField(${idx}, 'runs', this.value)"
+                     class="w-full rounded-lg border border-amber-400/50 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-extrabold tabular-nums text-amber-300 focus:border-amber-300 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">High Score</label>
+              <input type="text" maxlength="12"
+                     value="${escapeHtml(row.highScore || "")}"
+                     placeholder="e.g. 78*"
+                     oninput="updateLeaderboardDraftField(${idx}, 'highScore', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-slate-200 placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Strike Rate</label>
+              <input type="text" maxlength="10" inputmode="decimal"
+                     value="${escapeHtml(row.strikeRate || "")}"
+                     placeholder="e.g. 165.4"
+                     oninput="updateLeaderboardDraftField(${idx}, 'strikeRate', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-slate-200 placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+            </div>
+          `
+          : `
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Innings</label>
+              <input type="number" min="0" max="50" inputmode="numeric"
+                     value="${row.innings ?? 0}"
+                     oninput="updateLeaderboardDraftField(${idx}, 'innings', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-white focus:border-violet-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-violet-300">Wickets</label>
+              <input type="number" min="0" max="200" inputmode="numeric"
+                     value="${row.wickets ?? 0}"
+                     oninput="updateLeaderboardDraftField(${idx}, 'wickets', this.value)"
+                     class="w-full rounded-lg border border-violet-400/50 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-extrabold tabular-nums text-violet-300 focus:border-violet-300 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Best (W/R)</label>
+              <input type="text" maxlength="12"
+                     value="${escapeHtml(row.bestFigures || "")}"
+                     placeholder="e.g. 4/12"
+                     oninput="updateLeaderboardDraftField(${idx}, 'bestFigures', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-slate-200 placeholder-slate-500 focus:border-violet-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Economy</label>
+              <input type="text" maxlength="10" inputmode="decimal"
+                     value="${escapeHtml(row.economy || "")}"
+                     placeholder="e.g. 5.40"
+                     oninput="updateLeaderboardDraftField(${idx}, 'economy', this.value)"
+                     class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums text-slate-200 placeholder-slate-500 focus:border-violet-400 focus:outline-none" />
+            </div>
+          `;
+
+        return `
+          <div class="rounded-xl border border-slate-800/95 bg-slate-900/75 p-3">
+            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${getRankMedallionHtml(rank, isBatsmen ? "amber" : "violet")}
+                <span class="font-mono text-xs font-bold text-slate-300">Rank #${rank}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button"
+                        onclick="moveLeaderboardEditorRow(${idx}, -1)"
+                        ${idx === 0 ? "disabled" : ""}
+                        aria-label="Move rank ${rank} up"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200 disabled:opacity-35">
+                  ↑
+                </button>
+                <button type="button"
+                        onclick="moveLeaderboardEditorRow(${idx}, 1)"
+                        ${idx === leaderboardEditorDraft.length - 1 ? "disabled" : ""}
+                        aria-label="Move rank ${rank} down"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-xs font-bold text-slate-300 transition hover:border-amber-400/60 hover:text-amber-200 disabled:opacity-35">
+                  ↓
+                </button>
+                <button type="button"
+                        onclick="removeLeaderboardEditorRow(${idx})"
+                        aria-label="Remove rank ${rank}"
+                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/35 bg-rose-500/10 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Player Name</label>
+                <input type="text"
+                       maxlength="60"
+                       value="${escapeHtml(row.playerName || "")}"
+                       placeholder="Enter player name"
+                       oninput="updateLeaderboardDraftField(${idx}, 'playerName', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-bold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="mb-1 block font-mono text-[10px] font-bold text-slate-400">Team Name</label>
+                <input type="text"
+                       list="cks-all-teams-datalist"
+                       maxlength="60"
+                       value="${escapeHtml(row.teamName || "")}"
+                       placeholder="Select or type team name"
+                       oninput="updateLeaderboardDraftField(${idx}, 'teamName', this.value)"
+                       class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-bold text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              ${statFieldsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateLeaderboardDraftField(idx, field, value) {
+      const row = leaderboardEditorDraft[idx];
+      if (!row) return;
+      if (field === "playerName" || field === "teamName") {
+        row[field] = String(value || "").slice(0, 60);
+      } else if (field === "highScore" || field === "bestFigures") {
+        row[field] = String(value || "").slice(0, 12);
+      } else if (field === "strikeRate" || field === "economy") {
+        row[field] = String(value || "").slice(0, 10);
+      } else if (["innings", "runs", "wickets"].includes(field)) {
+        row[field] = value === "" ? 0 : Number(value);
+      }
+    }
+
+    function addLeaderboardEditorRow() {
+      if (leaderboardEditorDraft.length >= 5) return;
+      const isBatsmen = activeLeaderboardEditorMode === "batsmen";
+      leaderboardEditorDraft.push(
+        isBatsmen
+          ? { playerName: "", teamName: "", innings: 0, runs: 0, highScore: "", strikeRate: "" }
+          : { playerName: "", teamName: "", innings: 0, wickets: 0, bestFigures: "", economy: "" }
+      );
+      renderLeaderboardEditorRows();
+    }
+
+    function removeLeaderboardEditorRow(idx) {
+      if (idx < 0 || idx >= leaderboardEditorDraft.length) return;
+      leaderboardEditorDraft.splice(idx, 1);
+      renderLeaderboardEditorRows();
+    }
+
+    function moveLeaderboardEditorRow(idx, delta) {
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= leaderboardEditorDraft.length) return;
+      const tmp = leaderboardEditorDraft[idx];
+      leaderboardEditorDraft[idx] = leaderboardEditorDraft[target];
+      leaderboardEditorDraft[target] = tmp;
+      renderLeaderboardEditorRows();
+    }
+
+    function sortLeaderboardEditorRows() {
+      const isBatsmen = activeLeaderboardEditorMode === "batsmen";
+      leaderboardEditorDraft.sort((a, b) => {
+        if (isBatsmen) {
+          const runsDiff = (Number(b.runs) || 0) - (Number(a.runs) || 0);
+          if (runsDiff !== 0) return runsDiff;
+          return (Number(b.strikeRate) || 0) - (Number(a.strikeRate) || 0);
+        }
+        const wktsDiff = (Number(b.wickets) || 0) - (Number(a.wickets) || 0);
+        if (wktsDiff !== 0) return wktsDiff;
+        const econA = Number(a.economy) || 999;
+        const econB = Number(b.economy) || 999;
+        return econA - econB;
+      });
+      renderLeaderboardEditorRows();
+      showToast(isBatsmen ? "Sorted batsmen by Runs." : "Sorted bowlers by Wickets.", "info");
+    }
+
+    function clearLeaderboardEditorRows() {
+      leaderboardEditorDraft = [];
+      setLeaderboardEditorError("");
+      renderLeaderboardEditorRows();
+    }
+
+    async function saveLeaderboardFromEditor() {
+      if (isSavingLeaderboard) return;
+      if (!isAdminUser || !db || !auth?.currentUser?.uid) {
+        openAdminPrompt("Only verified CKS Admins can save Leaderboards.");
+        return;
+      }
+
+      const isBatsmen = activeLeaderboardEditorMode === "batsmen";
+      const collectionName = isBatsmen ? "leaderboardBatsmen" : "leaderboardBowlers";
+      const currentMap = isBatsmen ? leaderboardBatsmenByRank : leaderboardBowlersByRank;
+      const cleaned = [];
+
+      for (let i = 0; i < leaderboardEditorDraft.length && cleaned.length < 5; i += 1) {
+        const raw = leaderboardEditorDraft[i];
+        const playerName = String(raw?.playerName || "").trim().slice(0, 60);
+        const teamName = String(raw?.teamName || "").trim().slice(0, 60);
+        if (!playerName) {
+          setLeaderboardEditorError(`Row #${i + 1}: Please enter a Player Name or remove the empty row.`);
+          return;
+        }
+        if (!teamName) {
+          setLeaderboardEditorError(`Row #${i + 1} (${playerName}): Please enter a Team Name.`);
+          return;
+        }
+
+        if (isBatsmen) {
+          const hs = String(raw?.highScore || "").trim();
+          if (hs && !BATSMAN_HS_REGEX.test(hs)) {
+            setLeaderboardEditorError(`Row #${i + 1} (${playerName}): High Score must look like 78 or 78* (or leave blank).`);
+            return;
+          }
+          const srRaw = String(raw?.strikeRate || "").trim();
+          let strikeRate = "";
+          if (srRaw) {
+            const normalized = normalizeDecimalStatString(srRaw, 999.99);
+            if (normalized === null || !BATSMAN_SR_REGEX.test(normalized)) {
+              setLeaderboardEditorError(`Row #${i + 1} (${playerName}): Strike Rate must be a valid number like 165.40 (or leave blank).`);
+              return;
+            }
+            strikeRate = normalized;
+          }
+          cleaned.push({
+            rank: cleaned.length + 1,
+            playerName,
+            teamName,
+            innings: clampInt(raw?.innings, 0, 50, 0),
+            runs: clampInt(raw?.runs, 0, 5000, 0),
+            highScore: hs,
+            strikeRate
+          });
+        } else {
+          const best = String(raw?.bestFigures || "").trim();
+          if (best && !BOWLER_BEST_REGEX.test(best)) {
+            setLeaderboardEditorError(`Row #${i + 1} (${playerName}): Best figures must look like 4/12 (or leave blank).`);
+            return;
+          }
+          const econRaw = String(raw?.economy || "").trim();
+          let economy = "";
+          if (econRaw) {
+            const normalized = normalizeDecimalStatString(econRaw, 99.99);
+            if (normalized === null || !BOWLER_ECON_REGEX.test(normalized)) {
+              setLeaderboardEditorError(`Row #${i + 1} (${playerName}): Economy must be a valid number like 5.40 (or leave blank).`);
+              return;
+            }
+            economy = normalized;
+          }
+          cleaned.push({
+            rank: cleaned.length + 1,
+            playerName,
+            teamName,
+            innings: clampInt(raw?.innings, 0, 50, 0),
+            wickets: clampInt(raw?.wickets, 0, 200, 0),
+            bestFigures: best,
+            economy
+          });
+        }
+      }
+
+      const saveBtn = document.getElementById("leaderboard-editor-save-btn");
+      isSavingLeaderboard = true;
+      setLeaderboardEditorError("");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+      }
+
+      try {
+        const batch = writeBatch(db);
+        const uid = auth.currentUser.uid;
+        cleaned.forEach((entry) => {
+          const ref = doc(db, collectionName, `rank-${entry.rank}`);
+          if (isBatsmen) {
+            batch.set(ref, {
+              rank: entry.rank,
+              playerName: entry.playerName,
+              teamName: entry.teamName,
+              innings: entry.innings,
+              runs: entry.runs,
+              highScore: entry.highScore,
+              strikeRate: entry.strikeRate,
+              updatedAt: serverTimestamp(),
+              updatedByUid: uid
+            });
+          } else {
+            batch.set(ref, {
+              rank: entry.rank,
+              playerName: entry.playerName,
+              teamName: entry.teamName,
+              innings: entry.innings,
+              wickets: entry.wickets,
+              bestFigures: entry.bestFigures,
+              economy: entry.economy,
+              updatedAt: serverTimestamp(),
+              updatedByUid: uid
+            });
+          }
+        });
+        for (let r = cleaned.length + 1; r <= 5; r += 1) {
+          if (currentMap.has(r)) {
+            batch.delete(doc(db, collectionName, `rank-${r}`));
+          }
+        }
+        await batch.commit();
+        showToast(
+          isBatsmen
+            ? (cleaned.length > 0 ? `Saved Top ${cleaned.length} Batsmen!` : "Cleared Top 5 Batsmen.")
+            : (cleaned.length > 0 ? `Saved Top ${cleaned.length} Bowlers!` : "Cleared Top 5 Bowlers."),
+          "success"
+        );
+        closeLeaderboardEditorModal();
+      } catch (error) {
+        setLeaderboardEditorError("Could not save leaderboard. Please verify admin access and try again.");
+        handleFirestoreError(error, OperationType.WRITE, collectionName);
+      } finally {
+        isSavingLeaderboard = false;
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = isBatsmen ? "Save Top 5 Batsmen" : "Save Top 5 Bowlers";
+        }
+      }
     }
 
     async function copyCaptainsDrawSchedule() {
@@ -19206,6 +20959,26 @@
     window.resetMatchScheduleOverride = resetMatchScheduleOverride;
     window.openMatchDetailsModal = openMatchDetailsModal;
     window.closeMatchDetailsModal = closeMatchDetailsModal;
+    window.setPublicScheduleActiveTab = setPublicScheduleActiveTab;
+    window.openPointsTableEditorModal = openPointsTableEditorModal;
+    window.closePointsTableEditorModal = closePointsTableEditorModal;
+    window.addPointsTableEditorRow = addPointsTableEditorRow;
+    window.removePointsTableEditorRow = removePointsTableEditorRow;
+    window.movePointsTableEditorRow = movePointsTableEditorRow;
+    window.updatePointsTableDraftField = updatePointsTableDraftField;
+    window.sortPointsTableEditorRows = sortPointsTableEditorRows;
+    window.clearPointsTableEditorRows = clearPointsTableEditorRows;
+    window.autoFillPointsTableFromMatches = autoFillPointsTableFromMatches;
+    window.savePointsTableFromEditor = savePointsTableFromEditor;
+    window.openLeaderboardEditorModal = openLeaderboardEditorModal;
+    window.closeLeaderboardEditorModal = closeLeaderboardEditorModal;
+    window.addLeaderboardEditorRow = addLeaderboardEditorRow;
+    window.removeLeaderboardEditorRow = removeLeaderboardEditorRow;
+    window.moveLeaderboardEditorRow = moveLeaderboardEditorRow;
+    window.updateLeaderboardDraftField = updateLeaderboardDraftField;
+    window.sortLeaderboardEditorRows = sortLeaderboardEditorRows;
+    window.clearLeaderboardEditorRows = clearLeaderboardEditorRows;
+    window.saveLeaderboardFromEditor = saveLeaderboardFromEditor;
     window.onMatchDetailsTeamsChange = onMatchDetailsTeamsChange;
     window.swapMatchDetailsTeams = swapMatchDetailsTeams;
     window.onMatchDetailsStatusChange = onMatchDetailsStatusChange;
@@ -20636,6 +22409,9 @@
             knockoutSlots: knockoutMatchSlots || {},
             scheduleOverrides: Array.from(matchScheduleOverridesById.values()),
             matchDetails: Array.from(matchDetailsById.values()),
+            pointsTable: getSortedPointsTableList(),
+            leaderboardBatsmen: getSortedBatsmenList(),
+            leaderboardBowlers: getSortedBowlersList(),
             history: historyArr
           };
           window.localStorage.setItem(CKS_FAST_CACHE_KEY, JSON.stringify(payload));
@@ -20687,6 +22463,33 @@
           if (entry) nextDetails.set(entry.matchId, entry);
         });
         matchDetailsById = nextDetails;
+      }
+
+      if (Array.isArray(cached.pointsTable) && !hasLivePointsTableSnapshot) {
+        const nextPoints = new Map();
+        cached.pointsTable.forEach((item) => {
+          const entry = sanitizePointsTableEntry(item?.id, item);
+          if (entry) nextPoints.set(entry.rank, entry);
+        });
+        pointsTableByRank = nextPoints;
+      }
+
+      if (Array.isArray(cached.leaderboardBatsmen) && !hasLiveBatsmenSnapshot) {
+        const nextBat = new Map();
+        cached.leaderboardBatsmen.forEach((item) => {
+          const entry = sanitizeLeaderboardBatsmanEntry(item?.id, item);
+          if (entry) nextBat.set(entry.rank, entry);
+        });
+        leaderboardBatsmenByRank = nextBat;
+      }
+
+      if (Array.isArray(cached.leaderboardBowlers) && !hasLiveBowlersSnapshot) {
+        const nextBowl = new Map();
+        cached.leaderboardBowlers.forEach((item) => {
+          const entry = sanitizeLeaderboardBowlerEntry(item?.id, item);
+          if (entry) nextBowl.set(entry.rank, entry);
+        });
+        leaderboardBowlersByRank = nextBowl;
       }
 
       if (Array.isArray(cached.history) && cached.history.length > 0 && !hasInitialHistorySnapshot) {
@@ -20750,6 +22553,36 @@
           if (entry) nextDetails.set(entry.matchId, entry);
         });
         matchDetailsById = nextDetails;
+        shouldRenderFixtures = true;
+      }
+
+      if (Array.isArray(prefetched.pointsTable) && !hasLivePointsTableSnapshot) {
+        const nextPoints = new Map();
+        prefetched.pointsTable.forEach((item) => {
+          const entry = sanitizePointsTableEntry(item?.id, item);
+          if (entry) nextPoints.set(entry.rank, entry);
+        });
+        pointsTableByRank = nextPoints;
+        shouldRenderFixtures = true;
+      }
+
+      if (Array.isArray(prefetched.leaderboardBatsmen) && !hasLiveBatsmenSnapshot) {
+        const nextBat = new Map();
+        prefetched.leaderboardBatsmen.forEach((item) => {
+          const entry = sanitizeLeaderboardBatsmanEntry(item?.id, item);
+          if (entry) nextBat.set(entry.rank, entry);
+        });
+        leaderboardBatsmenByRank = nextBat;
+        shouldRenderFixtures = true;
+      }
+
+      if (Array.isArray(prefetched.leaderboardBowlers) && !hasLiveBowlersSnapshot) {
+        const nextBowl = new Map();
+        prefetched.leaderboardBowlers.forEach((item) => {
+          const entry = sanitizeLeaderboardBowlerEntry(item?.id, item);
+          if (entry) nextBowl.set(entry.rank, entry);
+        });
+        leaderboardBowlersByRank = nextBowl;
         shouldRenderFixtures = true;
       }
 
@@ -21151,6 +22984,93 @@
         };
         subscribeMatchDetails();
 
+        const pointsTableQuery = query(collection(db, "pointsTable"), limit(10));
+        let pointsTableRetryCount = 0;
+        const subscribePointsTable = () => {
+          onSnapshot(
+            pointsTableQuery,
+            (snapshot) => {
+              pointsTableRetryCount = 0;
+              hasLivePointsTableSnapshot = true;
+              const nextMap = new Map();
+              snapshot.forEach((docSnap) => {
+                const entry = sanitizePointsTableEntry(docSnap.id, docSnap.data() || {});
+                if (entry) nextMap.set(entry.rank, entry);
+              });
+              pointsTableByRank = nextMap;
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && pointsTableRetryCount < 2) {
+                pointsTableRetryCount += 1;
+                setTimeout(subscribePointsTable, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "pointsTable");
+            }
+          );
+        };
+        subscribePointsTable();
+
+        const leaderboardBatsmenQuery = query(collection(db, "leaderboardBatsmen"), limit(5));
+        let batsmenRetryCount = 0;
+        const subscribeLeaderboardBatsmen = () => {
+          onSnapshot(
+            leaderboardBatsmenQuery,
+            (snapshot) => {
+              batsmenRetryCount = 0;
+              hasLiveBatsmenSnapshot = true;
+              const nextMap = new Map();
+              snapshot.forEach((docSnap) => {
+                const entry = sanitizeLeaderboardBatsmanEntry(docSnap.id, docSnap.data() || {});
+                if (entry) nextMap.set(entry.rank, entry);
+              });
+              leaderboardBatsmenByRank = nextMap;
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && batsmenRetryCount < 2) {
+                batsmenRetryCount += 1;
+                setTimeout(subscribeLeaderboardBatsmen, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "leaderboardBatsmen");
+            }
+          );
+        };
+        subscribeLeaderboardBatsmen();
+
+        const leaderboardBowlersQuery = query(collection(db, "leaderboardBowlers"), limit(5));
+        let bowlersRetryCount = 0;
+        const subscribeLeaderboardBowlers = () => {
+          onSnapshot(
+            leaderboardBowlersQuery,
+            (snapshot) => {
+              bowlersRetryCount = 0;
+              hasLiveBowlersSnapshot = true;
+              const nextMap = new Map();
+              snapshot.forEach((docSnap) => {
+                const entry = sanitizeLeaderboardBowlerEntry(docSnap.id, docSnap.data() || {});
+                if (entry) nextMap.set(entry.rank, entry);
+              });
+              leaderboardBowlersByRank = nextMap;
+              schedulePublicFixturesRender();
+              schedulePersistWarmCache();
+            },
+            (error) => {
+              if (error?.code === "permission-denied" && bowlersRetryCount < 2) {
+                bowlersRetryCount += 1;
+                setTimeout(subscribeLeaderboardBowlers, 2500);
+                return;
+              }
+              handleFirestoreError(error, OperationType.LIST, "leaderboardBowlers");
+            }
+          );
+        };
+        subscribeLeaderboardBowlers();
+
         // ==================== REAL-TIME ONLINE VIEWERS PRESENCE ====================
         const myViewerId = getOrCreateLiveViewerId();
         const myViewerRef = doc(db, "liveViewers", myViewerId);
@@ -21519,6 +23439,16 @@
 
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
+          const pointsModal = document.getElementById("points-table-editor-modal");
+          if (pointsModal && !pointsModal.classList.contains("hidden") && typeof window.closePointsTableEditorModal === "function") {
+            window.closePointsTableEditorModal();
+            return;
+          }
+          const lbModal = document.getElementById("leaderboard-editor-modal");
+          if (lbModal && !lbModal.classList.contains("hidden") && typeof window.closeLeaderboardEditorModal === "function") {
+            window.closeLeaderboardEditorModal();
+            return;
+          }
           const detailsModal = document.getElementById("match-details-modal");
           if (detailsModal && !detailsModal.classList.contains("hidden") && typeof window.closeMatchDetailsModal === "function") {
             window.closeMatchDetailsModal();
@@ -21537,6 +23467,110 @@
 
       window.addEventListener("scroll", highlightActiveSection, { passive: true });
       highlightActiveSection();
+    })();
+
+    // Prevent Backspace outside editable inputs and accidental back navigation from leaving the website
+    (() => {
+      const NON_TEXT_INPUT_TYPES = new Set([
+        "button",
+        "submit",
+        "reset",
+        "checkbox",
+        "radio",
+        "file",
+        "image",
+        "range",
+        "color",
+        "hidden"
+      ]);
+
+      function isEditableElement(el) {
+        if (!el || el.nodeType !== 1) return false;
+        if (el.isContentEditable) return true;
+        const tag = el.tagName;
+        if (tag === "TEXTAREA") return !el.readOnly && !el.disabled;
+        if (tag === "INPUT") {
+          if (el.readOnly || el.disabled) return false;
+          const type = String(el.type || "text").toLowerCase();
+          return !NON_TEXT_INPUT_TYPES.has(type);
+        }
+        return Boolean(el.closest && el.closest('[contenteditable="true"], [contenteditable=""]'));
+      }
+
+      function closeTopmostOpenOverlay() {
+        const overlayClosers = [
+          ["sponsor-crop-modal", () => typeof window.closeSponsorCropEditor === "function" && window.closeSponsorCropEditor()],
+          ["points-table-editor-modal", () => typeof window.closePointsTableEditorModal === "function" && window.closePointsTableEditorModal()],
+          ["leaderboard-editor-modal", () => typeof window.closeLeaderboardEditorModal === "function" && window.closeLeaderboardEditorModal()],
+          ["match-details-modal", () => typeof window.closeMatchDetailsModal === "function" && window.closeMatchDetailsModal()],
+          ["match-schedule-modal", () => typeof window.closeMatchScheduleModal === "function" && window.closeMatchScheduleModal()],
+          ["knockout-picker-modal", () => typeof window.closeKnockoutTeamPicker === "function" && window.closeKnockoutTeamPicker()],
+          ["media-delete-modal", () => typeof window.closeMediaDeleteModal === "function" && window.closeMediaDeleteModal()],
+          ["media-upload-modal", () => typeof window.closeMediaUploadModal === "function" && window.closeMediaUploadModal()],
+          ["rules-notepad-modal", () => typeof closeRulesNotepadModal === "function" && closeRulesNotepadModal()],
+          ["organiser-modal", () => typeof window.closeOrganiserModal === "function" && window.closeOrganiserModal()],
+          ["sponsor-modal", () => typeof window.closeSponsorModal === "function" && window.closeSponsorModal()],
+          ["history-edit-modal", () => typeof window.closeHistoryEditModal === "function" && window.closeHistoryEditModal()],
+          ["reset-draw-confirm-modal", () => typeof window.closeResetPublishedDrawModal === "function" && window.closeResetPublishedDrawModal()],
+          ["co-admin-modal", () => typeof window.closeCoAdminModal === "function" && window.closeCoAdminModal()],
+          ["admin-modal", () => typeof window.closeAdminPrompt === "function" && window.closeAdminPrompt()],
+          ["upi-modal", () => typeof window.closeUpiModal === "function" && window.closeUpiModal()],
+          ["whatsapp-notify-modal", () => typeof window.closeWhatsAppNotifyModal === "function" && window.closeWhatsAppNotifyModal()],
+          ["share-website-modal", () => typeof window.closeShareWebsiteModal === "function" && window.closeShareWebsiteModal()],
+          ["lightbox", () => typeof closeLightbox === "function" && closeLightbox()]
+        ];
+
+        for (let i = 0; i < overlayClosers.length; i += 1) {
+          const [id, closeFn] = overlayClosers[i];
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains("hidden")) {
+            closeFn();
+            return true;
+          }
+        }
+
+        const menuDrawer = document.getElementById("site-menu-drawer");
+        if (menuDrawer && !menuDrawer.classList.contains("hidden") && typeof window.closeSiteMenu === "function") {
+          window.closeSiteMenu();
+          return true;
+        }
+        return false;
+      }
+
+      // 1. Block Backspace key from triggering browser Back navigation when not typing in an editable field
+      window.addEventListener(
+        "keydown",
+        (event) => {
+          const isBackspace = event.key === "Backspace" || event.code === "Backspace" || event.keyCode === 8;
+          if (!isBackspace) return;
+          if (isEditableElement(event.target) || isEditableElement(document.activeElement)) return;
+          event.preventDefault();
+        },
+        { capture: true }
+      );
+
+      // 2. Keep users on the website if browser/mobile Back is pressed (close open overlays first, never bounce off-site)
+      try {
+        const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+        if (!window.history.state || !window.history.state.cksStayOnSiteGuard) {
+          window.history.replaceState({ cksBaseSentinel: true }, "", currentUrl);
+          window.history.pushState({ cksStayOnSiteGuard: true }, "", currentUrl);
+        }
+
+        window.addEventListener("popstate", (event) => {
+          const closedOverlay = closeTopmostOpenOverlay();
+          if (closedOverlay || !event.state || event.state.cksBaseSentinel) {
+            try {
+              const keepUrl = window.location.pathname + window.location.search + window.location.hash;
+              window.history.pushState({ cksStayOnSiteGuard: true }, "", keepUrl);
+            } catch {
+              // Ignore history restrictions in sandboxed environments
+            }
+          }
+        });
+      } catch {
+        // Ignore history restrictions in sandboxed environments
+      }
     })();
   </script>
 </body>

@@ -951,5 +951,196 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['lastSeen']);
       allow delete: if isValidViewerId(viewerId);
     }
+
+    function isValidPointsRankId(rankId) {
+      return rankId is string
+        && rankId.size() >= 6
+        && rankId.size() <= 7
+        && rankId.matches('^rank-([1-9]|10)$');
+    }
+
+    function isValidTop5RankId(rankId) {
+      return rankId is string
+        && rankId.size() == 6
+        && rankId.matches('^rank-[1-5]$');
+    }
+
+    function isValidPointsTableEntry(data, rankId) {
+      return data.keys().hasAll([
+          'rank', 'teamName', 'group', 'played', 'won', 'lost', 'tiedOrNr', 'points', 'nrr', 'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'rank', 'teamName', 'group', 'played', 'won', 'lost', 'tiedOrNr', 'points', 'nrr', 'updatedAt', 'updatedByUid'
+        ])
+        && data.rank is int
+        && data.rank >= 1
+        && data.rank <= 10
+        && rankId == ('rank-' + string(data.rank))
+        && data.teamName is string
+        && data.teamName.size() >= 1
+        && data.teamName.size() <= 60
+        && data.group is string
+        && data.group.size() <= 1
+        && data.group.matches('^(|[A-H])$')
+        && data.played is int
+        && data.played >= 0
+        && data.played <= 50
+        && data.won is int
+        && data.won >= 0
+        && data.won <= 50
+        && data.lost is int
+        && data.lost >= 0
+        && data.lost <= 50
+        && data.tiedOrNr is int
+        && data.tiedOrNr >= 0
+        && data.tiedOrNr <= 50
+        && data.points is int
+        && data.points >= 0
+        && data.points <= 200
+        && data.nrr is string
+        && data.nrr.size() >= 1
+        && data.nrr.size() <= 12
+        && data.nrr.matches('^[+-]?[0-9]{1,2}(\\.[0-9]{1,3})?$')
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /pointsTable/{rankId} {
+      allow get: if isValidPointsRankId(rankId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidPointsRankId(rankId)
+        && isValidPointsTableEntry(incoming(), rankId)
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidPointsRankId(rankId)
+        && isValidPointsTableEntry(incoming(), rankId)
+        && incoming().rank == existing().rank
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'teamName', 'group', 'played', 'won', 'lost', 'tiedOrNr', 'points', 'nrr', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidPointsRankId(rankId)
+        && isAdmin();
+    }
+
+    function isValidLeaderboardBatsman(data, rankId) {
+      return data.keys().hasAll([
+          'rank', 'playerName', 'teamName', 'innings', 'runs', 'highScore', 'strikeRate', 'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'rank', 'playerName', 'teamName', 'innings', 'runs', 'highScore', 'strikeRate', 'updatedAt', 'updatedByUid'
+        ])
+        && data.rank is int
+        && data.rank >= 1
+        && data.rank <= 5
+        && rankId == ('rank-' + string(data.rank))
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 60
+        && data.teamName is string
+        && data.teamName.size() >= 1
+        && data.teamName.size() <= 60
+        && data.innings is int
+        && data.innings >= 0
+        && data.innings <= 50
+        && data.runs is int
+        && data.runs >= 0
+        && data.runs <= 5000
+        && data.highScore is string
+        && data.highScore.size() <= 12
+        && data.highScore.matches('^(|[0-9]{1,3}\\*?)$')
+        && data.strikeRate is string
+        && data.strikeRate.size() <= 10
+        && data.strikeRate.matches('^(|[0-9]{1,3}(\\.[0-9]{1,2})?)$')
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /leaderboardBatsmen/{rankId} {
+      allow get: if isValidTop5RankId(rankId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isValidLeaderboardBatsman(incoming(), rankId)
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isValidLeaderboardBatsman(incoming(), rankId)
+        && incoming().rank == existing().rank
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName', 'teamName', 'innings', 'runs', 'highScore', 'strikeRate', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isAdmin();
+    }
+
+    function isValidLeaderboardBowler(data, rankId) {
+      return data.keys().hasAll([
+          'rank', 'playerName', 'teamName', 'innings', 'wickets', 'bestFigures', 'economy', 'updatedAt', 'updatedByUid'
+        ])
+        && data.keys().hasOnly([
+          'rank', 'playerName', 'teamName', 'innings', 'wickets', 'bestFigures', 'economy', 'updatedAt', 'updatedByUid'
+        ])
+        && data.rank is int
+        && data.rank >= 1
+        && data.rank <= 5
+        && rankId == ('rank-' + string(data.rank))
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 60
+        && data.teamName is string
+        && data.teamName.size() >= 1
+        && data.teamName.size() <= 60
+        && data.innings is int
+        && data.innings >= 0
+        && data.innings <= 50
+        && data.wickets is int
+        && data.wickets >= 0
+        && data.wickets <= 200
+        && data.bestFigures is string
+        && data.bestFigures.size() <= 12
+        && data.bestFigures.matches('^(|[0-9]{1,2}/[0-9]{1,3})$')
+        && data.economy is string
+        && data.economy.size() <= 10
+        && data.economy.matches('^(|[0-9]{1,2}(\\.[0-9]{1,2})?)$')
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.updatedByUid is string
+        && data.updatedByUid.size() >= 1
+        && data.updatedByUid.size() <= 128
+        && data.updatedByUid == request.auth.uid;
+    }
+
+    match /leaderboardBowlers/{rankId} {
+      allow get: if isValidTop5RankId(rankId);
+      allow list: if true;
+      allow create: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isValidLeaderboardBowler(incoming(), rankId)
+        && isAdmin();
+      allow update: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isValidLeaderboardBowler(incoming(), rankId)
+        && incoming().rank == existing().rank
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName', 'teamName', 'innings', 'wickets', 'bestFigures', 'economy', 'updatedAt', 'updatedByUid'
+        ])
+        && isAdmin();
+      allow delete: if isSignedIn()
+        && isValidTop5RankId(rankId)
+        && isAdmin();
+    }
   }
 }
